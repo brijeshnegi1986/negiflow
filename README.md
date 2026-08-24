@@ -1,36 +1,24 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NegiFlow
 
-## Getting Started
+Marketing site for NegiFlow — an independent product & AI studio. Built with Next.js (App Router), TypeScript and Tailwind CSS v4.
 
-First, run the development server:
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/app` — routes, layout, global styles, the `/api/contact` route
+- `src/components` — one component per homepage section, plus `ui/` primitives (Button, Container, Reveal, icons)
+- `public/brand` — logo assets
 
-## Learn More
+## Notes
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- The contact form posts to `src/app/api/contact/route.ts`, which currently just validates and logs the submission — it isn't wired to a real email provider yet. Plug in something like Resend or SendGrid before relying on it in production.
+- Footer social links (`src/components/Footer.tsx`) use placeholder URLs — update with the real LinkedIn profile.
+- The contact email (`hello@negiflow.com`, in `src/components/ContactSection.tsx`) is a placeholder — update once the domain/inbox exists.
