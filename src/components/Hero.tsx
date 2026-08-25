@@ -6,6 +6,39 @@ import { HeroFlowMotif } from "./HeroFlowMotif";
 export function Hero() {
   return (
     <section className="relative isolate overflow-hidden pt-32 pb-20 lg:pt-40 lg:pb-28">
+      {/* Dotted canvas texture — reads as the workflow-builder surface the
+          diagram is sitting on top of. Masked (not just faded via opacity)
+          so it's fully transparent behind the copy and only fades in
+          toward the diagram — the copy needs to stay fully legible, the
+          canvas texture is a supporting detail for the diagram, not
+          something competing with the text. Two variants: the desktop one
+          fades left→right to match the two-column layout; the mobile one
+          fades top→bottom, since copy sits above the diagram there instead
+          of beside it. Kept deliberately light (see the low dot opacity)
+          per "keep the opacity light behind the workflow" — a hint of a
+          canvas, not a busy grid. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-20 hidden lg:block"
+        style={{
+          backgroundImage: "radial-gradient(circle, var(--line-strong) 1.4px, transparent 1.4px)",
+          backgroundSize: "28px 28px",
+          maskImage: "linear-gradient(to right, transparent 0%, transparent 44%, black 74%, black 100%)",
+          WebkitMaskImage:
+            "linear-gradient(to right, transparent 0%, transparent 44%, black 74%, black 100%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-20 lg:hidden"
+        style={{
+          backgroundImage: "radial-gradient(circle, var(--line-strong) 1.4px, transparent 1.4px)",
+          backgroundSize: "24px 24px",
+          maskImage: "linear-gradient(to bottom, transparent 0%, transparent 36%, black 64%, black 100%)",
+          WebkitMaskImage:
+            "linear-gradient(to bottom, transparent 0%, transparent 36%, black 64%, black 100%)",
+        }}
+      />
       {/* atmospheric glow — restrained, blue-dominant per the site's colour
           roles, amber only as a faint, distant secondary accent */}
       <div

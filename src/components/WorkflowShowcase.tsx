@@ -653,7 +653,7 @@ function WorkflowCard({
   return (
     <div
       className={cn(
-        "mx-auto grid w-full max-w-7xl gap-8 rounded-3xl border border-line-strong p-7 shadow-[0_40px_100px_-50px_rgba(0,0,0,0.7)] sm:p-10 lg:grid-cols-2 lg:items-center lg:gap-10 lg:p-12",
+        "relative mx-auto grid w-full max-w-7xl gap-8 overflow-hidden rounded-3xl border border-line-strong p-7 shadow-[0_40px_100px_-50px_rgba(0,0,0,0.7)] sm:p-10 lg:grid-cols-2 lg:items-center lg:gap-10 lg:p-12",
         // Accent tint lives in the top-right corner (behind the diagram),
         // fading to fully opaque `surface` well before it reaches the text
         // column on the left — a translucent sweep across the text itself
@@ -664,6 +664,34 @@ function WorkflowCard({
       )}
       style={minHeight ? { minHeight } : undefined}
     >
+      {/* Same dotted canvas treatment as the hero — the diagram reads as
+          sitting on a workflow-builder canvas. Masked so it's invisible
+          behind the text and only shows in toward the diagram; a separate
+          top-to-bottom variant for the single-column mobile layout, where
+          the diagram sits below the text rather than beside it. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 hidden lg:block"
+        style={{
+          backgroundImage: "radial-gradient(circle, var(--line-strong) 1.4px, transparent 1.4px)",
+          backgroundSize: "24px 24px",
+          maskImage: "linear-gradient(to right, transparent 0%, transparent 40%, black 66%, black 100%)",
+          WebkitMaskImage:
+            "linear-gradient(to right, transparent 0%, transparent 40%, black 66%, black 100%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 lg:hidden"
+        style={{
+          backgroundImage: "radial-gradient(circle, var(--line-strong) 1.4px, transparent 1.4px)",
+          backgroundSize: "22px 22px",
+          maskImage: "linear-gradient(to bottom, transparent 0%, transparent 34%, black 60%, black 100%)",
+          WebkitMaskImage:
+            "linear-gradient(to bottom, transparent 0%, transparent 34%, black 60%, black 100%)",
+        }}
+      />
+
       <div>
         <span className="text-sm text-ink-3">{workflow.agent}</span>
         <h3 className="mt-2 text-balance font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
