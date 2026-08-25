@@ -40,7 +40,7 @@ export function ContactSection() {
                   href="mailto:jesh.negi@gmail.com"
                   className="group mt-3 inline-flex items-center gap-2 font-display text-2xl font-semibold text-ink transition-colors duration-200 hover:text-blue"
                 >
-                  hello@negiflow.com
+                  contact@negiflow.com
                   <ArrowUpRight className="size-4 text-ink-3 transition-all duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-blue" />
                 </a>
               </div>
