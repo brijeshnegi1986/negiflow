@@ -25,13 +25,6 @@ export function ContactSection() {
                 workflow could help.
               </p>
             </Reveal>
-            <Reveal delay={0.16}>
-              <div className="mt-8">
-                <Button href="#contact-form" variant="primary">
-                  Let&rsquo;s explore it
-                </Button>
-              </div>
-            </Reveal>
 
             <Reveal delay={0.18}>
               <div className="mt-10 border-t border-line pt-8">

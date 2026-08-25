@@ -91,7 +91,7 @@ export function Hero() {
                 Explore what we build
               </Button>
               <Button href="#contact" variant="outline">
-                Talk to NegiFlow
+                Get in touch
               </Button>
             </div>
           </Reveal>
