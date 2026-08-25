@@ -39,7 +39,7 @@ export function ServiceArchitecture() {
             <span className="eyebrow text-blue">What we build</span>
           </Reveal>
           <Reveal delay={0.06}>
-            <h2 className="mt-4 text-balance font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+            <h2 className="mt-4 text-balance font-display text-4xl font-bold tracking-tight sm:text-5xl">
               Design, intelligence and flow.
             </h2>
           </Reveal>
@@ -80,7 +80,7 @@ export function ServiceArchitecture() {
                     <div className="flex size-12 items-center justify-center rounded-full border border-line-strong bg-paper-alt">
                       <Icon className="size-5 text-blue" />
                     </div>
-                    <h3 className="mt-5 font-display text-2xl font-semibold text-ink">
+                    <h3 className="mt-5 font-display text-2xl font-bold text-ink">
                       {capability.title}
                     </h3>
                     <p className="mt-3 text-pretty leading-relaxed text-ink-2">

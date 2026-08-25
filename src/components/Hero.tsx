@@ -5,7 +5,17 @@ import { HeroFlowMotif } from "./HeroFlowMotif";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden pt-32 pb-20 lg:pt-40 lg:pb-28">
+    <section className="relative isolate overflow-hidden pt-32 pb-20 lg:pt-40 lg:pb-28">
+      {/* atmospheric glow — restrained, blue-dominant per the site's colour
+          roles, amber only as a faint, distant secondary accent */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 right-[-10%] -z-10 h-144 w-xl rounded-full bg-blue/8 blur-[120px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-[-10%] left-[-5%] -z-10 h-80 w-80 rounded-full bg-amber/5 blur-[100px]"
+      />
       <Container className="grid items-center gap-16 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-7">
           <Reveal>
@@ -15,7 +25,7 @@ export function Hero() {
             </div>
           </Reveal>
 
-          <h1 className="font-display text-[3rem] leading-[0.98] font-semibold tracking-tight text-balance sm:text-[4rem] lg:text-[4.55rem]">
+          <h1 className="font-display text-[3rem] leading-[0.98] font-extrabold tracking-tight text-balance sm:text-[4rem] lg:text-[4.55rem]">
             <Reveal as="span" className="block" delay={0.05}>
               Next-generation
             </Reveal>
@@ -43,11 +53,11 @@ export function Hero() {
           </Reveal>
 
           <Reveal delay={0.46}>
-            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
+            <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-5">
               <Button href="#capabilities" variant="primary">
                 Explore what we build
               </Button>
-              <Button href="#contact" variant="secondary">
+              <Button href="#contact" variant="outline">
                 Talk to NegiFlow
               </Button>
             </div>

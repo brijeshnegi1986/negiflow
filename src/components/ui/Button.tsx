@@ -28,11 +28,11 @@ export function Button({
       </span>
       <span
         className={cn(
-          "flex size-6 items-center justify-center rounded-full transition-all duration-300 ease-out",
+          "flex size-6 items-center justify-center rounded-md transition-all duration-300 ease-out",
           variant === "primary" && "bg-ink/15 group-hover:bg-ink/25",
           variant === "outline" &&
             "bg-transparent group-hover:bg-ink/10",
-          variant === "secondary" && "size-4",
+          variant === "secondary" && "size-4 rounded-sm",
         )}
       >
         <ArrowUpRight className="size-3.5 shrink-0 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -46,9 +46,9 @@ export function Button({
       className={cn(
         "group relative inline-flex items-center gap-2.5 whitespace-nowrap",
         variant === "primary" &&
-          "rounded-full bg-blue py-1.5 pl-6 pr-1.5 text-[0.9375rem] font-semibold text-ink transition-colors duration-300 hover:bg-blue-ink",
+          "rounded-lg bg-blue py-1.5 pl-6 pr-1.5 text-[0.9375rem] font-semibold text-ink transition-colors duration-300 hover:bg-blue-ink",
         variant === "outline" &&
-          "rounded-full border border-ink/15 py-1.5 pl-6 pr-1.5 text-[0.9375rem] font-medium text-ink transition-colors duration-300 hover:border-ink/40",
+          "rounded-lg py-1.5 pl-6 pr-1.5 text-[0.9375rem] font-medium text-ink shadow-[inset_0_0_0_1px_rgba(243,244,246,0.15)] transition-shadow duration-300 hover:shadow-[inset_0_0_0_1px_rgba(243,244,246,0.4)]",
         variant === "secondary" &&
           "text-[0.9375rem] font-medium text-ink hover:text-blue-ink",
         className,

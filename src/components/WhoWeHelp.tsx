@@ -2,11 +2,11 @@ import { Container } from "./ui/Container";
 import { Reveal, RevealGroup } from "./ui/Reveal";
 
 const AUDIENCES = [
-  { title: "Founders & Leaders", problem: "Too much manual work." },
-  { title: "Product Teams", problem: "Experiences that need improving." },
-  { title: "Operations Teams", problem: "Disconnected systems." },
-  { title: "Growth Teams", problem: "Repetitive, manual growth work." },
-  { title: "Customer Teams", problem: "Support requests that pile up." },
+  { title: "Founders & Leaders", problem: "Too much manual work slowing the business down." },
+  { title: "Product Teams", problem: "Digital experiences that create friction." },
+  { title: "Operations Teams", problem: "Disconnected systems and repetitive processes." },
+  { title: "Growth Teams", problem: "Manual work slowing acquisition and engagement." },
+  { title: "Customer Teams", problem: "Support requests piling up faster than teams can handle." },
 ];
 
 export function WhoWeHelp() {
@@ -18,7 +18,7 @@ export function WhoWeHelp() {
             <span className="eyebrow text-blue">Who we help</span>
           </Reveal>
           <Reveal delay={0.06}>
-            <h2 className="mt-4 text-balance font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+            <h2 className="mt-4 text-balance font-display text-4xl font-bold tracking-tight sm:text-5xl">
               The problem usually comes before the solution.
             </h2>
           </Reveal>

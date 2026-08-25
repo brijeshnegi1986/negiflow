@@ -32,7 +32,7 @@ export function WhyNegiFlowSection() {
             </div>
           </Reveal>
           <Reveal delay={0.06}>
-            <h2 className="text-balance font-display text-4xl leading-[1.08] font-semibold tracking-tight sm:text-5xl lg:text-[3.4rem]">
+            <h2 className="text-balance font-display text-4xl leading-[1.08] font-bold tracking-tight sm:text-5xl lg:text-[3.4rem]">
               We start with the problem, not the technology.
             </h2>
           </Reveal>

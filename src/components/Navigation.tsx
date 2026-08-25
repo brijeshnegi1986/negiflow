@@ -114,7 +114,7 @@ function MegaMenuPanel({ menu }: { menu: MegaMenu }) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -6 }}
       transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-      className="absolute top-full left-1/2 w-screen -translate-x-1/2 border-b border-line bg-navy shadow-2xl"
+      className="glass-panel-elevated absolute top-full left-1/2 w-screen -translate-x-1/2"
     >
       <Container className="grid grid-cols-2 gap-10 py-10">
         {menu.columns.map((column) => (
@@ -187,7 +187,7 @@ function DesktopNav() {
 
   return (
     <div
-      className="relative hidden lg:block"
+      className="hidden lg:block"
       onMouseEnter={cancelClose}
       onMouseLeave={scheduleClose}
     >
@@ -214,12 +214,6 @@ function DesktopNav() {
             />
           </button>
         ))}
-        <Link
-          href="/#why-negiflow"
-          className="text-[0.9375rem] font-medium text-ink-2 transition-colors duration-200 hover:text-ink"
-        >
-          About
-        </Link>
       </nav>
 
       <AnimatePresence>{activeMenu && <MegaMenuPanel menu={activeMenu} />}</AnimatePresence>
@@ -300,72 +294,65 @@ export function Navigation() {
   }, [open]);
 
   return (
-    <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,padding] duration-300",
-        scrolled || open
-          ? "border-b border-line bg-navy/90 backdrop-blur-md"
-          : "border-b border-transparent bg-transparent",
-      )}
-    >
-      <Container
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-4 sm:pt-4">
+      <div
         className={cn(
-          "flex items-center justify-between transition-[height] duration-300",
-          scrolled ? "h-16" : "h-18",
+          "header-glass relative mx-auto max-w-page rounded-2xl border border-line transition-shadow duration-300",
+          (scrolled || open) && "shadow-xl",
         )}
       >
-        <Link href="/#top" className="shrink-0" onClick={() => setOpen(false)}>
-          <Logomark />
-        </Link>
-
-        <DesktopNav />
-
-        <div className="hidden lg:block">
-          <Button href="/#contact" variant="primary">
-            Let&rsquo;s talk
-          </Button>
-        </div>
-
-        <button
-          type="button"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-          className="flex size-10 items-center justify-center rounded-full text-ink lg:hidden"
+        <Container
+          className={cn(
+            "flex items-center justify-between transition-[height] duration-300",
+            scrolled ? "h-15" : "h-17",
+          )}
         >
-          {open ? <Close className="size-5" /> : <Menu className="size-5" />}
-        </button>
-      </Container>
+          <Link href="/#top" className="shrink-0" onClick={() => setOpen(false)}>
+            <Logomark />
+          </Link>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="max-h-[calc(100vh-4.5rem)] overflow-y-auto overflow-x-hidden border-b border-line bg-navy lg:hidden"
+          <DesktopNav />
+
+          <div className="hidden lg:block">
+            <Button href="/#contact" variant="primary">
+              Let&rsquo;s talk
+            </Button>
+          </div>
+
+          <button
+            type="button"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+            className="flex size-10 items-center justify-center rounded-full text-ink lg:hidden"
           >
-            <Container className="flex flex-col gap-1 py-4">
-              {MEGA_MENUS.map((menu) => (
-                <MobileAccordionSection key={menu.id} menu={menu} />
-              ))}
-              <Link
-                href="/#why-negiflow"
-                onClick={() => setOpen(false)}
-                className="block border-b border-line py-4 font-display text-2xl text-ink"
-              >
-                About
-              </Link>
-              <div className="pt-6">
-                <Button href="/#contact" variant="primary" className="w-full justify-center">
-                  Let&rsquo;s talk
-                </Button>
-              </div>
-            </Container>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            {open ? <Close className="size-5" /> : <Menu className="size-5" />}
+          </button>
+        </Container>
+
+        <AnimatePresence>
+          {open && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              className="max-h-[calc(100vh-6rem)] overflow-y-auto overflow-x-hidden rounded-b-2xl border-t border-line lg:hidden"
+            >
+              <Container className="flex flex-col gap-1 py-4">
+                {MEGA_MENUS.map((menu) => (
+                  <MobileAccordionSection key={menu.id} menu={menu} />
+                ))}
+                <div className="pt-6 pb-2">
+                  <Button href="/#contact" variant="primary" className="w-full justify-center">
+                    Let&rsquo;s talk
+                  </Button>
+                </div>
+              </Container>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </header>
   );
 }

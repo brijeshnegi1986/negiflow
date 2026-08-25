@@ -57,6 +57,9 @@ export function HeroFlowMotif() {
 
       {STAGES.map((stage, i) => {
         const Icon = stage.icon;
+        // The final "Outcome" stage shifts to amber — blue reads as the
+        // technology/AI/flow colour throughout, amber marks the one moment
+        // that represents the human result, per the site's colour roles.
         const isLast = i === STAGES.length - 1;
         return (
           <g key={stage.label}>
@@ -64,20 +67,29 @@ export function HeroFlowMotif() {
               cx={stage.x}
               cy={stage.y}
               r="30"
-              className={isLast ? "fill-blue" : "fill-surface stroke-line-strong"}
-              strokeWidth={isLast ? 0 : 1.2}
+              className={isLast ? "fill-amber/20 stroke-amber" : "stroke-line-strong"}
+              style={!isLast ? { fill: "var(--glass-surface)" } : undefined}
+              strokeWidth="1.2"
             />
             {isLast && (
               <circle
                 cx={stage.x}
                 cy={stage.y}
                 r="30"
-                className="fill-blue/25"
+                className="fill-amber/25"
                 filter="url(#flow-node-glow)"
               />
             )}
+            {/* subtle inner highlight, evoking a glass surface */}
+            <path
+              d={`M${stage.x - 18},${stage.y - 14} A20,20 0 0 1 ${stage.x + 6},${stage.y - 26}`}
+              style={{ stroke: "var(--glass-highlight)" }}
+              strokeWidth="3"
+              strokeLinecap="round"
+              fill="none"
+            />
             <foreignObject x={stage.x - 11} y={stage.y - 11} width="22" height="22">
-              <Icon className={isLast ? "size-full text-ink" : "size-full text-blue"} />
+              <Icon className={isLast ? "size-full text-amber" : "size-full text-blue"} />
             </foreignObject>
             <text
               x={stage.x}

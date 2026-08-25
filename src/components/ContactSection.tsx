@@ -14,7 +14,7 @@ export function ContactSection() {
               <span className="eyebrow text-blue">Get in touch</span>
             </Reveal>
             <Reveal delay={0.06}>
-              <h2 className="mt-4 text-balance font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+              <h2 className="mt-4 text-balance font-display text-4xl font-bold tracking-tight sm:text-5xl">
                 Have a problem worth solving?
               </h2>
             </Reveal>

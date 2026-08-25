@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #0b0d12;
+  --paper: #0b0e18;
   --paper-alt: #14161d;
   --surface: #191c25;
   --ink: #f3f4f6;
@@ -12,10 +12,24 @@
   --line-strong: rgba(255, 255, 255, 0.16);
   --navy: #1e2235;
   --navy-2: #262b42;
-  --brand-blue: #1a6fd4;
-  --brand-blue-ink: #4a90e2;
-  --brand-blue-tint: rgba(26, 111, 212, 0.14);
+  --brand-blue: #008bd7;
+  --brand-blue-ink: #40a8e1;
+  --brand-blue-tint: rgba(0, 139, 215, 0.14);
   --brand-amber: #d97706;
+  --brand-amber-tint: rgba(217, 119, 6, 0.14);
+
+  /* Glass surface — used selectively for floating UI, live panels and
+     system visualisations, never as a default card treatment. */
+  --glass-surface: rgba(30, 34, 53, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-highlight: rgba(255, 255, 255, 0.06);
+
+  /* A more opaque variant for panels that float over arbitrary, unknown
+     page content (e.g. the mega menu, which can open over anything the
+     user has scrolled to) — 55% opacity reads fine over the site's own
+     controlled dark backgrounds, but lets bright/high-contrast content
+     ghost through and compete with the panel's own text. */
+  --glass-surface-elevated: rgba(30, 34, 53, 0.96);
 }
 
 @theme inline {
@@ -34,10 +48,11 @@
   --color-blue-ink: var(--brand-blue-ink);
   --color-blue-tint: var(--brand-blue-tint);
   --color-amber: var(--brand-amber);
+  --color-amber-tint: var(--brand-amber-tint);
 
-  --font-display: var(--font-fraunces);
+  --font-display: var(--font-manrope);
   --font-sans: var(--font-manrope);
-  --font-mono: var(--font-plex-mono);
+  --font-mono: var(--font-jetbrains-mono);
 
   --container-page: 90rem;
 
@@ -48,10 +63,16 @@
   --animate-spin-slow: spin 40s linear infinite;
   --animate-radar: radar-pulse 2.8s ease-out infinite;
   --animate-fade-in: fade-in 0.4s ease-out;
+  --animate-marquee: marquee 32s linear infinite;
 
   @keyframes flow {
     to {
       stroke-dashoffset: -200;
+    }
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
     }
   }
   @keyframes pulse-node {
@@ -154,6 +175,47 @@ body {
 
 .text-pretty {
   text-wrap: pretty;
+}
+
+/* Restrained glass treatment — reserved for floating UI (mega menus),
+   live system visualisations and interactive panels. Not a default
+   card style; most surfaces on the site stay opaque. */
+.glass-panel {
+  background: var(--glass-surface);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-highlight),
+    0 24px 60px -24px rgba(0, 0, 0, 0.6);
+}
+
+/* Same treatment, but for panels that can float over arbitrary page
+   content (the mega menu) rather than a controlled background — needs
+   to stay legible no matter what's behind it. */
+.glass-panel-elevated {
+  background: var(--glass-surface-elevated);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-highlight),
+    0 24px 60px -24px rgba(0, 0, 0, 0.6);
+}
+
+/* Glossy header bar — a translucent, backdrop-blurred surface with a soft
+   top-to-bottom sheen (mimicking a polished glass/plastic highlight) so
+   ambient colour from whatever sits behind the header (hero glow, page
+   content) shows through faintly, the way n8n.io's header does. */
+.header-glass {
+  background:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0) 55%),
+    var(--glass-surface-elevated);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-highlight),
+    0 8px 30px -16px rgba(0, 0, 0, 0.55);
 }
 
 @media (prefers-reduced-motion: reduce) {

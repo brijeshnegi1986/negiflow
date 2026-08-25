@@ -134,10 +134,10 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="group relative mt-7 inline-flex items-center gap-2.5 rounded-full bg-blue py-1.5 pl-6 pr-1.5 text-[0.9375rem] font-semibold text-ink transition-colors duration-300 hover:bg-blue-ink disabled:opacity-60"
+        className="group relative mt-7 inline-flex items-center gap-2.5 rounded-lg bg-blue py-1.5 pl-6 pr-1.5 text-[0.9375rem] font-semibold text-ink transition-colors duration-300 hover:bg-blue-ink disabled:opacity-60"
       >
         <span>{status === "submitting" ? "Sending…" : "Send message"}</span>
-        <span className="flex size-6 items-center justify-center rounded-full bg-ink/15 transition-all duration-300 ease-out group-hover:bg-ink/25">
+        <span className="flex size-6 items-center justify-center rounded-md bg-ink/15 transition-all duration-300 ease-out group-hover:bg-ink/25">
           <ArrowUpRight className="size-3.5 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </span>
       </button>

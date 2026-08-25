@@ -18,7 +18,9 @@ export type NodeIconId =
   | "envelope"
   | "extract"
   | "database"
-  | "question";
+  | "question"
+  | "decision"
+  | "person";
 
 // Official brand marks (via simple-icons, MIT-licensed) for tools that are named
 // as specific real products. Shown at their real brand colour — this only
@@ -154,6 +156,20 @@ export function NodeIcon({
           <path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4.5 3.5V16H6a2 2 0 0 1-2-2z" />
           <path d="M10.3 9.2a1.8 1.8 0 1 1 2.9 1.4c-.7.5-1.2.9-1.2 1.7" />
           <circle cx="12" cy="14.6" r="0.15" fill="currentColor" stroke="none" />
+        </svg>
+      );
+    case "decision":
+      return (
+        <svg viewBox="0 0 24 24" className={cls} {...common}>
+          <path d="M12 3L21 12L12 21L3 12Z" />
+          <path d="M9 12h6" />
+        </svg>
+      );
+    case "person":
+      return (
+        <svg viewBox="0 0 24 24" className={cls} {...common}>
+          <circle cx="12" cy="8" r="3.6" />
+          <path d="M4.5 20c1-4 4-6 7.5-6s6.5 2 7.5 6" />
         </svg>
       );
     default:

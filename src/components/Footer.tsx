@@ -48,8 +48,8 @@ export function Footer() {
     <footer className="border-t border-line bg-navy">
       <Container className="py-16 lg:py-20">
         <div className="max-w-lg">
-          <Logomark />
-          <p className="mt-6 text-pretty font-display text-2xl font-semibold leading-snug text-ink sm:text-[1.75rem]">
+          <Logomark className="h-10 w-auto sm:h-12" />
+          <p className="mt-6 text-pretty font-display text-2xl font-bold leading-snug text-ink sm:text-[1.75rem]">
             UX, product thinking and AI, combined to design better
             experiences and smarter ways of working.
           </p>
