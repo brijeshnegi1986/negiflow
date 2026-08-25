@@ -362,7 +362,15 @@ function interpolateClamped(x: number, input: number[], output: number[]) {
   return output[last];
 }
 
-type CardStyle = { scale: number; y: number; opacity: number; blur: number };
+type CardStyle = { scale: number; y: number; opacity: number };
+
+// Fraction of each card's own scroll segment spent transitioning out at the
+// end (and, symmetrically, transitioning in for the next card). Kept small
+// so most of the segment is a dead-flat "plateau" — the card holds at
+// scale=1/opacity=1 with zero interpolation for a wide scroll range, rather
+// than that state being a single knife-edge point a user has to fight the
+// scroll to land on.
+const EXIT_FRACTION = 0.35;
 
 // Note: this deliberately avoids `useTransform` chained directly off
 // `useScroll`'s scrollYProgress. With many overlapping narrow ranges
@@ -382,9 +390,12 @@ function useCardTransform(scrollYProgress: MotionValue<number>, index: number, t
   // that clamping below the range holds at 0 — without it, every card three
   // or more slots away would clamp to the *same* "far peek" value as the
   // card exactly two slots away, since both fall below their own range.
+  // The (index) -> (index + 1 - EXIT_FRACTION) pair holds identical "active"
+  // values, which is what creates the plateau.
+  const plateauEnd = index + 1 - EXIT_FRACTION;
   const rawPoints = isLast
-    ? [index - 3, index - 2, index - 1, index]
-    : [index - 3, index - 2, index - 1, index, index + 1];
+    ? [index - 3, index - 2, index - 1, index, plateauEnd]
+    : [index - 3, index - 2, index - 1, index, plateauEnd, index + 1];
   const keepAt = rawPoints.map((p) => p * step >= 0);
   const buildRange = (values: number[]) => {
     const input: number[] = [];
@@ -400,16 +411,17 @@ function useCardTransform(scrollYProgress: MotionValue<number>, index: number, t
   // Exactly two cards behind the active one are partially visible: the
   // immediate next card (near) and the one behind it (far). Anything
   // further back is fully invisible (0), matching a real physical deck.
-  const scaleRange = buildRange(isLast ? [0.68, 0.76, 0.87, 1] : [0.68, 0.76, 0.87, 1, 0.92]);
-  const yRange = buildRange(isLast ? [190, 140, 62, 0] : [190, 140, 62, 0, -90]);
-  const opacityRange = buildRange(isLast ? [0, 0.2, 0.5, 1] : [0, 0.2, 0.5, 1, 0]);
-  const blurRange = buildRange(isLast ? [13, 11, 5, 0] : [13, 11, 5, 0, 6]);
+  // No blur — background cards stay crisp; the active card physically
+  // occludes them, which is what reads as "stacked" rather than any
+  // depth-of-field effect.
+  const scaleRange = buildRange(isLast ? [0.68, 0.76, 0.87, 1, 1] : [0.68, 0.76, 0.87, 1, 1, 0.94]);
+  const yRange = buildRange(isLast ? [190, 140, 62, 0, 0] : [190, 140, 62, 0, 0, -40]);
+  const opacityRange = buildRange(isLast ? [0, 0.2, 0.5, 1, 1] : [0, 0.2, 0.5, 1, 1, 0]);
 
   const compute = (p: number): CardStyle => ({
     scale: interpolateClamped(p, scaleRange.input, scaleRange.output),
     y: interpolateClamped(p, yRange.input, yRange.output),
     opacity: interpolateClamped(p, opacityRange.input, opacityRange.output),
-    blur: interpolateClamped(p, blurRange.input, blurRange.output),
   });
 
   const [style, setStyle] = useState<CardStyle>(() => compute(scrollYProgress.get()));
@@ -563,9 +575,9 @@ function StackedCard({
   isLast: boolean;
   children: React.ReactNode;
 }) {
-  const { scale, y, opacity, blur } = useCardTransform(scrollYProgress, index, total, isLast);
+  const { scale, y, opacity } = useCardTransform(scrollYProgress, index, total, isLast);
   // `inert` (not just pointer-events) keeps background cards' links out of
-  // both the tab order and the accessibility tree while they're faded/blurred
+  // both the tab order and the accessibility tree while they're faded out
   // behind the active card — a pointer-events guard alone still lets keyboard
   // focus land on an invisible control.
   const isBackground = opacity < 0.5;
@@ -575,7 +587,6 @@ function StackedCard({
       style={{
         transform: `translateY(${y.toFixed(1)}px) scale(${scale.toFixed(3)})`,
         opacity,
-        filter: `blur(${blur.toFixed(1)}px)`,
         zIndex: total - index,
       }}
       inert={isBackground}
