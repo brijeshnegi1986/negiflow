@@ -21,6 +21,9 @@ const THEMES: Record<
     nodeFill: string;
     blue: string;
     amber: string;
+    particleGlowAlpha: number;
+    particleCoreAlpha: number;
+    particleGlowRadius: number;
   }
 > = {
   light: {
@@ -37,21 +40,29 @@ const THEMES: Record<
     nodeFill: "#ffffff",
     blue: "#1a6fd4",
     amber: "#f5a623",
+    particleGlowAlpha: 0.12,
+    particleCoreAlpha: 0.95,
+    particleGlowRadius: 5.5,
   },
   dark: {
-    trailFade: "rgba(30,34,53,0.18)",
+    // deliberately muted: this theme sits directly behind body text, so it
+    // needs to read as ambient texture, not competing shapes/streaks
+    trailFade: "rgba(30,34,53,0.32)",
     dot: "#ffffff",
-    dotAlpha: 0.14,
+    dotAlpha: 0.07,
     guide: "#ffffff",
-    guideAlpha: 0.16,
+    guideAlpha: 0.06,
     source: "#ffffff",
-    sourceAlpha: 0.4,
-    hubFill: "#2a2f47",
-    hubStroke: "rgba(255,255,255,0.18)",
-    hubMuted: "rgba(255,255,255,0.35)",
-    nodeFill: "#2a2f47",
+    sourceAlpha: 0.25,
+    hubFill: "#242840",
+    hubStroke: "rgba(255,255,255,0.08)",
+    hubMuted: "rgba(255,255,255,0.2)",
+    nodeFill: "#242840",
     blue: "#4a90f0",
     amber: "#f5a623",
+    particleGlowAlpha: 0.06,
+    particleCoreAlpha: 0.55,
+    particleGlowRadius: 4,
   },
 };
 
@@ -369,15 +380,15 @@ export function HeroBackground({
         const color = p.amber ? palette.amber : palette.blue;
 
         ctx!.beginPath();
-        ctx!.arc(x, y, 5.5, 0, Math.PI * 2);
+        ctx!.arc(x, y, palette.particleGlowRadius, 0, Math.PI * 2);
         ctx!.fillStyle = color;
-        ctx!.globalAlpha = 0.12;
+        ctx!.globalAlpha = palette.particleGlowAlpha;
         ctx!.fill();
 
         ctx!.beginPath();
         ctx!.arc(x, y, 2.4, 0, Math.PI * 2);
         ctx!.fillStyle = color;
-        ctx!.globalAlpha = 0.95;
+        ctx!.globalAlpha = palette.particleCoreAlpha;
         ctx!.fill();
         ctx!.globalAlpha = 1;
       }

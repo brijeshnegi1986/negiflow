@@ -69,7 +69,7 @@ export default function RootLayout({
       lang="en"
       className={`${fraunces.variable} ${manrope.variable} ${plexMono.variable} scroll-pt-24`}
     >
-      <body className="min-h-svh bg-paper text-ink antialiased selection:bg-blue selection:text-paper">
+      <body className="min-h-svh bg-paper text-ink antialiased selection:bg-blue selection:text-ink">
         {children}
       </body>
     </html>

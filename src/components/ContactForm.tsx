@@ -47,7 +47,7 @@ export function ContactForm() {
         <span className="flex size-11 items-center justify-center rounded-full bg-blue-tint text-blue">
           <Check className="size-5" />
         </span>
-        <p className="mt-5 font-display text-xl font-medium text-ink">
+        <p className="mt-5 font-display text-xl font-semibold text-ink">
           Message sent.
         </p>
         <p className="mt-2 max-w-xs text-pretty text-[0.9375rem] leading-relaxed text-ink-2">
@@ -125,7 +125,7 @@ export function ContactForm() {
       </div>
 
       {status === "error" && (
-        <p className="mt-4 text-sm text-red-600">
+        <p className="mt-4 text-sm text-red-400">
           Something went wrong sending that — try again, or email directly
           below.
         </p>
@@ -134,10 +134,10 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="group relative mt-7 inline-flex items-center gap-2.5 rounded-full bg-blue py-1.5 pl-6 pr-1.5 text-[0.9375rem] font-medium text-paper transition-colors duration-300 hover:bg-blue-ink disabled:opacity-60"
+        className="group relative mt-7 inline-flex items-center gap-2.5 rounded-full bg-blue py-1.5 pl-6 pr-1.5 text-[0.9375rem] font-semibold text-ink transition-colors duration-300 hover:bg-blue-ink disabled:opacity-60"
       >
         <span>{status === "submitting" ? "Sending…" : "Send message"}</span>
-        <span className="flex size-6 items-center justify-center rounded-full bg-paper/15 transition-all duration-300 ease-out group-hover:bg-paper/25">
+        <span className="flex size-6 items-center justify-center rounded-full bg-ink/15 transition-all duration-300 ease-out group-hover:bg-ink/25">
           <ArrowUpRight className="size-3.5 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </span>
       </button>

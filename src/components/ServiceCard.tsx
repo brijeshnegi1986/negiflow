@@ -26,7 +26,7 @@ export function ServiceCard({ service }: { service: Service }) {
         <span className="font-mono text-xs text-ink-4">{service.index}</span>
       </div>
 
-      <h3 className="mt-7 font-display text-xl font-medium text-ink">
+      <h3 className="mt-7 font-display text-xl font-semibold text-ink">
         {service.title}
       </h3>
       <p className="mt-3 flex-1 text-pretty text-[0.9375rem] leading-relaxed text-ink-2">

@@ -26,7 +26,7 @@ export function ProjectCard({ project }: { project: Project }) {
 
       <div className="flex flex-1 flex-col p-7 sm:p-8">
         <span className="eyebrow text-blue">{project.label}</span>
-        <h3 className="mt-3 font-display text-2xl font-medium text-ink">
+        <h3 className="mt-3 font-display text-2xl font-semibold text-ink">
           {project.name}
         </h3>
         <p className="mt-3 flex-1 text-pretty text-[0.9375rem] leading-relaxed text-ink-2">

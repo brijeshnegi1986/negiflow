@@ -58,6 +58,121 @@ export function Close(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+export function ChevronDown(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      {...props}
+    >
+      <path
+        d="M4 6.5L8 10.5L12 6.5"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+// Minimal geometric concept icons — shared across the hero flow motif and
+// the service architecture section, kept to one consistent line-icon style.
+
+export function IconLayout(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      {...props}
+    >
+      <rect x="3" y="3.5" width="14" height="13" rx="2" stroke="currentColor" strokeWidth="1.4" />
+      <path d="M3 8H17" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+      <path d="M8 8V16.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function IconLayers(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      {...props}
+    >
+      <path
+        d="M10 3L17 7L10 11L3 7L10 3Z"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinejoin="round"
+      />
+      <path d="M3 10.5L10 14.5L17 10.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M3 14L10 18L17 14" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function IconSpark(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      {...props}
+    >
+      <path
+        d="M10 2.5C10.4 6.6 11.9 8.6 16 9C11.9 9.4 10.4 11.4 10 15.5C9.6 11.4 8.1 9.4 4 9C8.1 8.6 9.6 6.6 10 2.5Z"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        strokeLinejoin="round"
+      />
+      <circle cx="16.5" cy="16" r="1.2" stroke="currentColor" strokeWidth="1.2" />
+    </svg>
+  );
+}
+
+export function IconFlow(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      {...props}
+    >
+      <circle cx="4" cy="10" r="2" stroke="currentColor" strokeWidth="1.4" />
+      <path d="M6 10H10" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+      <circle cx="12.5" cy="10" r="2" stroke="currentColor" strokeWidth="1.4" />
+      <path d="M13.8 8.3C14.6 6 15.8 4.8 18 4.3M13.8 11.7C14.6 14 15.8 15.2 18 15.7" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+      <circle cx="18" cy="4" r="1.3" stroke="currentColor" strokeWidth="1.2" />
+      <circle cx="18" cy="16" r="1.3" stroke="currentColor" strokeWidth="1.2" />
+    </svg>
+  );
+}
+
+export function IconTarget(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      {...props}
+    >
+      <circle cx="10" cy="10" r="7" stroke="currentColor" strokeWidth="1.4" />
+      <circle cx="10" cy="10" r="3.2" stroke="currentColor" strokeWidth="1.4" />
+      <circle cx="10" cy="10" r="0.9" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
 export function Check(props: SVGProps<SVGSVGElement>) {
   return (
     <svg

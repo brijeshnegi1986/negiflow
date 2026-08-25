@@ -39,14 +39,14 @@ const STACK_EXAMPLES = [
 
 export function TechnologySection() {
   return (
-    <section id="technology" className="scroll-mt-24 bg-paper-alt py-24 lg:py-32">
+    <section id="technology" className="scroll-mt-24 bg-paper-alt py-20 lg:py-28">
       <Container>
         <div className="max-w-2xl">
           <Reveal>
             <span className="eyebrow text-blue">Technology</span>
           </Reveal>
           <Reveal delay={0.06}>
-            <h2 className="mt-4 text-balance font-display text-4xl font-medium tracking-tight sm:text-5xl">
+            <h2 className="mt-4 text-balance font-display text-4xl font-semibold tracking-tight sm:text-5xl">
               The right tools for the workflow.
             </h2>
           </Reveal>
@@ -106,7 +106,7 @@ export function TechnologySection() {
           <div className="mt-16 rounded-2xl border border-line bg-surface p-8 lg:mt-20 sm:p-10">
             <div className="grid gap-8 lg:grid-cols-12 lg:gap-8">
               <div className="lg:col-span-5">
-                <h3 className="font-display text-2xl font-medium text-ink">
+                <h3 className="font-display text-2xl font-semibold text-ink">
                   Built around your stack.
                 </h3>
                 <p className="mt-4 text-pretty text-[0.9375rem] leading-relaxed text-ink-2">

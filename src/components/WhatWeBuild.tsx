@@ -45,14 +45,14 @@ const SERVICES: Service[] = [
 
 export function WhatWeBuild() {
   return (
-    <section id="what-we-build" className="scroll-mt-24 bg-paper-alt py-24 lg:py-32">
+    <section id="what-we-build" className="scroll-mt-24 bg-paper-alt py-20 lg:py-28">
       <Container>
         <div className="max-w-2xl">
           <Reveal>
             <span className="eyebrow text-blue">What we build</span>
           </Reveal>
           <Reveal delay={0.06}>
-            <h2 className="mt-4 text-balance font-display text-4xl font-medium tracking-tight sm:text-5xl">
+            <h2 className="mt-4 text-balance font-display text-4xl font-semibold tracking-tight sm:text-5xl">
               What can we build for your business?
             </h2>
           </Reveal>

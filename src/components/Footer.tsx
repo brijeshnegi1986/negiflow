@@ -5,35 +5,33 @@ import { Button } from "./ui/Button";
 
 const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
   {
-    title: "What we build",
+    title: "AI Solutions",
     links: [
-      { label: "AI Agents", href: "/#what-we-build" },
-      { label: "AI Automation", href: "/#what-we-build" },
-      { label: "Intelligent Workflows", href: "/#what-we-build" },
-      { label: "Custom AI Tools", href: "/#what-we-build" },
-      { label: "AI Integrations", href: "/#technology" },
+      { label: "AI Sales Agent", href: "/#use-cases" },
+      { label: "AI Support Agent", href: "/#use-cases" },
+      { label: "AI Research Agent", href: "/#use-cases" },
+      { label: "AI Operations", href: "/#use-cases" },
+      { label: "AI Document Processing", href: "/#use-cases" },
     ],
   },
   {
-    title: "AI agents",
+    title: "Design Solutions",
     links: [
-      { label: "Research Agents", href: "/#use-cases" },
-      { label: "Sales & Lead Agents", href: "/#use-cases" },
-      { label: "Customer Support Agents", href: "/#use-cases" },
-      { label: "Content & Marketing Agents", href: "/#use-cases" },
-      { label: "Document Processing Agents", href: "/#use-cases" },
-      { label: "Reporting & Analysis Agents", href: "/#use-cases" },
-      { label: "Knowledge Agents", href: "/#use-cases" },
+      { label: "UX & Product Design", href: "/#capabilities" },
+      { label: "UI Design", href: "/#capabilities" },
+      { label: "Design Systems", href: "/#capabilities" },
+      { label: "UX Research", href: "/#capabilities" },
+      { label: "Product Strategy", href: "/#capabilities" },
     ],
   },
 ];
 
 const AUDIENCE = [
-  "Startups",
-  "Growing Businesses",
-  "Small & Medium Business",
+  "Founders & Leaders",
   "Product Teams",
   "Operations Teams",
+  "Growth Teams",
+  "Customer Teams",
 ];
 
 const BOTTOM_LINKS = [
@@ -47,13 +45,13 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-line bg-paper-alt">
+    <footer className="border-t border-line bg-navy">
       <Container className="py-16 lg:py-20">
         <div className="max-w-lg">
           <Logomark />
-          <p className="mt-6 text-pretty font-display text-2xl font-medium leading-snug text-ink sm:text-[1.75rem]">
-            AI agents and intelligent workflows built around the way your
-            business works.
+          <p className="mt-6 text-pretty font-display text-2xl font-semibold leading-snug text-ink sm:text-[1.75rem]">
+            UX, product thinking and AI, combined to design better
+            experiences and smarter ways of working.
           </p>
           <div className="mt-8">
             <Button href="/#contact" variant="primary">
@@ -82,7 +80,7 @@ export function Footer() {
           ))}
 
           <div>
-            <span className="eyebrow text-ink-4">Who we work with</span>
+            <span className="eyebrow text-ink-4">Who we help</span>
             <ul className="mt-4 flex flex-col gap-3">
               {AUDIENCE.map((item) => (
                 <li key={item} className="text-sm text-ink-2">

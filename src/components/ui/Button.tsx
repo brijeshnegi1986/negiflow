@@ -29,9 +29,9 @@ export function Button({
       <span
         className={cn(
           "flex size-6 items-center justify-center rounded-full transition-all duration-300 ease-out",
-          variant === "primary" && "bg-paper/15 group-hover:bg-paper/25",
+          variant === "primary" && "bg-ink/15 group-hover:bg-ink/25",
           variant === "outline" &&
-            "bg-transparent group-hover:bg-paper/10",
+            "bg-transparent group-hover:bg-ink/10",
           variant === "secondary" && "size-4",
         )}
       >
@@ -46,7 +46,7 @@ export function Button({
       className={cn(
         "group relative inline-flex items-center gap-2.5 whitespace-nowrap",
         variant === "primary" &&
-          "rounded-full bg-blue py-1.5 pl-6 pr-1.5 text-[0.9375rem] font-medium text-paper transition-colors duration-300 hover:bg-blue-ink",
+          "rounded-full bg-blue py-1.5 pl-6 pr-1.5 text-[0.9375rem] font-semibold text-ink transition-colors duration-300 hover:bg-blue-ink",
         variant === "outline" &&
           "rounded-full border border-ink/15 py-1.5 pl-6 pr-1.5 text-[0.9375rem] font-medium text-ink transition-colors duration-300 hover:border-ink/40",
         variant === "secondary" &&

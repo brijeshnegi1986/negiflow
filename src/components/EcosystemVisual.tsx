@@ -3,12 +3,27 @@ const OUTPUT_LABELS = ["Action", "Update", "Notify"];
 
 export function EcosystemVisual() {
   return (
-    <svg
-      viewBox="0 0 620 560"
-      fill="none"
-      aria-hidden="true"
-      className="h-auto w-full max-w-[620px] text-ink"
-    >
+    <div className="w-full max-w-[620px] overflow-hidden rounded-2xl border border-line-strong bg-surface shadow-[0_30px_80px_-40px_rgba(0,0,0,0.6)]">
+      <div className="flex items-center gap-4 border-b border-line px-4 py-3">
+        <div className="flex items-center gap-1.5">
+          <span className="size-2.5 rounded-full bg-ink-4/30" />
+          <span className="size-2.5 rounded-full bg-ink-4/30" />
+          <span className="size-2.5 rounded-full bg-ink-4/30" />
+        </div>
+        <span className="font-mono text-[11px] uppercase tracking-widest text-ink-4">
+          ecosystem.json
+        </span>
+        <span className="ml-auto flex items-center gap-1.5 font-mono text-[11px] text-ink-4">
+          <span className="size-1.5 rounded-full bg-amber" />
+          live
+        </span>
+      </div>
+      <svg
+        viewBox="0 0 620 560"
+        fill="none"
+        aria-hidden="true"
+        className="h-auto w-full text-ink"
+      >
       <defs>
         <pattern
           id="dot-grid-3"
@@ -103,13 +118,14 @@ export function EcosystemVisual() {
           <text
             x="500"
             y={y + 4}
-            className="fill-ink font-mono text-[11px] font-medium uppercase tracking-widest"
+            className="fill-ink font-mono text-[11px] font-semibold uppercase tracking-widest"
             style={{ fontFamily: "var(--font-mono)" }}
           >
             {OUTPUT_LABELS[i]}
           </text>
         </g>
       ))}
-    </svg>
+      </svg>
+    </div>
   );
 }

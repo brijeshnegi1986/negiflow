@@ -1,21 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #faf9f6;
-  --paper-alt: #f2f0e9;
-  --surface: #ffffff;
-  --ink: #1e2235;
-  --ink-2: #3d3f4c;
-  --ink-3: #6c6e7b;
-  --ink-4: #9a9ca6;
-  --line: #e3e1d9;
-  --line-strong: #cfccc1;
+  --paper: #0b0d12;
+  --paper-alt: #14161d;
+  --surface: #191c25;
+  --ink: #f3f4f6;
+  --ink-2: #c1c4cc;
+  --ink-3: #8a8e99;
+  --ink-4: #565a66;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
   --navy: #1e2235;
-  --navy-2: #2a2f47;
+  --navy-2: #262b42;
   --brand-blue: #1a6fd4;
-  --brand-blue-ink: #12508f;
-  --brand-blue-tint: #e6eefb;
-  --brand-amber: #f5a623;
+  --brand-blue-ink: #4a90e2;
+  --brand-blue-tint: rgba(26, 111, 212, 0.14);
+  --brand-amber: #d97706;
 }
 
 @theme inline {
@@ -47,6 +47,7 @@
   --animate-drift: drift 14s ease-in-out infinite;
   --animate-spin-slow: spin 40s linear infinite;
   --animate-radar: radar-pulse 2.8s ease-out infinite;
+  --animate-fade-in: fade-in 0.4s ease-out;
 
   @keyframes flow {
     to {
@@ -83,6 +84,14 @@
       opacity: 0;
     }
   }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
 }
 
 svg circle.animate-radar,
@@ -98,6 +107,7 @@ svg circle.animate-spin-slow {
 html {
   scroll-behavior: smooth;
   -webkit-tap-highlight-color: transparent;
+  color-scheme: dark;
 }
 
 body {
@@ -108,7 +118,7 @@ body {
 
 ::selection {
   background: var(--brand-blue);
-  color: var(--paper);
+  color: var(--ink);
 }
 
 :focus-visible {
@@ -135,7 +145,7 @@ body {
   font-size: 0.75rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .text-balance {
