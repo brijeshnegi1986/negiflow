@@ -64,6 +64,7 @@ export default function RootLayout({
     >
       <body className="min-h-svh bg-paper text-ink antialiased selection:bg-blue selection:text-ink">
         {children}
+        <Analytics />
       </body>
     </html>
   );
