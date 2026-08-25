@@ -59,7 +59,7 @@ export function NodeIcon({
     strokeLinecap: "round" as const,
     strokeLinejoin: "round" as const,
   };
-  const cls = active ? `${className} text-blue` : `${className} text-ink-3`;
+  const cls = active ? `${className} text-ink` : `${className} text-ink-3`;
 
   switch (id) {
     case "slack":

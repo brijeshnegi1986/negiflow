@@ -17,6 +17,11 @@
   --brand-blue-tint: rgba(0, 139, 215, 0.14);
   --brand-amber: #d97706;
   --brand-amber-tint: rgba(217, 119, 6, 0.14);
+  /* Reserved for workflow-execution / success states only (diagram nodes,
+     connections, status ticks) — not a general brand accent. */
+  --brand-green: #22c55e;
+  --brand-green-ink: #4ade80;
+  --brand-green-tint: rgba(34, 197, 94, 0.14);
 
   /* Glass surface — used selectively for floating UI, live panels and
      system visualisations, never as a default card treatment. */
@@ -49,6 +54,9 @@
   --color-blue-tint: var(--brand-blue-tint);
   --color-amber: var(--brand-amber);
   --color-amber-tint: var(--brand-amber-tint);
+  --color-green: var(--brand-green);
+  --color-green-ink: var(--brand-green-ink);
+  --color-green-tint: var(--brand-green-tint);
 
   --font-display: var(--font-manrope);
   --font-sans: var(--font-manrope);

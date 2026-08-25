@@ -22,11 +22,15 @@ type PipelineStage = {
 type DiagramStep = {
   agentStatus: string;
   // Index (0-4) of the connector currently carrying the data pulse, i.e.
-  // the line between stage[segment] and stage[segment+1]. null while a
-  // stage is resting/idle rather than actively transferring data.
+  // the line between stage[segment] and stage[segment+1]. null while no
+  // pulse is in transit.
   activeSegment: number | null;
-  // Index (0-5) of the stage currently receiving focus (lit up).
-  activeStageIdx: number | null;
+  // Index (0-5) of the single stage currently executing (green pulsing
+  // border). null once the run has settled (celebrate) or before it starts.
+  executingIdx: number | null;
+  // Stages 0..completedUpTo are already finished (green tick, dim border).
+  // -1 means nothing has completed yet.
+  completedUpTo: number;
   stageStatus: string | null;
   celebrate?: boolean;
 };
@@ -57,9 +61,10 @@ function pipeline(
   ];
 }
 
-// Five transitions (input->agent, agent->context, context->decision,
-// decision->action, action->output) plus an idle rest and a completed
-// rest — seven steps in total, looped.
+// One stage executes per step, strictly left to right — input, then agent,
+// then context, then decision, then action, then output — each becoming
+// "completed" (ticked) the instant the next one starts executing. A final
+// rest step shows the whole pipeline settled/ticked before it loops.
 function pipelineSteps(labels: {
   toAgent: string;
   toContext: string;
@@ -72,13 +77,13 @@ function pipelineSteps(labels: {
   outputStatus: string;
 }): DiagramStep[] {
   return [
-    { agentStatus: "Idle", activeSegment: null, activeStageIdx: null, stageStatus: null },
-    { agentStatus: labels.toAgent, activeSegment: 0, activeStageIdx: null, stageStatus: null },
-    { agentStatus: labels.toContext, activeSegment: 1, activeStageIdx: 1, stageStatus: labels.contextStatus },
-    { agentStatus: labels.toDecision, activeSegment: 2, activeStageIdx: 2, stageStatus: labels.decisionStatus },
-    { agentStatus: labels.toAction, activeSegment: 3, activeStageIdx: 3, stageStatus: labels.actionStatus },
-    { agentStatus: labels.toOutput, activeSegment: 4, activeStageIdx: 4, stageStatus: labels.outputStatus },
-    { agentStatus: "Complete", activeSegment: null, activeStageIdx: 5, stageStatus: labels.outputStatus, celebrate: true },
+    { agentStatus: "Workflow triggered", activeSegment: null, executingIdx: 0, completedUpTo: -1, stageStatus: null },
+    { agentStatus: labels.toAgent, activeSegment: 0, executingIdx: 1, completedUpTo: 0, stageStatus: null },
+    { agentStatus: labels.toContext, activeSegment: 1, executingIdx: 2, completedUpTo: 1, stageStatus: labels.contextStatus },
+    { agentStatus: labels.toDecision, activeSegment: 2, executingIdx: 3, completedUpTo: 2, stageStatus: labels.decisionStatus },
+    { agentStatus: labels.toAction, activeSegment: 3, executingIdx: 4, completedUpTo: 3, stageStatus: labels.actionStatus },
+    { agentStatus: labels.toOutput, activeSegment: 4, executingIdx: 5, completedUpTo: 4, stageStatus: labels.outputStatus },
+    { agentStatus: "Complete", activeSegment: null, executingIdx: null, completedUpTo: 5, stageStatus: labels.outputStatus, celebrate: true },
   ];
 }
 
@@ -252,8 +257,6 @@ function MiniWorkflowDiagram({ workflow, active }: { workflow: Workflow; active:
   const currentStepRef = useRef(0);
   const dotRef = useRef<SVGCircleElement>(null);
   const gradientId = `node-${workflow.agent.replace(/\s+/g, "-")}`;
-  const agentGradientId = `agent-${workflow.agent.replace(/\s+/g, "-")}`;
-  const decisionGradientId = `decision-${workflow.agent.replace(/\s+/g, "-")}`;
 
   useEffect(() => {
     if (prefersReducedMotion || !active) return;
@@ -301,37 +304,23 @@ function MiniWorkflowDiagram({ workflow, active }: { workflow: Workflow; active:
   }, [prefersReducedMotion, active, workflow]);
 
   const activeStep = prefersReducedMotion ? workflow.steps[2] : active ? workflow.steps[step] : workflow.steps[0];
-  // Stages already reached in this run stay dimly "visited"; only the
-  // current stage is fully lit — a visible progress trail rather than
-  // everything flipping on and off abruptly.
-  const reachedUpTo = activeStep.activeStageIdx ?? (activeStep.activeSegment !== null ? activeStep.activeSegment : -1);
+  const executingIdx = activeStep.celebrate ? null : activeStep.executingIdx;
+  const completedUpTo = activeStep.completedUpTo;
   const diagramLabel = `Workflow architecture: ${workflow.stages.map((s) => s.label).join(" → ")}.`;
 
   return (
     <div role="img" aria-label={diagramLabel} className="w-full">
       <svg viewBox={`0 0 ${VB_W} ${VB_H}`} fill="none" aria-hidden="true" className="h-auto w-full text-ink">
         <defs>
-          <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="var(--surface)" />
-            <stop offset="100%" stopColor="var(--navy-2)" />
-          </linearGradient>
-          <linearGradient id={agentGradientId} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="var(--brand-blue-ink)" />
-            <stop offset="100%" stopColor="var(--brand-blue)" />
-          </linearGradient>
-          <linearGradient id={decisionGradientId} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="var(--brand-amber)" />
-            <stop offset="100%" stopColor="var(--navy-2)" />
-          </linearGradient>
-          <filter id={`glow-${gradientId}`} x="-80%" y="-80%" width="260%" height="260%">
-            <feGaussianBlur stdDeviation="9" />
+          <filter id={`glow-${gradientId}`} x="-120%" y="-120%" width="340%" height="340%">
+            <feGaussianBlur stdDeviation="7" />
           </filter>
         </defs>
 
         {POSITIONS.slice(0, -1).map((from, i) => {
           const to = POSITIONS[i + 1];
           const isCarrying = activeStep.activeSegment === i;
-          const isTravelled = i < reachedUpTo || (i === reachedUpTo && activeStep.activeSegment === null);
+          const isTravelled = i < completedUpTo || (i === completedUpTo && !isCarrying);
           return (
             <line
               key={i}
@@ -339,7 +328,7 @@ function MiniWorkflowDiagram({ workflow, active }: { workflow: Workflow; active:
               y1={from.y}
               x2={to.x}
               y2={to.y}
-              className={isCarrying ? "stroke-blue" : isTravelled ? "stroke-blue/40" : "stroke-line-strong"}
+              className={isCarrying ? "stroke-green" : isTravelled ? "stroke-green/35" : "stroke-line-strong"}
               strokeWidth={isCarrying ? 2 : 1.25}
               strokeDasharray={isCarrying ? "5 6" : "1 6"}
               strokeLinecap="round"
@@ -348,55 +337,85 @@ function MiniWorkflowDiagram({ workflow, active }: { workflow: Workflow; active:
           );
         })}
 
-        <circle ref={dotRef} r="4" className="fill-amber" opacity="0" style={{ transition: "opacity 0.2s ease" }} />
+        <circle ref={dotRef} r="3.5" className="fill-green" opacity="0" style={{ transition: "opacity 0.2s ease" }} />
 
         {workflow.stages.map((stageDef, i) => {
           const pos = POSITIONS[i];
           const isAgent = stageDef.kind === "agent";
-          const isDecision = stageDef.kind === "decision";
-          const isCurrent = activeStep.activeStageIdx === i;
-          const isVisited = i <= reachedUpTo;
-          const fillId = isAgent ? agentGradientId : isCurrent && isDecision ? decisionGradientId : gradientId;
+          const isExecuting = executingIdx === i;
+          const isCompleted = i <= completedUpTo;
+          const half = pos.r * 0.8;
+          const side = half * 2;
           return (
             <g key={stageDef.id} style={{ transition: "opacity 0.4s ease" }}>
               {isAgent && (
-                <circle cx={pos.x} cy={pos.y} r={pos.r + 14} className="fill-blue/10" filter={`url(#glow-${gradientId})`} />
+                <circle cx={pos.x} cy={pos.y} r={pos.r + 16} className="fill-blue/8" filter={`url(#glow-${gradientId})`} />
               )}
-              <circle
-                cx={pos.x}
-                cy={pos.y}
-                r={pos.r}
-                fill={`url(#${fillId})`}
-                className={isAgent ? "" : isCurrent ? "stroke-blue" : isVisited ? "stroke-blue/40" : "stroke-line-strong"}
-                strokeWidth={isCurrent ? 1.6 : 1.1}
-                style={{ transition: "stroke 0.4s ease" }}
+              {isExecuting && (
+                <rect
+                  x={pos.x - half - 5}
+                  y={pos.y - half - 5}
+                  width={side + 10}
+                  height={side + 10}
+                  rx="8"
+                  className="fill-green/15"
+                  filter={`url(#glow-${gradientId})`}
+                />
+              )}
+              <rect
+                x={pos.x - half}
+                y={pos.y - half}
+                width={side}
+                height={side}
+                rx="4"
+                fill={isExecuting ? "var(--navy)" : "var(--surface)"}
+                className={isExecuting ? "stroke-green animate-flow" : isCompleted ? "stroke-green/45" : "stroke-line-strong"}
+                strokeWidth={isExecuting ? 1.75 : 1.1}
+                strokeDasharray={isExecuting ? "4 3" : undefined}
+                style={{ transition: "stroke 0.4s ease, fill 0.4s ease" }}
               />
-              {isAgent && (
-                <circle
-                  cx={pos.x}
-                  cy={pos.y}
-                  r={pos.r - 8}
-                  className="stroke-ink/50 animate-spin-slow"
+              {isAgent && isExecuting && (
+                <rect
+                  x={pos.x - half + 6}
+                  y={pos.y - half + 6}
+                  width={side - 12}
+                  height={side - 12}
+                  rx="2"
+                  className="stroke-ink/40 animate-spin-slow"
                   strokeWidth="1"
                   strokeDasharray="1 3"
                   fill="none"
+                  style={{ transformBox: "fill-box", transformOrigin: "center" }}
                 />
               )}
               <foreignObject x={pos.x - 8} y={pos.y - 8} width="16" height="16">
-                <NodeIcon id={stageDef.icon} active={isCurrent || isAgent} className={isAgent ? "size-4 text-ink" : "size-4 text-ink"} />
+                <NodeIcon id={stageDef.icon} active={isExecuting || isCompleted} className="size-4" />
               </foreignObject>
+              {isCompleted && (
+                <g style={{ transition: "opacity 0.3s ease" }}>
+                  <circle cx={pos.x + half - 1} cy={pos.y - half + 1} r="6.5" fill="var(--paper)" className="stroke-green" strokeWidth="1.1" />
+                  <path
+                    d={`M ${pos.x + half - 4} ${pos.y - half + 1.2} l 1.6 1.8 l 3.4 -3.6`}
+                    className="stroke-green"
+                    strokeWidth="1.3"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    fill="none"
+                  />
+                </g>
+              )}
               <text
                 x={pos.x}
-                y={pos.y + pos.r + 16}
+                y={pos.y + half + 16}
                 textAnchor="middle"
-                className={isCurrent || isAgent ? "fill-ink" : "fill-ink-3"}
-                style={{ fontFamily: "var(--font-sans)", fontSize: "10.5px", fontWeight: isCurrent || isAgent ? 700 : 600, transition: "fill 0.4s ease" }}
+                className={isExecuting || isCompleted ? "fill-ink" : "fill-ink-3"}
+                style={{ fontFamily: "var(--font-sans)", fontSize: "10.5px", fontWeight: isExecuting || isAgent ? 700 : 600, transition: "fill 0.4s ease" }}
               >
                 {stageDef.label}
               </text>
               <text
                 x={pos.x}
-                y={pos.y + pos.r + 27}
+                y={pos.y + half + 27}
                 textAnchor="middle"
                 className="fill-ink-4"
                 style={{ fontFamily: "var(--font-mono)", fontSize: "7.5px", letterSpacing: "0.08em" }}
@@ -421,7 +440,7 @@ function MiniWorkflowDiagram({ workflow, active }: { workflow: Workflow; active:
 
 function WorkflowCard({ workflow, active }: { workflow: Workflow; active: boolean }) {
   return (
-    <div className="mx-auto grid w-full max-w-7xl gap-8 rounded-3xl border border-line-strong bg-surface p-7 shadow-[0_40px_100px_-50px_rgba(0,0,0,0.7)] sm:p-10 lg:grid-cols-2 lg:items-center lg:gap-10 lg:p-12">
+    <div className="mx-auto grid w-full max-w-7xl gap-10 rounded-3xl border border-line-strong bg-surface p-8 shadow-[0_40px_100px_-50px_rgba(0,0,0,0.7)] sm:p-12 lg:min-h-135 lg:grid-cols-2 lg:items-center lg:gap-14 lg:p-16">
       <div>
         <span className="text-sm text-ink-3">{workflow.agent}</span>
         <h3 className="mt-2 text-balance font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
@@ -436,6 +455,23 @@ function WorkflowCard({ workflow, active }: { workflow: Workflow; active: boolea
         </div>
       </div>
       <MiniWorkflowDiagram workflow={workflow} active={active} />
+    </div>
+  );
+}
+
+// A dim, blurred sliver of the next card in the sequence, shown directly
+// beneath the current one so the empty space below never reads as "end of
+// content" — it reads as "there's more, keep scrolling." Purely decorative
+// (aria-hidden): the real card underneath becomes properly accessible once
+// it scrolls into its own place in the stack.
+function CardPeek({ eyebrow, title }: { eyebrow: string; title: string }) {
+  return (
+    <div aria-hidden="true" className="pointer-events-none mx-auto mt-3 w-full max-w-7xl">
+      <div className="h-5 rounded-t-2xl bg-linear-to-b from-white/4 to-transparent" />
+      <div className="-mt-3 overflow-hidden rounded-2xl border border-line-strong bg-surface/70 px-8 py-5 opacity-55 blur-[0.5px] sm:px-10">
+        <span className="font-mono text-[10px] uppercase tracking-widest text-ink-4">{eyebrow}</span>
+        <p className="mt-1 truncate font-display text-lg font-semibold text-ink-2">{title}</p>
+      </div>
     </div>
   );
 }
@@ -492,9 +528,11 @@ const CARD_SCALE_STEP = 0.012;
 
 function StackedCard({
   index,
+  peek,
   children,
 }: {
   index: number;
+  peek?: { eyebrow: string; title: string };
   children: (active: boolean) => React.ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -508,6 +546,7 @@ function StackedCard({
         <Container>
           <div style={{ transform: `scale(${scale})`, transformOrigin: "top center" }}>
             {children(active)}
+            {peek && <CardPeek eyebrow={peek.eyebrow} title={peek.title} />}
           </div>
         </Container>
       </div>
@@ -554,11 +593,15 @@ export function WorkflowShowcase() {
         </Container>
       ) : (
         <div className="mt-14 lg:mt-16">
-          {WORKFLOWS.map((workflow, i) => (
-            <StackedCard key={workflow.agent} index={i}>
-              {(active) => <WorkflowCard workflow={workflow} active={active} />}
-            </StackedCard>
-          ))}
+          {WORKFLOWS.map((workflow, i) => {
+            const next = WORKFLOWS[i + 1];
+            const peek = next ? { eyebrow: next.agent, title: next.title } : { eyebrow: "Get started", title: "What would you automate?" };
+            return (
+              <StackedCard key={workflow.agent} index={i} peek={peek}>
+                {(active) => <WorkflowCard workflow={workflow} active={active} />}
+              </StackedCard>
+            );
+          })}
           <StackedCard index={WORKFLOWS.length}>{() => <FinalCard />}</StackedCard>
         </div>
       )}
