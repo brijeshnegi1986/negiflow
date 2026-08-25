@@ -738,7 +738,6 @@ const CARD_TOP_VH = 10;
 // stagger fixed — this is what leaves the earlier card's top edge visibly
 // peeking out above the one that just covered it, forming a fanned deck.
 const CARD_STAGGER_PX = 16;
-const CARD_SCALE_STEP = 0.05;
 
 // A single earlier attempt at this used one `position: sticky` element per
 // card, each in its own tall wrapper. That's the classic pure-CSS approach,
@@ -777,7 +776,6 @@ function computeStackedTransform(index: number, total: number, progress: number)
 
   const stagger = index * CARD_STAGGER_PX;
   const enterOffsetVh = (1 - enter) * 100;
-  const targetScale = 1 - (total - 1 - index) * CARD_SCALE_STEP;
 
   // How many cards deep this one is currently buried — as a *continuous*
   // number, not a step that snaps between fixed states. `progress * units`
@@ -785,17 +783,22 @@ function computeStackedTransform(index: number, total: number, progress: number)
   // card's own settle unit gives 0 the instant the next card begins
   // entering, rising smoothly to 1 exactly as that card finishes, then
   // continuing to rise as the card after *that* arrives. That's what makes
-  // the blur/dim (and the scale-down, driven off the same value) track the
-  // incoming card's motion directly — none at rest, gradually more as the
-  // next card physically arrives, never a jump cut. The last card has
-  // nothing arriving after it, so it's pinned at 0 — it just holds, using
-  // the phantom final unit's scroll purely as dwell time.
+  // the dim/scale-down track the incoming card's motion directly — none at
+  // rest, gradually more as the next card physically arrives, never a jump
+  // cut. The last card has nothing arriving after it, so it's pinned at 0
+  // — it just holds, using the phantom final unit's scroll purely as
+  // dwell time.
   const maxDepth = total - 1 - index;
   const depth = isLast ? 0 : clamp(progress * units - settleUnit, 0, maxDepth);
-  const receded = maxDepth > 0 ? depth / maxDepth : 0;
-  const scale = 1 - (1 - targetScale) * receded;
+
+  // `filter: blur()` used to carry most of the "this card is behind"
+  // read, but it's one of the more expensive things a browser can repaint
+  // every scroll frame — removed. Scale now does that job instead, and
+  // front-loaded so it doesn't need blur's help: the very first card that
+  // covers this one already shrinks it a clearly visible 10%, rather than
+  // the ~5% a linear falloff across the whole remaining stack would give.
+  const scale = depth <= 1 ? lerp(1, 0.9, depth) : lerp(0.9, 0.78, (depth - 1) / Math.max(1, maxDepth - 1));
   const opacity = depth <= 1 ? lerp(1, 0.5, depth) : lerp(0.5, 0.06, depth - 1);
-  const blur = depth <= 1 ? lerp(0, 1.5, depth) : lerp(1.5, 4, depth - 1);
 
   // Active (diagram animating) only for the current front card.
   const active = depth < 0.4 && enter > 0.65;
@@ -808,11 +811,10 @@ function computeStackedTransform(index: number, total: number, progress: number)
       // Rounded rather than left at full float precision — once a card
       // plateaus (fully settled, fully receded, or not yet started), the
       // rounded string comes out byte-identical frame to frame, which is
-      // what lets the caller skip re-writing (and re-compositing/re-
-      // blurring) a card whose value hasn't actually changed.
+      // what lets the caller skip re-writing (and re-compositing) a card
+      // whose value hasn't actually changed.
       transform: `translateY(calc(${enterOffsetVh.toFixed(2)}vh + ${stagger}px)) scale(${scale.toFixed(4)})`,
       opacity: Number(opacity.toFixed(3)),
-      filter: blur > 0.01 ? `blur(${blur.toFixed(2)}px)` : undefined,
       transformOrigin: "top center",
     } as const,
   };
@@ -849,25 +851,24 @@ export function WorkflowShowcase() {
   const [activeFlags, setActiveFlags] = useState<boolean[]>(() => WORKFLOWS.map(() => false));
   // What was actually last written to each card's DOM node, so an unchanged
   // card (already fully settled, already maxed-out/receded, or not yet
-  // started) can be skipped entirely instead of re-writing — and forcing
-  // the browser to re-blur/re-composite — a `filter` value that's identical
-  // to what's already there. At any given scroll position only one or two
-  // cards are actually mid-transition; this is what stops the other four
-  // from doing pointless work every single frame.
-  const lastWritten = useRef<{ transform: string; opacity: string; filter: string }[]>(
-    Array.from({ length: STACK_TOTAL }, () => ({ transform: "", opacity: "", filter: "" })),
+  // started) can be skipped entirely instead of re-writing a value that's
+  // identical to what's already there. At any given scroll position only
+  // one or two cards are actually mid-transition; this is what stops the
+  // other four from doing pointless work every single frame.
+  const lastWritten = useRef<{ transform: string; opacity: string }[]>(
+    Array.from({ length: STACK_TOTAL }, () => ({ transform: "", opacity: "" })),
   );
 
-  // Transform/opacity/filter change on essentially every scroll frame.
-  // Piping that through React state (setProgress → re-render every card's
-  // JSX every frame) was the actual source of the jerkiness — six cards'
-  // worth of reconciliation work stacked on top of `filter: blur()`
-  // repaints, every single frame. Writing the computed styles straight to
-  // each card's DOM node here skips React's render cycle for the hot path
-  // entirely, the same way the diagram's own particle animation already
-  // does. `active` (which gates the diagram's animation) changes rarely —
-  // once per card transition, not every frame — so it's the only piece
-  // still routed through state, and only when it actually changes.
+  // Transform/opacity change on essentially every scroll frame. Piping
+  // that through React state (setProgress → re-render every card's JSX
+  // every frame) was the actual source of the jerkiness — six cards'
+  // worth of reconciliation work every single frame. Writing the computed
+  // styles straight to each card's DOM node here skips React's render
+  // cycle for the hot path entirely, the same way the diagram's own
+  // particle animation already does. `active` (which gates the diagram's
+  // animation) changes rarely — once per card transition, not every frame
+  // — so it's the only piece still routed through state, and only when it
+  // actually changes.
   useMotionValueEvent(scrollYProgress, "change", (v) => {
     const nextActive: boolean[] = new Array(WORKFLOWS.length);
     let activeChanged = false;
@@ -877,7 +878,6 @@ export function WorkflowShowcase() {
       if (el) {
         const cache = lastWritten.current[i];
         const opacityStr = String(style.opacity);
-        const filterStr = style.filter ?? "none";
         if (cache.transform !== style.transform) {
           el.style.transform = style.transform;
           cache.transform = style.transform;
@@ -885,10 +885,6 @@ export function WorkflowShowcase() {
         if (cache.opacity !== opacityStr) {
           el.style.opacity = opacityStr;
           cache.opacity = opacityStr;
-        }
-        if (cache.filter !== filterStr) {
-          el.style.filter = filterStr;
-          cache.filter = filterStr;
         }
       }
       if (i < WORKFLOWS.length) {
@@ -954,7 +950,7 @@ export function WorkflowShowcase() {
                       cardEls.current[i] = el;
                     }}
                     className="absolute inset-x-0 flex justify-center"
-                    style={{ ...style, zIndex, willChange: "transform, opacity, filter" }}
+                    style={{ ...style, zIndex, willChange: "transform, opacity" }}
                   >
                     <MeasuredHeight
                       onHeight={(h) =>
@@ -975,7 +971,7 @@ export function WorkflowShowcase() {
                       cardEls.current[i] = el;
                     }}
                     className="absolute inset-x-0 flex justify-center"
-                    style={{ ...style, zIndex, willChange: "transform, opacity, filter" }}
+                    style={{ ...style, zIndex, willChange: "transform, opacity" }}
                   >
                     <FinalCard />
                   </div>
