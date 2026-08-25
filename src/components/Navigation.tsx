@@ -6,17 +6,15 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Container } from "./ui/Container";
 import { Logomark } from "./ui/Logomark";
 import { Button } from "./ui/Button";
-import { Close, Menu, ChevronDown, ArrowUpRight } from "./ui/icons";
+import { Close, Menu, ChevronDown, ArrowUpRight, GitHub } from "./ui/icons";
 import { cn } from "@/lib/utils";
 
-type MenuItem = { title: string; description: string; href: string };
+type MenuItem = { title: string; href: string };
 type MenuColumn = { heading: string; items: MenuItem[] };
 type MegaMenu = {
   id: string;
   label: string;
   columns: MenuColumn[];
-  footerEyebrow: string;
-  footerTitle: string;
   footerCta: string;
   footerHref: string;
 };
@@ -28,23 +26,21 @@ const AI_SOLUTIONS: MegaMenu = {
     {
       heading: "AI Agents",
       items: [
-        { title: "AI Sales Agent", description: "Qualify leads and automate follow-ups", href: "/#use-cases" },
-        { title: "AI Support Agent", description: "Answer, route and escalate customer enquiries", href: "/#use-cases" },
-        { title: "AI Research Agent", description: "Research, analyse and summarise information", href: "/#use-cases" },
-        { title: "AI Social Media Agent", description: "Research, create and manage social content", href: "/#use-cases" },
+        { title: "AI Sales Agent", href: "/#use-cases" },
+        { title: "AI Support Agent", href: "/#use-cases" },
+        { title: "AI Research Agent", href: "/#use-cases" },
+        { title: "AI Social Media Agent", href: "/#use-cases" },
       ],
     },
     {
       heading: "AI Workflows",
       items: [
-        { title: "AI Operations", description: "Automate repetitive business processes", href: "/#use-cases" },
-        { title: "AI Document Processing", description: "Extract, validate and move information", href: "/#use-cases" },
-        { title: "AI Reporting & Insights", description: "Turn business data into useful reports", href: "/#use-cases" },
+        { title: "AI Operations", href: "/#use-cases" },
+        { title: "AI Document Processing", href: "/#use-cases" },
+        { title: "AI Reporting & Insights", href: "/#use-cases" },
       ],
     },
   ],
-  footerEyebrow: "Don't see what you need?",
-  footerTitle: "We build custom AI solutions around your workflow.",
   footerCta: "Explore AI Solutions",
   footerHref: "/#use-cases",
 };
@@ -56,22 +52,20 @@ const DESIGN_SOLUTIONS: MegaMenu = {
     {
       heading: "Product",
       items: [
-        { title: "UX & Product Design", description: "Research, flows and product experiences", href: "/#capabilities" },
-        { title: "UI Design", description: "Interfaces designed around your users", href: "/#capabilities" },
-        { title: "Design Systems", description: "Scalable systems for consistent products", href: "/#capabilities" },
+        { title: "UX & Product Design", href: "/#capabilities" },
+        { title: "UI Design", href: "/#capabilities" },
+        { title: "Design Systems", href: "/#capabilities" },
       ],
     },
     {
       heading: "Experience",
       items: [
-        { title: "UX Research", description: "Understand users and identify opportunities", href: "/#capabilities" },
-        { title: "Product Strategy", description: "Turn problems into clearer product direction", href: "/#capabilities" },
-        { title: "Design & AI", description: "Explore how AI can improve digital experiences", href: "/#capabilities" },
+        { title: "UX Research", href: "/#capabilities" },
+        { title: "Product Strategy", href: "/#capabilities" },
+        { title: "Design & AI", href: "/#capabilities" },
       ],
     },
   ],
-  footerEyebrow: "Have a digital product?",
-  footerTitle: "Let's design a better experience.",
   footerCta: "Explore Design Solutions",
   footerHref: "/#capabilities",
 };
@@ -83,77 +77,67 @@ const WHO_WE_HELP: MegaMenu = {
     {
       heading: "By team",
       items: [
-        { title: "Founders & Leaders", description: "Too much manual work.", href: "/#who-we-help" },
-        { title: "Product Teams", description: "Experiences that need improving.", href: "/#who-we-help" },
-        { title: "Operations Teams", description: "Disconnected systems.", href: "/#who-we-help" },
-        { title: "Growth Teams", description: "Repetitive, manual growth work.", href: "/#who-we-help" },
-        { title: "Customer Teams", description: "Support requests that pile up.", href: "/#who-we-help" },
+        { title: "Founders & Leaders", href: "/#who-we-help" },
+        { title: "Product Teams", href: "/#who-we-help" },
+        { title: "Operations Teams", href: "/#who-we-help" },
+        { title: "Growth Teams", href: "/#who-we-help" },
+        { title: "Customer Teams", href: "/#who-we-help" },
       ],
     },
     {
       heading: "By business",
       items: [
-        { title: "Startups", description: "Small team, big workload.", href: "/#who-we-help" },
-        { title: "Growing Businesses", description: "Processes that haven't kept up.", href: "/#who-we-help" },
-        { title: "Mid-size Organisations", description: "Systems that don't talk to each other.", href: "/#who-we-help" },
+        { title: "Startups", href: "/#who-we-help" },
+        { title: "Growing Businesses", href: "/#who-we-help" },
+        { title: "Mid-size Organisations", href: "/#who-we-help" },
       ],
     },
   ],
-  footerEyebrow: "Have a problem worth solving?",
-  footerTitle: "Tell us what you're trying to improve.",
   footerCta: "Let's talk",
   footerHref: "/#contact",
 };
 
 const MEGA_MENUS: MegaMenu[] = [AI_SOLUTIONS, DESIGN_SOLUTIONS, WHO_WE_HELP];
 
+// A compact panel anchored directly under its trigger — fixed width, not a
+// full-width section — so it reads as a floating navigation control rather
+// than a page section of its own.
 function MegaMenuPanel({ menu }: { menu: MegaMenu }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: -6 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -6 }}
-      transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-      className="glass-panel-elevated absolute top-full left-1/2 w-screen -translate-x-1/2"
+      initial={{ opacity: 0, y: -6, scale: 0.98 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, y: -6, scale: 0.98 }}
+      transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+      className="glass-panel-elevated absolute top-full left-0 mt-5 w-72 origin-top-left rounded-2xl"
     >
-      <Container className="grid grid-cols-2 gap-10 py-10">
+      <div className="flex flex-col gap-4 p-3">
         {menu.columns.map((column) => (
           <div key={column.heading}>
-            <span className="eyebrow text-ink-4">{column.heading}</span>
-            <div className="mt-3 flex flex-col gap-0.5">
+            <span className="eyebrow px-2 text-ink-4">{column.heading}</span>
+            <div className="mt-1.5 flex flex-col">
               {column.items.map((item) => (
                 <Link
                   key={item.title}
                   href={item.href}
-                  className="group -mx-3 flex items-start justify-between gap-3 rounded-xl px-3 py-3 transition-colors duration-150 hover:bg-ink/[0.06]"
+                  className="group flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-sm font-medium text-ink-2 transition-colors duration-150 hover:bg-ink/6 hover:text-ink"
                 >
-                  <div>
-                    <p className="font-medium text-ink transition-colors duration-150 group-hover:text-blue">
-                      {item.title}
-                    </p>
-                    <p className="mt-0.5 text-sm text-ink-3">{item.description}</p>
-                  </div>
-                  <ArrowUpRight className="mt-1 size-3.5 shrink-0 text-ink-4 opacity-0 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-blue group-hover:opacity-100" />
+                  {item.title}
+                  <ArrowUpRight className="size-3.5 shrink-0 text-ink-4 opacity-0 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-blue group-hover:opacity-100" />
                 </Link>
               ))}
             </div>
           </div>
         ))}
-      </Container>
-      <div className="border-t border-line bg-paper-alt/60">
-        <Container className="flex flex-col items-start justify-between gap-4 py-6 sm:flex-row sm:items-center">
-          <div>
-            <span className="eyebrow text-amber">{menu.footerEyebrow}</span>
-            <p className="mt-1.5 text-base text-ink-2">{menu.footerTitle}</p>
-          </div>
-          <Link
-            href={menu.footerHref}
-            className="group inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-blue"
-          >
-            {menu.footerCta}
-            <ArrowUpRight className="size-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </Link>
-        </Container>
+      </div>
+      <div className="border-t border-line px-3 py-3">
+        <Link
+          href={menu.footerHref}
+          className="group inline-flex items-center gap-1.5 text-xs font-semibold text-blue"
+        >
+          {menu.footerCta}
+          <ArrowUpRight className="size-3 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </Link>
       </div>
     </motion.div>
   );
@@ -183,41 +167,38 @@ function DesktopNav() {
     return () => window.removeEventListener("keydown", onKey);
   }, [openMenu]);
 
-  const activeMenu = MEGA_MENUS.find((m) => m.id === openMenu);
-
   return (
-    <div
-      className="hidden lg:block"
-      onMouseEnter={cancelClose}
-      onMouseLeave={scheduleClose}
-    >
-      <nav className="flex items-center gap-8">
-        {MEGA_MENUS.map((menu) => (
-          <button
+    <nav className="hidden items-center gap-1 lg:flex">
+      {MEGA_MENUS.map((menu) => {
+        const isOpen = openMenu === menu.id;
+        return (
+          <div
             key={menu.id}
-            type="button"
-            aria-haspopup="true"
-            aria-expanded={openMenu === menu.id}
-            onMouseEnter={() => setOpenMenu(menu.id)}
-            onClick={() => setOpenMenu((m) => (m === menu.id ? null : menu.id))}
-            className={cn(
-              "flex items-center gap-1.5 text-[0.9375rem] font-medium transition-colors duration-200",
-              openMenu === menu.id ? "text-ink" : "text-ink-2 hover:text-ink",
-            )}
+            className="relative"
+            onMouseEnter={() => {
+              cancelClose();
+              setOpenMenu(menu.id);
+            }}
+            onMouseLeave={scheduleClose}
           >
-            {menu.label}
-            <ChevronDown
+            <button
+              type="button"
+              aria-haspopup="true"
+              aria-expanded={isOpen}
+              onClick={() => setOpenMenu((m) => (m === menu.id ? null : menu.id))}
               className={cn(
-                "size-3.5 transition-transform duration-200",
-                openMenu === menu.id && "rotate-180",
+                "flex items-center gap-1.5 px-3.5 py-2 text-[0.9375rem] font-medium transition-colors duration-200",
+                isOpen ? "text-ink" : "text-ink-2 hover:text-ink",
               )}
-            />
-          </button>
-        ))}
-      </nav>
-
-      <AnimatePresence>{activeMenu && <MegaMenuPanel menu={activeMenu} />}</AnimatePresence>
-    </div>
+            >
+              {menu.label}
+              <ChevronDown className={cn("size-3.5 transition-transform duration-200", isOpen && "rotate-180")} />
+            </button>
+            <AnimatePresence>{isOpen && <MegaMenuPanel menu={menu} />}</AnimatePresence>
+          </div>
+        );
+      })}
+    </nav>
   );
 }
 
@@ -275,6 +256,26 @@ function MobileAccordionSection({ menu }: { menu: MegaMenu }) {
   );
 }
 
+const GITHUB_URL = "https://github.com/jeshnegi";
+
+// `stat` is intentionally left unpassed for now — there's no live GitHub API
+// wired up yet, and showing a made-up number would be worse than showing
+// none. Pass a real value here once that data source exists.
+function GitHubLink({ stat }: { stat?: string }) {
+  return (
+    <Link
+      href={GITHUB_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="hidden items-center gap-2 rounded-lg border border-transparent px-3 py-2 text-sm font-medium text-ink-2 transition-all duration-200 hover:border-line hover:bg-ink/4 hover:text-ink lg:flex"
+    >
+      <GitHub className="size-4" />
+      GitHub
+      {stat && <span className="font-mono text-xs text-ink-4">{stat}</span>}
+    </Link>
+  );
+}
+
 export function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -307,27 +308,31 @@ export function Navigation() {
             scrolled ? "h-15" : "h-17",
           )}
         >
-          <Link href="/#top" className="shrink-0" onClick={() => setOpen(false)}>
-            <Logomark />
-          </Link>
-
-          <DesktopNav />
-
-          <div className="hidden lg:block">
-            <Button href="/#contact" variant="primary">
-              Let&rsquo;s talk
-            </Button>
+          <div className="flex items-center gap-x-6 lg:gap-x-8">
+            <Link href="/#top" className="shrink-0" onClick={() => setOpen(false)}>
+              <Logomark />
+            </Link>
+            <DesktopNav />
           </div>
 
-          <button
-            type="button"
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            onClick={() => setOpen((v) => !v)}
-            className="flex size-10 items-center justify-center rounded-full text-ink lg:hidden"
-          >
-            {open ? <Close className="size-5" /> : <Menu className="size-5" />}
-          </button>
+          <div className="flex items-center gap-x-2 lg:gap-x-3">
+            <GitHubLink />
+            <div className="hidden lg:block">
+              <Button href="/#contact" variant="primary">
+                Let&rsquo;s talk
+              </Button>
+            </div>
+
+            <button
+              type="button"
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              onClick={() => setOpen((v) => !v)}
+              className="flex size-10 items-center justify-center rounded-full text-ink lg:hidden"
+            >
+              {open ? <Close className="size-5" /> : <Menu className="size-5" />}
+            </button>
+          </div>
         </Container>
 
         <AnimatePresence>
@@ -343,10 +348,19 @@ export function Navigation() {
                 {MEGA_MENUS.map((menu) => (
                   <MobileAccordionSection key={menu.id} menu={menu} />
                 ))}
-                <div className="pt-6 pb-2">
+                <div className="flex flex-col gap-3 pt-6 pb-2">
                   <Button href="/#contact" variant="primary" className="w-full justify-center">
                     Let&rsquo;s talk
                   </Button>
+                  <Link
+                    href={GITHUB_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 py-2 text-sm font-medium text-ink-2"
+                  >
+                    <GitHub className="size-4" />
+                    GitHub
+                  </Link>
                 </div>
               </Container>
             </motion.div>

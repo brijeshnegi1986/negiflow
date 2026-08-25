@@ -1,38 +1,44 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useScroll, useMotionValueEvent } from "framer-motion";
 import { Container } from "./ui/Container";
 import { Reveal } from "./ui/Reveal";
 import { Button } from "./ui/Button";
 import { NodeIcon, type NodeIconId } from "./ui/workflow-icons";
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
+import { cn } from "@/lib/utils";
 
-// A workflow is modelled as a real agent pipeline — input, the agent
-// itself, the context it consults, the decision it makes, the action it
-// takes and the output that's produced — rather than a hub of tools
-// orbiting the agent. The agent is always stage index 1; the other five
-// stages carry the workflow's specific tools/concepts.
-type PipelineStage = {
+// Each workflow gets its own graph — its own node count, branching pattern
+// and step choreography — rather than every card being a reskin of the
+// same six-stage pipeline. A shared renderer (square glass nodes, green
+// execution states, animated particles) keeps the visual language
+// consistent; the *shape* of each graph is what varies card to card.
+type FlowNode = {
   id: string;
-  kind: "input" | "agent" | "context" | "decision" | "action" | "output";
-  label: string;
+  x: number;
+  y: number;
+  half: number;
   icon: NodeIconId;
+  label: string;
+  sub: string;
+  emphasis?: boolean; // the node that keeps a permanent, subtle identity glow
 };
 
-type DiagramStep = {
-  agentStatus: string;
-  // Index (0-4) of the connector currently carrying the data pulse, i.e.
-  // the line between stage[segment] and stage[segment+1]. null while no
-  // pulse is in transit.
-  activeSegment: number | null;
-  // Index (0-5) of the single stage currently executing (green pulsing
-  // border). null once the run has settled (celebrate) or before it starts.
-  executingIdx: number | null;
-  // Stages 0..completedUpTo are already finished (green tick, dim border).
-  // -1 means nothing has completed yet.
-  completedUpTo: number;
-  stageStatus: string | null;
-  celebrate?: boolean;
+type FlowLine = { id: string; from: string; to: string };
+
+type FlowStep = {
+  status: string;
+  executing: string[];
+  completed: string[];
+  lines: string[]; // line ids carrying a particle this step
+};
+
+type WorkflowDiagram = {
+  viewBox: { w: number; h: number };
+  nodes: FlowNode[];
+  lines: FlowLine[];
+  steps: FlowStep[];
 };
 
 type Workflow = {
@@ -40,347 +46,543 @@ type Workflow = {
   title: string;
   description: string;
   outcome: string;
-  stages: PipelineStage[]; // exactly 6: input, agent, context, decision, action, output
-  steps: DiagramStep[];
+  diagram: WorkflowDiagram;
+  // Alternates the identity node's colour between the two brand accents so
+  // the stacked cards don't all read as the same recoloured demo — blue
+  // stays the dominant colour overall (per the site's colour roles), amber
+  // shows up on a couple of cards for variety.
+  accent: "blue" | "amber";
 };
 
-function pipeline(
-  input: [string, NodeIconId],
-  context: [string, NodeIconId],
-  decision: [string, NodeIconId],
-  action: [string, NodeIconId],
-  output: [string, NodeIconId],
-): PipelineStage[] {
-  return [
-    { id: "input", kind: "input", label: input[0], icon: input[1] },
-    { id: "agent", kind: "agent", label: "AI Agent", icon: "chat" },
-    { id: "context", kind: "context", label: context[0], icon: context[1] },
-    { id: "decision", kind: "decision", label: decision[0], icon: decision[1] },
-    { id: "action", kind: "action", label: action[0], icon: action[1] },
-    { id: "output", kind: "output", label: output[0], icon: output[1] },
-  ];
+// ---- layout helpers --------------------------------------------------
+
+const LABEL_H = 20; // vertical space reserved below a node for its two-line label
+const TIER_GAP = 17; // additional breathing room between tiers
+
+type TierSpec = {
+  nodes: { id: string; icon: NodeIconId; label: string; sub: string; emphasis?: boolean }[];
+  half: number;
+  spanWidth?: number; // omit for a single centered node
+  centerX?: number; // override horizontal center for this tier (e.g. an asymmetric branch)
+};
+
+// Stacks tiers straight down a column, evenly spacing multi-node rows
+// across `spanWidth` — this is what makes fan-in/fan-out convergence and
+// divergence trivial to lay out without hand-computing every coordinate.
+function layoutColumn(tiers: TierSpec[], columnWidth: number, topMargin = 18): { nodes: FlowNode[]; height: number } {
+  const nodes: FlowNode[] = [];
+  let cursor = topMargin;
+  for (const tier of tiers) {
+    const cy = cursor + tier.half;
+    const cx = tier.centerX ?? columnWidth / 2;
+    const span = tier.spanWidth ?? 0;
+    const n = tier.nodes.length;
+    tier.nodes.forEach((node, i) => {
+      const x = n === 1 ? cx : cx - span / 2 + (span * i) / (n - 1);
+      nodes.push({ ...node, x, y: cy, half: tier.half });
+    });
+    cursor = cy + tier.half + LABEL_H + TIER_GAP;
+  }
+  return { nodes, height: cursor - TIER_GAP + 14 };
 }
 
-// One stage executes per step, strictly left to right — input, then agent,
-// then context, then decision, then action, then output — each becoming
-// "completed" (ticked) the instant the next one starts executing. A final
-// rest step shows the whole pipeline settled/ticked before it loops.
-function pipelineSteps(labels: {
-  toAgent: string;
-  toContext: string;
-  toDecision: string;
-  toAction: string;
-  toOutput: string;
-  contextStatus: string;
-  decisionStatus: string;
-  actionStatus: string;
-  outputStatus: string;
-}): DiagramStep[] {
-  return [
-    { agentStatus: "Workflow triggered", activeSegment: null, executingIdx: 0, completedUpTo: -1, stageStatus: null },
-    { agentStatus: labels.toAgent, activeSegment: 0, executingIdx: 1, completedUpTo: 0, stageStatus: null },
-    { agentStatus: labels.toContext, activeSegment: 1, executingIdx: 2, completedUpTo: 1, stageStatus: labels.contextStatus },
-    { agentStatus: labels.toDecision, activeSegment: 2, executingIdx: 3, completedUpTo: 2, stageStatus: labels.decisionStatus },
-    { agentStatus: labels.toAction, activeSegment: 3, executingIdx: 4, completedUpTo: 3, stageStatus: labels.actionStatus },
-    { agentStatus: labels.toOutput, activeSegment: 4, executingIdx: 5, completedUpTo: 4, stageStatus: labels.outputStatus },
-    { agentStatus: "Complete", activeSegment: null, executingIdx: null, completedUpTo: 5, stageStatus: labels.outputStatus, celebrate: true },
-  ];
+function resolveLines(nodes: FlowNode[], lines: FlowLine[]) {
+  const byId = new Map(nodes.map((n) => [n.id, n]));
+  return lines.map((line) => {
+    const from = byId.get(line.from)!;
+    const to = byId.get(line.to)!;
+    return { id: line.id, from: line.from, to: line.to, x1: from.x, y1: from.y + from.half, x2: to.x, y2: to.y - to.half };
+  });
 }
+
+// ---- workflow 1 — AI Growth Manager (multi-source → agent → gate → fan-out)
+
+const wf1 = layoutColumn(
+  [
+    { nodes: [{ id: "trigger", icon: "bolt", label: "Trigger", sub: "MANUAL / SCHEDULE" }], half: 12 },
+    {
+      nodes: [
+        { id: "rss", icon: "rss", label: "RSS", sub: "SOURCE" },
+        { id: "reddit", icon: "reddit", label: "Reddit", sub: "SOURCE" },
+        { id: "linkedin", icon: "linkedin", label: "LinkedIn", sub: "SOURCE" },
+        { id: "medium", icon: "medium", label: "Medium", sub: "SOURCE" },
+      ],
+      half: 16,
+      spanWidth: 340,
+    },
+    { nodes: [{ id: "agent", icon: "chat", label: "AI Agent", sub: "ANALYSE", emphasis: true }], half: 23 },
+    { nodes: [{ id: "opportunity", icon: "bulb", label: "Opportunity Detection", sub: "SCORE" }], half: 18 },
+    { nodes: [{ id: "approval", icon: "shield", label: "Human Approval", sub: "APPROVE / REJECT" }], half: 18 },
+    {
+      nodes: [
+        { id: "instagram", icon: "instagram", label: "Instagram", sub: "PUBLISH" },
+        { id: "facebook", icon: "facebook", label: "Facebook", sub: "PUBLISH" },
+        { id: "x", icon: "x", label: "X", sub: "PUBLISH" },
+      ],
+      half: 16,
+      spanWidth: 220,
+    },
+  ],
+  440,
+);
+
+const WF1_DIAGRAM: WorkflowDiagram = {
+  viewBox: { w: 440, h: wf1.height },
+  nodes: wf1.nodes,
+  lines: [
+    { id: "t-rss", from: "trigger", to: "rss" },
+    { id: "t-reddit", from: "trigger", to: "reddit" },
+    { id: "t-linkedin", from: "trigger", to: "linkedin" },
+    { id: "t-medium", from: "trigger", to: "medium" },
+    { id: "rss-agent", from: "rss", to: "agent" },
+    { id: "reddit-agent", from: "reddit", to: "agent" },
+    { id: "linkedin-agent", from: "linkedin", to: "agent" },
+    { id: "medium-agent", from: "medium", to: "agent" },
+    { id: "agent-opportunity", from: "agent", to: "opportunity" },
+    { id: "opportunity-approval", from: "opportunity", to: "approval" },
+    { id: "approval-instagram", from: "approval", to: "instagram" },
+    { id: "approval-facebook", from: "approval", to: "facebook" },
+    { id: "approval-x", from: "approval", to: "x" },
+  ],
+  steps: [
+    { status: "Trigger fired", executing: ["trigger"], completed: [], lines: [] },
+    { status: "Reading sources", executing: ["rss", "reddit", "linkedin", "medium"], completed: ["trigger"], lines: ["t-rss", "t-reddit", "t-linkedin", "t-medium"] },
+    { status: "Analysing for opportunities", executing: ["agent"], completed: ["trigger", "rss", "reddit", "linkedin", "medium"], lines: ["rss-agent", "reddit-agent", "linkedin-agent", "medium-agent"] },
+    { status: "Scoring opportunity", executing: ["opportunity"], completed: ["trigger", "rss", "reddit", "linkedin", "medium", "agent"], lines: ["agent-opportunity"] },
+    { status: "Awaiting human approval", executing: ["approval"], completed: ["trigger", "rss", "reddit", "linkedin", "medium", "agent", "opportunity"], lines: ["opportunity-approval"] },
+    { status: "Publishing approved content", executing: ["instagram", "facebook", "x"], completed: ["trigger", "rss", "reddit", "linkedin", "medium", "agent", "opportunity", "approval"], lines: ["approval-instagram", "approval-facebook", "approval-x"] },
+    { status: "Workflow complete", executing: [], completed: wf1.nodes.map((n) => n.id), lines: [] },
+  ],
+};
+
+// ---- workflow 2 — Customer Feedback Intelligence (converge → analyse → 2-level branch)
+
+const wf2 = layoutColumn(
+  [
+    {
+      nodes: [
+        { id: "reviews", icon: "chat", label: "App Reviews", sub: "SOURCE" },
+        { id: "tickets", icon: "envelope", label: "Support Tickets", sub: "SOURCE" },
+        { id: "nps", icon: "chart", label: "NPS / Surveys", sub: "SOURCE" },
+        { id: "intercom", icon: "intercom", label: "Intercom", sub: "SOURCE" },
+      ],
+      half: 16,
+      spanWidth: 340,
+    },
+    { nodes: [{ id: "analysis", icon: "chat", label: "AI Analysis", sub: "NLP", emphasis: true }], half: 23 },
+    { nodes: [{ id: "categorise", icon: "decision", label: "Categorise & Score", sub: "SENTIMENT · ISSUES" }], half: 18 },
+    {
+      nodes: [
+        { id: "product-team", icon: "person", label: "Product Team", sub: "ROUTE" },
+        { id: "customer-team", icon: "person", label: "Customer Team", sub: "ROUTE" },
+      ],
+      half: 16,
+      spanWidth: 170,
+    },
+    {
+      nodes: [
+        { id: "jira", icon: "jira", label: "Jira", sub: "ACTION" },
+        { id: "slack", icon: "slack", label: "Slack", sub: "ACTION" },
+      ],
+      half: 16,
+      spanWidth: 170,
+    },
+  ],
+  440,
+);
+
+const WF2_DIAGRAM: WorkflowDiagram = {
+  viewBox: { w: 440, h: wf2.height },
+  nodes: wf2.nodes,
+  lines: [
+    { id: "reviews-analysis", from: "reviews", to: "analysis" },
+    { id: "tickets-analysis", from: "tickets", to: "analysis" },
+    { id: "nps-analysis", from: "nps", to: "analysis" },
+    { id: "intercom-analysis", from: "intercom", to: "analysis" },
+    { id: "analysis-categorise", from: "analysis", to: "categorise" },
+    { id: "categorise-product", from: "categorise", to: "product-team" },
+    { id: "categorise-customer", from: "categorise", to: "customer-team" },
+    { id: "product-jira", from: "product-team", to: "jira" },
+    { id: "customer-slack", from: "customer-team", to: "slack" },
+  ],
+  steps: [
+    { status: "Collecting feedback", executing: ["reviews", "tickets", "nps", "intercom"], completed: [], lines: [] },
+    { status: "Analysing language", executing: ["analysis"], completed: ["reviews", "tickets", "nps", "intercom"], lines: ["reviews-analysis", "tickets-analysis", "nps-analysis", "intercom-analysis"] },
+    { status: "Categorising & scoring", executing: ["categorise"], completed: ["reviews", "tickets", "nps", "intercom", "analysis"], lines: ["analysis-categorise"] },
+    { status: "Routing to teams", executing: ["product-team", "customer-team"], completed: ["reviews", "tickets", "nps", "intercom", "analysis", "categorise"], lines: ["categorise-product", "categorise-customer"] },
+    { status: "Creating tickets", executing: ["jira", "slack"], completed: ["reviews", "tickets", "nps", "intercom", "analysis", "categorise", "product-team", "customer-team"], lines: ["product-jira", "customer-slack"] },
+    { status: "Workflow complete", executing: [], completed: wf2.nodes.map((n) => n.id), lines: [] },
+  ],
+};
+
+// ---- workflow 3 — AI Meeting / Lead Agent (conversational decision tree, asymmetric)
+
+const wf3 = layoutColumn(
+  [
+    { nodes: [{ id: "visitor", icon: "person", label: "Website Visitor", sub: "EVENT" }], half: 13 },
+    { nodes: [{ id: "agent", icon: "chat", label: "Voice / Chat Agent", sub: "CONVERSATION", emphasis: true }], half: 22 },
+    { nodes: [{ id: "qualify", icon: "decision", label: "Qualify Lead", sub: "DECISION" }], half: 17 },
+    {
+      nodes: [
+        { id: "calendar", icon: "calendar", label: "Calendar", sub: "QUALIFIED" },
+        { id: "crm", icon: "database", label: "CRM", sub: "NOT READY" },
+      ],
+      half: 16,
+      spanWidth: 200,
+    },
+    { nodes: [{ id: "booked", icon: "check", label: "Meeting Booked", sub: "CONFIRMED" }], half: 14, centerX: 190 - 100 },
+    { nodes: [{ id: "notify", icon: "envelope", label: "Notify Team", sub: "EMAIL · SLACK" }], half: 14, centerX: 190 - 100 },
+  ],
+  380,
+);
+
+const WF3_DIAGRAM: WorkflowDiagram = {
+  viewBox: { w: 380, h: wf3.height },
+  nodes: wf3.nodes,
+  lines: [
+    { id: "visitor-agent", from: "visitor", to: "agent" },
+    { id: "agent-qualify", from: "agent", to: "qualify" },
+    { id: "qualify-calendar", from: "qualify", to: "calendar" },
+    { id: "qualify-crm", from: "qualify", to: "crm" },
+    { id: "calendar-booked", from: "calendar", to: "booked" },
+    { id: "booked-notify", from: "booked", to: "notify" },
+  ],
+  steps: [
+    { status: "Visitor arrives", executing: ["visitor"], completed: [], lines: [] },
+    { status: "Starting conversation", executing: ["agent"], completed: ["visitor"], lines: ["visitor-agent"] },
+    { status: "Qualifying lead", executing: ["qualify"], completed: ["visitor", "agent"], lines: ["agent-qualify"] },
+    { status: "Routing outcome", executing: ["calendar", "crm"], completed: ["visitor", "agent", "qualify"], lines: ["qualify-calendar", "qualify-crm"] },
+    { status: "Booking meeting", executing: ["booked"], completed: ["visitor", "agent", "qualify", "calendar", "crm"], lines: ["calendar-booked"] },
+    { status: "Notifying team", executing: ["notify"], completed: ["visitor", "agent", "qualify", "calendar", "crm", "booked"], lines: ["booked-notify"] },
+    { status: "Workflow complete", executing: [], completed: wf3.nodes.map((n) => n.id), lines: [] },
+  ],
+};
+
+// ---- workflow 4 — Operations Automation (branch → converge, twice)
+
+const wf4 = layoutColumn(
+  [
+    { nodes: [{ id: "request", icon: "envelope", label: "New Request", sub: "TRIGGER" }], half: 12 },
+    { nodes: [{ id: "agent", icon: "chat", label: "AI Agent", sub: "PROCESS", emphasis: true }], half: 22 },
+    {
+      nodes: [
+        { id: "extract", icon: "extract", label: "Extract", sub: "STEP" },
+        { id: "validate", icon: "check", label: "Validate", sub: "STEP" },
+        { id: "classify", icon: "decision", label: "Classify", sub: "STEP" },
+      ],
+      half: 14,
+      spanWidth: 220,
+    },
+    { nodes: [{ id: "rules", icon: "knowledge", label: "Business Rules", sub: "LOGIC" }], half: 18 },
+    {
+      nodes: [
+        { id: "crm", icon: "database", label: "CRM", sub: "SYSTEM" },
+        { id: "erp", icon: "database", label: "ERP", sub: "SYSTEM" },
+        { id: "email", icon: "envelope", label: "Email", sub: "SYSTEM" },
+      ],
+      half: 14,
+      spanWidth: 220,
+    },
+    { nodes: [{ id: "review", icon: "shield", label: "Human Review", sub: "APPROVE / REJECT" }], half: 17 },
+    { nodes: [{ id: "completed", icon: "check", label: "Completed", sub: "DONE" }], half: 13 },
+  ],
+  440,
+);
+
+const WF4_DIAGRAM: WorkflowDiagram = {
+  viewBox: { w: 440, h: wf4.height },
+  nodes: wf4.nodes,
+  lines: [
+    { id: "request-agent", from: "request", to: "agent" },
+    { id: "agent-extract", from: "agent", to: "extract" },
+    { id: "agent-validate", from: "agent", to: "validate" },
+    { id: "agent-classify", from: "agent", to: "classify" },
+    { id: "extract-rules", from: "extract", to: "rules" },
+    { id: "validate-rules", from: "validate", to: "rules" },
+    { id: "classify-rules", from: "classify", to: "rules" },
+    { id: "rules-crm", from: "rules", to: "crm" },
+    { id: "rules-erp", from: "rules", to: "erp" },
+    { id: "rules-email", from: "rules", to: "email" },
+    { id: "crm-review", from: "crm", to: "review" },
+    { id: "erp-review", from: "erp", to: "review" },
+    { id: "email-review", from: "email", to: "review" },
+    { id: "review-completed", from: "review", to: "completed" },
+  ],
+  steps: [
+    { status: "Request received", executing: ["request"], completed: [], lines: [] },
+    { status: "Agent processing", executing: ["agent"], completed: ["request"], lines: ["request-agent"] },
+    { status: "Extracting, validating, classifying", executing: ["extract", "validate", "classify"], completed: ["request", "agent"], lines: ["agent-extract", "agent-validate", "agent-classify"] },
+    { status: "Applying business rules", executing: ["rules"], completed: ["request", "agent", "extract", "validate", "classify"], lines: ["extract-rules", "validate-rules", "classify-rules"] },
+    { status: "Updating systems", executing: ["crm", "erp", "email"], completed: ["request", "agent", "extract", "validate", "classify", "rules"], lines: ["rules-crm", "rules-erp", "rules-email"] },
+    { status: "Awaiting human review", executing: ["review"], completed: ["request", "agent", "extract", "validate", "classify", "rules", "crm", "erp", "email"], lines: ["crm-review", "erp-review", "email-review"] },
+    { status: "Marking complete", executing: ["completed"], completed: ["request", "agent", "extract", "validate", "classify", "rules", "crm", "erp", "email", "review"], lines: ["review-completed"] },
+    { status: "Workflow complete", executing: [], completed: wf4.nodes.map((n) => n.id), lines: [] },
+  ],
+};
+
+// ---- workflow 5 — UX / Product Intelligence (converge → insight → 2-level branch)
+
+const wf5 = layoutColumn(
+  [
+    {
+      nodes: [
+        { id: "feedback", icon: "chat", label: "User Feedback", sub: "SOURCE" },
+        { id: "analytics", icon: "chart", label: "Analytics", sub: "SOURCE" },
+        { id: "sessions", icon: "search", label: "Session Recordings", sub: "SOURCE" },
+      ],
+      half: 14,
+      spanWidth: 280,
+    },
+    { nodes: [{ id: "analysis", icon: "chat", label: "AI Analysis", sub: "PATTERNS", emphasis: true }], half: 22 },
+    { nodes: [{ id: "opportunity", icon: "bulb", label: "UX Opportunity", sub: "INSIGHT" }], half: 18 },
+    {
+      nodes: [
+        { id: "ux-insight", icon: "chart", label: "UX Insight", sub: "BRANCH" },
+        { id: "product-issue", icon: "decision", label: "Product Issue", sub: "BRANCH" },
+      ],
+      half: 16,
+      spanWidth: 180,
+    },
+    {
+      nodes: [
+        { id: "design", icon: "layout", label: "Design Proposal", sub: "OUTPUT" },
+        { id: "backlog", icon: "report", label: "Product Backlog", sub: "OUTPUT" },
+      ],
+      half: 16,
+      spanWidth: 180,
+    },
+  ],
+  400,
+);
+
+const WF5_DIAGRAM: WorkflowDiagram = {
+  viewBox: { w: 400, h: wf5.height },
+  nodes: wf5.nodes,
+  lines: [
+    { id: "feedback-analysis", from: "feedback", to: "analysis" },
+    { id: "analytics-analysis", from: "analytics", to: "analysis" },
+    { id: "sessions-analysis", from: "sessions", to: "analysis" },
+    { id: "analysis-opportunity", from: "analysis", to: "opportunity" },
+    { id: "opportunity-ux", from: "opportunity", to: "ux-insight" },
+    { id: "opportunity-product", from: "opportunity", to: "product-issue" },
+    { id: "ux-design", from: "ux-insight", to: "design" },
+    { id: "product-backlog", from: "product-issue", to: "backlog" },
+  ],
+  steps: [
+    { status: "Gathering signals", executing: ["feedback", "analytics", "sessions"], completed: [], lines: [] },
+    { status: "Finding patterns", executing: ["analysis"], completed: ["feedback", "analytics", "sessions"], lines: ["feedback-analysis", "analytics-analysis", "sessions-analysis"] },
+    { status: "Surfacing opportunity", executing: ["opportunity"], completed: ["feedback", "analytics", "sessions", "analysis"], lines: ["analysis-opportunity"] },
+    { status: "Splitting by type", executing: ["ux-insight", "product-issue"], completed: ["feedback", "analytics", "sessions", "analysis", "opportunity"], lines: ["opportunity-ux", "opportunity-product"] },
+    { status: "Drafting recommendation", executing: ["design", "backlog"], completed: ["feedback", "analytics", "sessions", "analysis", "opportunity", "ux-insight", "product-issue"], lines: ["ux-design", "product-backlog"] },
+    { status: "Workflow complete", executing: [], completed: wf5.nodes.map((n) => n.id), lines: [] },
+  ],
+};
 
 const WORKFLOWS: Workflow[] = [
   {
-    agent: "AI Lead Agent",
-    title: "Never miss a lead.",
-    description: "Qualify new enquiries and update your CRM automatically.",
-    outcome: "Qualified lead, ready for sales.",
-    stages: pipeline(
-      ["Gmail", "gmail"],
-      ["Web Search", "search"],
-      ["Qualify", "decision"],
-      ["HubSpot", "hubspot"],
-      ["Slack", "slack"],
-    ),
-    steps: pipelineSteps({
-      toAgent: "Reading enquiry",
-      toContext: "Researching company",
-      toDecision: "Qualifying lead",
-      toAction: "Updating CRM",
-      toOutput: "Notifying team",
-      contextStatus: "Company found",
-      decisionStatus: "Meets criteria",
-      actionStatus: "Lead updated",
-      outputStatus: "Team notified",
-    }),
+    agent: "AI Growth Manager",
+    title: "Turn signals into content.",
+    description: "Monitor RSS, Reddit, LinkedIn and Medium for opportunities, then draft and publish approved content.",
+    outcome: "A content pipeline that's always running.",
+    diagram: WF1_DIAGRAM,
+    accent: "blue",
   },
   {
-    agent: "AI Support Agent",
-    title: "Turn emails into answers.",
-    description: "Understand customer requests, find answers and escalate when needed.",
-    outcome: "Faster support.",
-    stages: pipeline(
-      ["Gmail", "gmail"],
-      ["Knowledge Base", "knowledge"],
-      ["Needs approval?", "decision"],
-      ["Human Approval", "check"],
-      ["Customer", "person"],
-    ),
-    steps: pipelineSteps({
-      toAgent: "Reading request",
-      toContext: "Searching knowledge base",
-      toDecision: "Checking confidence",
-      toAction: "Requesting approval",
-      toOutput: "Sending reply",
-      contextStatus: "Answer found",
-      decisionStatus: "Needs review",
-      actionStatus: "Approved",
-      outputStatus: "Reply sent",
-    }),
+    agent: "Feedback Intelligence",
+    title: "Turn feedback into direction.",
+    description: "Aggregate reviews, tickets, surveys and chat, then route real issues to the team that owns them.",
+    outcome: "Signal, not noise.",
+    diagram: WF2_DIAGRAM,
+    accent: "amber",
   },
   {
-    agent: "AI Social Agent",
-    title: "From idea to published.",
-    description: "Research, create, check and publish approved social content.",
-    outcome: "Content without the busywork.",
-    stages: pipeline(
-      ["Research", "search"],
-      ["Claude", "claude"],
-      ["Approval", "decision"],
-      ["Instagram", "instagram"],
-      ["Published", "globe"],
-    ),
-    steps: pipelineSteps({
-      toAgent: "Gathering research",
-      toContext: "Drafting with Claude",
-      toDecision: "Requesting approval",
-      toAction: "Publishing",
-      toOutput: "Going live",
-      contextStatus: "Draft ready",
-      decisionStatus: "Approved",
-      actionStatus: "Posted",
-      outputStatus: "Live",
-    }),
+    agent: "AI Meeting Agent",
+    title: "Never lose a warm lead.",
+    description: "Qualify visitors in conversation, book meetings automatically, and route the rest to CRM.",
+    outcome: "Qualified meetings, booked automatically.",
+    diagram: WF3_DIAGRAM,
+    accent: "blue",
   },
   {
-    agent: "AI Research Agent",
-    title: "Research while you work.",
-    description: "Search, analyse and turn information into a useful brief.",
-    outcome: "Research, ready to review.",
-    stages: pipeline(
-      ["Question", "question"],
-      ["Web", "globe"],
-      ["Analysis", "chart"],
-      ["Report", "report"],
-      ["Ready", "check"],
-    ),
-    steps: pipelineSteps({
-      toAgent: "Reading question",
-      toContext: "Searching the web",
-      toDecision: "Analysing sources",
-      toAction: "Writing report",
-      toOutput: "Finalising",
-      contextStatus: "Sources found",
-      decisionStatus: "Patterns found",
-      actionStatus: "Report written",
-      outputStatus: "Ready to review",
-    }),
+    agent: "Operations Agent",
+    title: "Requests that process themselves.",
+    description: "Extract, validate and classify incoming requests, apply business rules, and update every system involved.",
+    outcome: "Less manual admin, more oversight.",
+    diagram: WF4_DIAGRAM,
+    accent: "amber",
   },
   {
-    agent: "AI Product Agent",
-    title: "Turn feedback into insights.",
-    description: "Find patterns across reviews, surveys and customer feedback.",
-    outcome: "Clearer product decisions.",
-    stages: pipeline(
-      ["Feedback", "chat"],
-      ["Analyse", "chart"],
-      ["Patterns", "decision"],
-      ["Compile", "report"],
-      ["Insights", "bulb"],
-    ),
-    steps: pipelineSteps({
-      toAgent: "Reading feedback",
-      toContext: "Analysing patterns",
-      toDecision: "Confirming patterns",
-      toAction: "Compiling report",
-      toOutput: "Sharing insights",
-      contextStatus: "Themes found",
-      decisionStatus: "Confirmed",
-      actionStatus: "Compiled",
-      outputStatus: "Insights ready",
-    }),
-  },
-  {
-    agent: "AI Document Agent",
-    title: "Let documents do the data entry.",
-    description: "Extract information from documents and send it where it needs to go.",
-    outcome: "Less manual work.",
-    stages: pipeline(
-      ["Email", "envelope"],
-      ["Document", "report"],
-      ["Validate", "decision"],
-      ["Database", "database"],
-      ["Saved", "check"],
-    ),
-    steps: pipelineSteps({
-      toAgent: "Reading email",
-      toContext: "Opening document",
-      toDecision: "Validating data",
-      toAction: "Writing to database",
-      toOutput: "Confirming",
-      contextStatus: "Document read",
-      decisionStatus: "Data valid",
-      actionStatus: "Saved",
-      outputStatus: "Complete",
-    }),
+    agent: "UX Intelligence",
+    title: "See the pattern before the complaint.",
+    description: "Combine feedback, analytics and session recordings to surface real UX and product opportunities.",
+    outcome: "Design decisions, backed by evidence.",
+    diagram: WF5_DIAGRAM,
+    accent: "blue",
   },
 ];
 
-const STEP_DURATION = 1300;
-
-const VB_W = 600;
-const VB_H = 230;
-// Hand-placed positions for the six pipeline stages, forming a gentle
-// climb-and-settle path left to right rather than a hub-and-spoke wheel —
-// this is what makes it read as a sequential pipeline rather than a set of
-// tools orbiting an agent.
-const POSITIONS: { x: number; y: number; r: number }[] = [
-  { x: 44, y: 152, r: 22 }, // input
-  { x: 156, y: 68, r: 30 }, // agent
-  { x: 268, y: 152, r: 22 }, // context
-  { x: 380, y: 68, r: 22 }, // decision
-  { x: 492, y: 152, r: 22 }, // action
-  { x: 566, y: 96, r: 22 }, // output
-];
+const STEP_DURATION = 1400;
+const PARTICLE_POOL = 4;
 
 function MiniWorkflowDiagram({ workflow, active }: { workflow: Workflow; active: boolean }) {
   const prefersReducedMotion = usePrefersReducedMotion();
-  const [step, setStep] = useState(0);
-  const currentStepRef = useRef(0);
-  const dotRef = useRef<SVGCircleElement>(null);
-  const gradientId = `node-${workflow.agent.replace(/\s+/g, "-")}`;
+  const [stepIdx, setStepIdx] = useState(0);
+  const currentStepRef = useRef(-1);
+  const particleRefs = useRef<(SVGCircleElement | null)[]>([]);
+  const { nodes, lines, steps, viewBox } = workflow.diagram;
+  const resolvedLines = resolveLines(nodes, lines);
+  const running = active && !prefersReducedMotion;
+  // Each card renders its own <svg>, but SVG ids are global to the whole
+  // document — five cards all defining id="wf-agent-bg" would silently
+  // collide, with every card resolving to whichever one rendered first.
+  // Suffixing by workflow keeps each card's defs its own. The agent node
+  // itself always stays blue (the site's fixed "AI/technology" colour) —
+  // the card's own background is what carries the amber/blue accent.
+  const uid = workflow.agent.replace(/\s+/g, "-").toLowerCase();
 
   useEffect(() => {
-    if (prefersReducedMotion || !active) return;
+    if (!running) return;
     let rafId = 0;
-    let running = true;
+    let alive = true;
     const start = performance.now();
-    // Force the first tick to sync step state back to 0 — the story always
-    // starts fresh (input arriving first) each time this card becomes
-    // active, rather than resuming wherever a prior run left off.
+    // The story always starts fresh (first tier arriving) each time this
+    // card becomes active, rather than resuming wherever a prior run left off.
     currentStepRef.current = -1;
 
     function tick(now: number) {
-      if (!running) return;
+      if (!alive) return;
       const elapsed = Math.max(0, now - start);
-      const stepIdx = Math.floor(elapsed / STEP_DURATION) % workflow.steps.length;
+      const idx = Math.floor(elapsed / STEP_DURATION) % steps.length;
       const stepElapsed = elapsed % STEP_DURATION;
 
-      if (stepIdx !== currentStepRef.current) {
-        currentStepRef.current = stepIdx;
-        setStep(stepIdx);
+      if (idx !== currentStepRef.current) {
+        currentStepRef.current = idx;
+        setStepIdx(idx);
       }
 
-      const current = workflow.steps[stepIdx];
-      const dot = dotRef.current;
-      if (dot) {
-        if (current.activeSegment === null) {
-          dot.setAttribute("opacity", "0");
-        } else {
-          const from = POSITIONS[current.activeSegment];
-          const to = POSITIONS[current.activeSegment + 1];
-          const t = Math.min(stepElapsed / STEP_DURATION, 1);
-          dot.setAttribute("cx", (from.x + (to.x - from.x) * t).toFixed(1));
-          dot.setAttribute("cy", (from.y + (to.y - from.y) * t).toFixed(1));
-          dot.setAttribute("opacity", "1");
+      const step = steps[idx];
+      const t = Math.min(stepElapsed / STEP_DURATION, 1);
+      for (let i = 0; i < PARTICLE_POOL; i++) {
+        const el = particleRefs.current[i];
+        if (!el) continue;
+        const lineId = step.lines[i];
+        const line = lineId ? resolvedLines.find((l) => l.id === lineId) : undefined;
+        if (!line) {
+          el.setAttribute("opacity", "0");
+          continue;
         }
+        el.setAttribute("cx", (line.x1 + (line.x2 - line.x1) * t).toFixed(1));
+        el.setAttribute("cy", (line.y1 + (line.y2 - line.y1) * t).toFixed(1));
+        el.setAttribute("opacity", "1");
       }
-
       rafId = requestAnimationFrame(tick);
     }
     rafId = requestAnimationFrame(tick);
     return () => {
-      running = false;
+      alive = false;
       cancelAnimationFrame(rafId);
     };
-  }, [prefersReducedMotion, active, workflow]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [running, steps]);
 
-  const activeStep = prefersReducedMotion ? workflow.steps[2] : active ? workflow.steps[step] : workflow.steps[0];
-  const executingIdx = activeStep.celebrate ? null : activeStep.executingIdx;
-  const completedUpTo = activeStep.completedUpTo;
-  const diagramLabel = `Workflow architecture: ${workflow.stages.map((s) => s.label).join(" → ")}.`;
+  const step = prefersReducedMotion ? steps[Math.min(2, steps.length - 1)] : running ? steps[stepIdx] : steps[0];
+  const executing = new Set(step.executing);
+  const completed = new Set(step.completed);
+  const diagramLabel = `Workflow architecture: ${nodes.map((n) => n.label).join(", ")}.`;
 
   return (
     <div role="img" aria-label={diagramLabel} className="w-full">
-      <svg viewBox={`0 0 ${VB_W} ${VB_H}`} fill="none" aria-hidden="true" className="h-auto w-full text-ink">
+      <svg viewBox={`0 0 ${viewBox.w} ${viewBox.h}`} fill="none" aria-hidden="true" className="h-auto w-full text-ink">
         <defs>
-          <filter id={`glow-${gradientId}`} x="-120%" y="-120%" width="340%" height="340%">
+          <linearGradient id={`wf-node-bg-${uid}`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="var(--surface)" />
+            <stop offset="100%" stopColor="var(--navy-2)" />
+          </linearGradient>
+          <linearGradient id={`wf-agent-bg-${uid}`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="var(--navy-2)" />
+            <stop offset="100%" stopColor="var(--brand-blue-ink)" stopOpacity="0.28" />
+          </linearGradient>
+          <filter id={`wf-glow-${uid}`} x="-120%" y="-120%" width="340%" height="340%">
             <feGaussianBlur stdDeviation="7" />
           </filter>
+          <marker id={`wf-arrow-${uid}`} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
+            <path d="M0,0 L8,4 L0,8 Z" className="fill-line-strong" />
+          </marker>
         </defs>
 
-        {POSITIONS.slice(0, -1).map((from, i) => {
-          const to = POSITIONS[i + 1];
-          const isCarrying = activeStep.activeSegment === i;
-          const isTravelled = i < completedUpTo || (i === completedUpTo && !isCarrying);
+        {resolvedLines.map((line) => {
+          const isCarrying = step.lines.includes(line.id);
+          const isTravelled = completed.has(line.to);
           return (
             <line
-              key={i}
-              x1={from.x}
-              y1={from.y}
-              x2={to.x}
-              y2={to.y}
-              className={isCarrying ? "stroke-green" : isTravelled ? "stroke-green/35" : "stroke-line-strong"}
-              strokeWidth={isCarrying ? 2 : 1.25}
-              strokeDasharray={isCarrying ? "5 6" : "1 6"}
+              key={line.id}
+              x1={line.x1}
+              y1={line.y1}
+              x2={line.x2}
+              y2={line.y2}
+              markerEnd={`url(#wf-arrow-${uid})`}
+              className={isCarrying ? "stroke-green" : isTravelled ? "stroke-green/30" : "stroke-line-strong"}
+              strokeWidth={isCarrying ? 1.6 : 1}
+              strokeDasharray={isCarrying ? "4 5" : "1 5"}
               strokeLinecap="round"
               style={{ transition: "stroke 0.4s ease" }}
             />
           );
         })}
 
-        <circle ref={dotRef} r="3.5" className="fill-green" opacity="0" style={{ transition: "opacity 0.2s ease" }} />
+        {Array.from({ length: PARTICLE_POOL }).map((_, i) => (
+          <circle
+            key={i}
+            ref={(el) => {
+              particleRefs.current[i] = el;
+            }}
+            r="3"
+            className="fill-green"
+            opacity="0"
+            style={{ transition: "opacity 0.2s ease" }}
+          />
+        ))}
 
-        {workflow.stages.map((stageDef, i) => {
-          const pos = POSITIONS[i];
-          const isAgent = stageDef.kind === "agent";
-          const isExecuting = executingIdx === i;
-          const isCompleted = i <= completedUpTo;
-          const half = pos.r * 0.8;
-          const side = half * 2;
+        {nodes.map((node) => {
+          const isExecuting = executing.has(node.id);
+          const isCompleted = completed.has(node.id);
+          const side = node.half * 2;
+          const iconSize = node.half;
           return (
-            <g key={stageDef.id} style={{ transition: "opacity 0.4s ease" }}>
-              {isAgent && (
-                <circle cx={pos.x} cy={pos.y} r={pos.r + 16} className="fill-blue/8" filter={`url(#glow-${gradientId})`} />
+            <g key={node.id}>
+              {node.emphasis && (
+                <circle cx={node.x} cy={node.y} r={node.half + 18} className="fill-blue/10" filter={`url(#wf-glow-${uid})`} />
               )}
               {isExecuting && (
                 <rect
-                  x={pos.x - half - 5}
-                  y={pos.y - half - 5}
-                  width={side + 10}
-                  height={side + 10}
-                  rx="8"
+                  x={node.x - node.half - 6}
+                  y={node.y - node.half - 6}
+                  width={side + 12}
+                  height={side + 12}
+                  rx="10"
                   className="fill-green/15"
-                  filter={`url(#glow-${gradientId})`}
+                  filter={`url(#wf-glow-${uid})`}
                 />
               )}
               <rect
-                x={pos.x - half}
-                y={pos.y - half}
+                x={node.x - node.half}
+                y={node.y - node.half}
                 width={side}
                 height={side}
-                rx="4"
-                fill={isExecuting ? "var(--navy)" : "var(--surface)"}
+                rx="6"
+                fill={node.emphasis ? `url(#wf-agent-bg-${uid})` : `url(#wf-node-bg-${uid})`}
                 className={isExecuting ? "stroke-green animate-flow" : isCompleted ? "stroke-green/45" : "stroke-line-strong"}
                 strokeWidth={isExecuting ? 1.75 : 1.1}
                 strokeDasharray={isExecuting ? "4 3" : undefined}
                 style={{ transition: "stroke 0.4s ease, fill 0.4s ease" }}
               />
-              {isAgent && isExecuting && (
+              {node.emphasis && isExecuting && (
                 <rect
-                  x={pos.x - half + 6}
-                  y={pos.y - half + 6}
-                  width={side - 12}
-                  height={side - 12}
-                  rx="2"
+                  x={node.x - node.half + 7}
+                  y={node.y - node.half + 7}
+                  width={side - 14}
+                  height={side - 14}
+                  rx="3"
                   className="stroke-ink/40 animate-spin-slow"
                   strokeWidth="1"
                   strokeDasharray="1 3"
@@ -388,14 +590,14 @@ function MiniWorkflowDiagram({ workflow, active }: { workflow: Workflow; active:
                   style={{ transformBox: "fill-box", transformOrigin: "center" }}
                 />
               )}
-              <foreignObject x={pos.x - 8} y={pos.y - 8} width="16" height="16">
-                <NodeIcon id={stageDef.icon} active={isExecuting || isCompleted} className="size-4" />
+              <foreignObject x={node.x - iconSize / 2} y={node.y - iconSize / 2} width={iconSize} height={iconSize}>
+                <NodeIcon id={node.icon} active={isExecuting || isCompleted} className="size-full" />
               </foreignObject>
               {isCompleted && (
-                <g style={{ transition: "opacity 0.3s ease" }}>
-                  <circle cx={pos.x + half - 1} cy={pos.y - half + 1} r="6.5" fill="var(--paper)" className="stroke-green" strokeWidth="1.1" />
+                <g>
+                  <circle cx={node.x + node.half - 2} cy={node.y - node.half + 2} r="6.5" fill="var(--paper)" className="stroke-green" strokeWidth="1.1" />
                   <path
-                    d={`M ${pos.x + half - 4} ${pos.y - half + 1.2} l 1.6 1.8 l 3.4 -3.6`}
+                    d={`M ${node.x + node.half - 5} ${node.y - node.half + 2.2} l 1.6 1.8 l 3.4 -3.6`}
                     className="stroke-green"
                     strokeWidth="1.3"
                     strokeLinecap="round"
@@ -405,42 +607,63 @@ function MiniWorkflowDiagram({ workflow, active }: { workflow: Workflow; active:
                 </g>
               )}
               <text
-                x={pos.x}
-                y={pos.y + half + 16}
+                x={node.x}
+                y={node.y + node.half + 15}
                 textAnchor="middle"
-                className={isExecuting || isCompleted ? "fill-ink" : "fill-ink-3"}
-                style={{ fontFamily: "var(--font-sans)", fontSize: "10.5px", fontWeight: isExecuting || isAgent ? 700 : 600, transition: "fill 0.4s ease" }}
+                className={isExecuting || isCompleted || node.emphasis ? "fill-ink" : "fill-ink-3"}
+                style={{ fontFamily: "var(--font-sans)", fontSize: node.emphasis ? "10px" : "8.5px", fontWeight: 700 }}
               >
-                {stageDef.label}
+                {node.label}
               </text>
               <text
-                x={pos.x}
-                y={pos.y + half + 27}
+                x={node.x}
+                y={node.y + node.half + 26}
                 textAnchor="middle"
                 className="fill-ink-4"
-                style={{ fontFamily: "var(--font-mono)", fontSize: "7.5px", letterSpacing: "0.08em" }}
+                style={{ fontFamily: "var(--font-mono)", fontSize: "6px", letterSpacing: "0.05em" }}
               >
-                {stageDef.kind.toUpperCase()}
+                {node.sub}
               </text>
             </g>
           );
         })}
       </svg>
 
-      <p
-        key={activeStep.agentStatus}
-        className="animate-fade-in mt-1 text-center font-mono text-[10px] uppercase tracking-wide text-ink-3"
-      >
-        {activeStep.agentStatus}
-        {activeStep.stageStatus ? ` — ${activeStep.stageStatus}` : ""}
+      <p key={step.status} className="animate-fade-in mt-2 text-center font-mono text-[10px] uppercase tracking-wide text-ink-3">
+        {step.status}
       </p>
     </div>
   );
 }
 
-function WorkflowCard({ workflow, active }: { workflow: Workflow; active: boolean }) {
+function WorkflowCard({
+  workflow,
+  active,
+  minHeight,
+}: {
+  workflow: Workflow;
+  active: boolean;
+  // Workflows have different diagram complexity (5 to 8 nodes), which made
+  // cards render at noticeably different heights — inconsistent from one
+  // card to the next made the scroll-stacking rhythm feel uneven. Clamping
+  // every card to the tallest one (computed live, see WorkflowShowcase)
+  // keeps the stack visually uniform, like a real deck of same-sized cards.
+  minHeight?: number;
+}) {
   return (
-    <div className="mx-auto grid w-full max-w-7xl gap-10 rounded-3xl border border-line-strong bg-surface p-8 shadow-[0_40px_100px_-50px_rgba(0,0,0,0.7)] sm:p-12 lg:min-h-135 lg:grid-cols-2 lg:items-center lg:gap-14 lg:p-16">
+    <div
+      className={cn(
+        "mx-auto grid w-full max-w-7xl gap-8 rounded-3xl border border-line-strong p-7 shadow-[0_40px_100px_-50px_rgba(0,0,0,0.7)] sm:p-10 lg:grid-cols-2 lg:items-center lg:gap-10 lg:p-12",
+        // Accent tint lives in the top-right corner (behind the diagram),
+        // fading to fully opaque `surface` well before it reaches the text
+        // column on the left — a translucent sweep across the text itself
+        // made it hard to read once another card was resting close behind.
+        workflow.accent === "amber"
+          ? "bg-linear-to-bl from-amber/20 via-surface via-30% to-surface"
+          : "bg-linear-to-bl from-blue/16 via-surface via-30% to-surface",
+      )}
+      style={minHeight ? { minHeight } : undefined}
+    >
       <div>
         <span className="text-sm text-ink-3">{workflow.agent}</span>
         <h3 className="mt-2 text-balance font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
@@ -453,25 +676,13 @@ function WorkflowCard({ workflow, active }: { workflow: Workflow; active: boolea
           <span className="font-mono text-[10px] uppercase tracking-widest text-ink-4">Outcome</span>
           <p className="mt-1 text-lg font-semibold text-balance text-ink sm:text-xl">{workflow.outcome}</p>
         </div>
+        <div className="mt-7">
+          <Button href="#contact" variant="primary">
+            Request a demo
+          </Button>
+        </div>
       </div>
       <MiniWorkflowDiagram workflow={workflow} active={active} />
-    </div>
-  );
-}
-
-// A dim, blurred sliver of the next card in the sequence, shown directly
-// beneath the current one so the empty space below never reads as "end of
-// content" — it reads as "there's more, keep scrolling." Purely decorative
-// (aria-hidden): the real card underneath becomes properly accessible once
-// it scrolls into its own place in the stack.
-function CardPeek({ eyebrow, title }: { eyebrow: string; title: string }) {
-  return (
-    <div aria-hidden="true" className="pointer-events-none mx-auto mt-3 w-full max-w-7xl">
-      <div className="h-5 rounded-t-2xl bg-linear-to-b from-white/4 to-transparent" />
-      <div className="-mt-3 overflow-hidden rounded-2xl border border-line-strong bg-surface/70 px-8 py-5 opacity-55 blur-[0.5px] sm:px-10">
-        <span className="font-mono text-[10px] uppercase tracking-widest text-ink-4">{eyebrow}</span>
-        <p className="mt-1 truncate font-display text-lg font-semibold text-ink-2">{title}</p>
-      </div>
     </div>
   );
 }
@@ -495,67 +706,145 @@ function FinalCard() {
   );
 }
 
-// Gates each card's own diagram animation to when the card is actually
-// on screen — an efficient intersection check rather than a continuous
-// scroll listener, and it means cards that have scrolled out of view (or
-// haven't been reached yet) aren't animating for nothing.
-function useInViewport(ref: React.RefObject<HTMLElement | null>) {
-  const [inView, setInView] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting),
-      { rootMargin: "-15% 0px -15% 0px", threshold: 0.1 },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [ref]);
-  return inView;
+function clamp(value: number, min: number, max: number) {
+  return Math.min(max, Math.max(min, value));
 }
 
-// Each card sits in normal document flow inside a wrapper taller than the
-// card itself. As the wrapper scrolls up, the card (position: sticky)
-// holds at `top` until the wrapper's remaining height runs out, at which
-// point the next card's own wrapper — already stacked on top via z-index —
-// climbs up and covers it. No scroll-linked JS drives this; the browser's
-// native sticky behaviour does the work, per a slight per-card offset and
-// z-index order for the cascading "physical deck" look.
-const CARD_WRAPPER_HEIGHT_VH = 105;
-const CARD_TOP_BASE_VH = 8;
-const CARD_TOP_STEP_VH = 2.2;
-const CARD_SCALE_STEP = 0.012;
+function lerp(a: number, b: number, t: number) {
+  return a + (b - a) * clamp(t, 0, 1);
+}
 
-function StackedCard({
-  index,
-  peek,
-  children,
-}: {
-  index: number;
-  peek?: { eyebrow: string; title: string };
-  children: (active: boolean) => React.ReactNode;
-}) {
+// Total stacked items = every workflow card plus the closing CTA card.
+const STACK_TOTAL = WORKFLOWS.length + 1;
+// One unit of scroll range per real *transition*: card 0 needs none (it's
+// simply present from the start), cards 1..N-1 each need one to enter, and
+// one extra "phantom" unit with no card of its own gives the *last* card
+// genuine hold time once it settles — without it, the last card's entrance
+// finished at the exact scroll position the whole pinned frame released
+// at, so it was barely visible before the next page section appeared.
+// That's (N - 1) real transitions + 1 phantom = N units total.
+const STACK_UNITS = STACK_TOTAL;
+// How much scroll (in viewport-heights) each unit gets — a card's
+// entrance, settle, and the start of the next card's entrance. 120 made
+// the next card's arrival feel like it took forever to show up; cut hard.
+const SCROLL_PER_CARD_VH = 65;
+// Where a settled card sits, vertically — a real margin above it so it
+// doesn't read as flush with the top of the viewport, but modest: at 20vh
+// the gap above the very first card (on top of the section heading's own
+// margin) read as an oversized empty space with nothing animating to
+// justify it, since the first card no longer slides in to fill that time.
+const CARD_TOP_VH = 10;
+// Once a card has settled, each later card that settles keeps its own
+// stagger fixed — this is what leaves the earlier card's top edge visibly
+// peeking out above the one that just covered it, forming a fanned deck.
+const CARD_STAGGER_PX = 16;
+const CARD_SCALE_STEP = 0.05;
+
+// A single earlier attempt at this used one `position: sticky` element per
+// card, each in its own tall wrapper. That's the classic pure-CSS approach,
+// but it has a hard ceiling: sticky *always* releases once its own
+// wrapper's scroll budget runs out, and a released element resumes normal
+// document flow — it scrolls away with the page like anything else. That
+// made every earlier card visibly travel up and off-screen instead of
+// staying parked in the stack, no matter how the wrapper heights were tuned.
+//
+// Real "cards accumulate into a stack" effects (this one included, after
+// inspecting a reference implementation) don't rely on sticky's automatic
+// release at all. Instead: ONE long section provides the scroll distance,
+// ONE `sticky` viewport-height frame stays pinned for its entire length,
+// and every card lives inside that pinned frame as an absolutely
+// positioned element whose transform is computed directly from scroll
+// progress. A settled card's position is only ever a function of *how far
+// past* its own entrance the user has scrolled, clamped at 1 — so once it
+// reaches its resting spot, it mathematically cannot move again. It just
+// sits there (gently shrinking, per the reference technique) while later
+// cards enter and cover it, which is what "stays in that position while
+// the stacking sequence continues" actually requires.
+function computeStackedTransform(index: number, total: number, progress: number) {
+  const units = total; // keep in sync with STACK_UNITS
+  const isFirst = index === 0;
+  const isLast = index === total - 1;
+  // Card i's own settle point, in unit terms: card 0 settles at unit 0
+  // (immediately — it's simply present from the start, no entrance of its
+  // own), card 1 settles at unit 1, card 2 at unit 2, and so on. An
+  // earlier version gave card 0 a "window" it never actually used (since
+  // it never animates), which meant a full wasted unit of scroll passed
+  // before card 1 even *started* entering — exactly the "takes forever
+  // for the next card to show up" problem. Folding card 0's unused window
+  // out of the range entirely is what fixes that.
+  const settleUnit = index;
+  const enter = isFirst ? 1 : clamp(progress * units - (settleUnit - 1), 0, 1);
+
+  const stagger = index * CARD_STAGGER_PX;
+  const enterOffsetVh = (1 - enter) * 100;
+  const targetScale = 1 - (total - 1 - index) * CARD_SCALE_STEP;
+
+  // How many cards deep this one is currently buried — as a *continuous*
+  // number, not a step that snaps between fixed states. `progress * units`
+  // is a continuous position along the whole stack; subtracting this
+  // card's own settle unit gives 0 the instant the next card begins
+  // entering, rising smoothly to 1 exactly as that card finishes, then
+  // continuing to rise as the card after *that* arrives. That's what makes
+  // the blur/dim (and the scale-down, driven off the same value) track the
+  // incoming card's motion directly — none at rest, gradually more as the
+  // next card physically arrives, never a jump cut. The last card has
+  // nothing arriving after it, so it's pinned at 0 — it just holds, using
+  // the phantom final unit's scroll purely as dwell time.
+  const maxDepth = total - 1 - index;
+  const depth = isLast ? 0 : clamp(progress * units - settleUnit, 0, maxDepth);
+  const receded = maxDepth > 0 ? depth / maxDepth : 0;
+  const scale = 1 - (1 - targetScale) * receded;
+  const opacity = depth <= 1 ? lerp(1, 0.5, depth) : lerp(0.5, 0.06, depth - 1);
+  const blur = depth <= 1 ? lerp(0, 1.5, depth) : lerp(1.5, 4, depth - 1);
+
+  // Active (diagram animating) only for the current front card.
+  const active = depth < 0.4 && enter > 0.65;
+
+  return {
+    zIndex: index + 1,
+    active,
+    style: {
+      top: `${CARD_TOP_VH}vh`,
+      transform: `translateY(calc(${enterOffsetVh}vh + ${stagger}px)) scale(${scale})`,
+      opacity,
+      filter: blur ? `blur(${blur}px)` : undefined,
+      transformOrigin: "top center",
+    } as const,
+  };
+}
+
+// Cards vary in natural height (5 to 8 diagram nodes) enough that letting
+// each render at its own size made the stack look uneven card to card.
+// Reports its measured height upward so WorkflowShowcase can clamp every
+// card to the tallest one, live, at any breakpoint.
+function MeasuredHeight({ onHeight, children }: { onHeight: (height: number) => void; children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
-  const active = useInViewport(ref);
-  const top = CARD_TOP_BASE_VH + index * CARD_TOP_STEP_VH;
-  const scale = 1 - Math.max(0, 6 - index) * CARD_SCALE_STEP;
-
-  return (
-    <div ref={ref} className="relative" style={{ height: `${CARD_WRAPPER_HEIGHT_VH}vh` }}>
-      <div className="sticky flex justify-center" style={{ top: `${top}vh`, zIndex: index + 1 }}>
-        <Container>
-          <div style={{ transform: `scale(${scale})`, transformOrigin: "top center" }}>
-            {children(active)}
-            {peek && <CardPeek eyebrow={peek.eyebrow} title={peek.title} />}
-          </div>
-        </Container>
-      </div>
-    </div>
-  );
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => onHeight(el.offsetHeight);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  return <div ref={ref}>{children}</div>;
 }
 
 export function WorkflowShowcase() {
   const prefersReducedMotion = usePrefersReducedMotion();
+  const [cardHeights, setCardHeights] = useState<number[]>(() => WORKFLOWS.map(() => 0));
+  const maxCardHeight = Math.max(0, ...cardHeights) || undefined;
+
+  const stackRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: stackRef, offset: ["start start", "end end"] });
+  const [progress, setProgress] = useState(0);
+  // Reads the MotionValue into plain state rather than feeding it straight
+  // into a `useTransform`-driven style — Framer Motion's WAAPI-accelerated
+  // transforms can render stale values when chained directly off scroll in
+  // this app, so plain numbers computed at render time are used instead.
+  useMotionValueEvent(scrollYProgress, "change", setProgress);
 
   return (
     <section id="use-cases" className="scroll-mt-24 py-20 lg:py-28">
@@ -592,17 +881,33 @@ export function WorkflowShowcase() {
           <FinalCard />
         </Container>
       ) : (
-        <div className="mt-14 lg:mt-16">
-          {WORKFLOWS.map((workflow, i) => {
-            const next = WORKFLOWS[i + 1];
-            const peek = next ? { eyebrow: next.agent, title: next.title } : { eyebrow: "Get started", title: "What would you automate?" };
-            return (
-              <StackedCard key={workflow.agent} index={i} peek={peek}>
-                {(active) => <WorkflowCard workflow={workflow} active={active} />}
-              </StackedCard>
-            );
-          })}
-          <StackedCard index={WORKFLOWS.length}>{() => <FinalCard />}</StackedCard>
+        <div ref={stackRef} className="relative mt-14 lg:mt-16" style={{ height: `${STACK_UNITS * SCROLL_PER_CARD_VH}vh` }}>
+          <div className="sticky top-0 h-screen">
+            <Container className="relative h-full">
+              {WORKFLOWS.map((workflow, i) => {
+                const { zIndex, active, style } = computeStackedTransform(i, STACK_TOTAL, progress);
+                return (
+                  <div key={workflow.agent} className="absolute inset-x-0 flex justify-center" style={{ ...style, zIndex }}>
+                    <MeasuredHeight
+                      onHeight={(h) =>
+                        setCardHeights((prev) => (prev[i] === h ? prev : prev.map((v, idx) => (idx === i ? h : v))))
+                      }
+                    >
+                      <WorkflowCard workflow={workflow} active={active} minHeight={maxCardHeight} />
+                    </MeasuredHeight>
+                  </div>
+                );
+              })}
+              {(() => {
+                const { zIndex, style } = computeStackedTransform(WORKFLOWS.length, STACK_TOTAL, progress);
+                return (
+                  <div className="absolute inset-x-0 flex justify-center" style={{ ...style, zIndex }}>
+                    <FinalCard />
+                  </div>
+                );
+              })()}
+            </Container>
+          </div>
         </div>
       )}
     </section>

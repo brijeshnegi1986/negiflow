@@ -1,4 +1,4 @@
-import { siGmail, siHubspot, siClaude, siInstagram } from "simple-icons";
+import { siGmail, siHubspot, siClaude, siInstagram, siRss, siReddit, siMedium, siDiscord, siFacebook, siX, siJira, siIntercom, siGooglecalendar } from "simple-icons";
 
 export type NodeIconId =
   | "gmail"
@@ -20,16 +20,43 @@ export type NodeIconId =
   | "database"
   | "question"
   | "decision"
-  | "person";
+  | "person"
+  | "rss"
+  | "reddit"
+  | "medium"
+  | "discord"
+  | "facebook"
+  | "x"
+  | "bolt"
+  | "shield"
+  | "jira"
+  | "intercom"
+  | "calendar"
+  | "layout";
 
 // Official brand marks (via simple-icons, MIT-licensed) for tools that are named
 // as specific real products. Shown at their real brand colour — this only
 // signals "NegiFlow can connect to this tool," not a partnership or endorsement.
-const BRAND_ICONS: Partial<Record<NodeIconId, { path: string; hex: string }>> = {
+// LinkedIn, OpenAI and Slack have no mark in this version of simple-icons (each
+// was pulled from the package) — those fall through to hand-drawn glyphs below
+// instead of a fabricated substitute logo.
+const BRAND_ICONS: Partial<Record<NodeIconId, { path: string; hex: string; forceInk?: boolean }>> = {
   gmail: { path: siGmail.path, hex: siGmail.hex },
   hubspot: { path: siHubspot.path, hex: siHubspot.hex },
   claude: { path: siClaude.path, hex: siClaude.hex },
   instagram: { path: siInstagram.path, hex: siInstagram.hex },
+  rss: { path: siRss.path, hex: siRss.hex },
+  reddit: { path: siReddit.path, hex: siReddit.hex },
+  discord: { path: siDiscord.path, hex: siDiscord.hex },
+  facebook: { path: siFacebook.path, hex: siFacebook.hex },
+  // Medium's and X's marks are pure black — their own dark-mode usage renders
+  // them in white/ink rather than literal brand-black, so we do the same
+  // rather than showing an invisible black glyph on a dark card.
+  medium: { path: siMedium.path, hex: siMedium.hex, forceInk: true },
+  x: { path: siX.path, hex: siX.hex, forceInk: true },
+  jira: { path: siJira.path, hex: siJira.hex },
+  intercom: { path: siIntercom.path, hex: siIntercom.hex },
+  calendar: { path: siGooglecalendar.path, hex: siGooglecalendar.hex },
 };
 
 export function NodeIcon({
@@ -45,7 +72,7 @@ export function NodeIcon({
   if (brand) {
     return (
       <svg viewBox="0 0 24 24" className={className} style={{ opacity: active ? 1 : 0.65, transition: "opacity 0.4s ease" }}>
-        <path d={brand.path} fill={`#${brand.hex}`} />
+        <path d={brand.path} fill={brand.forceInk ? "var(--ink)" : `#${brand.hex}`} />
       </svg>
     );
   }
@@ -170,6 +197,26 @@ export function NodeIcon({
         <svg viewBox="0 0 24 24" className={cls} {...common}>
           <circle cx="12" cy="8" r="3.6" />
           <path d="M4.5 20c1-4 4-6 7.5-6s6.5 2 7.5 6" />
+        </svg>
+      );
+    case "bolt":
+      return (
+        <svg viewBox="0 0 24 24" className={cls} {...common}>
+          <path d="M13 3L5 13.5h5.5L11 21l8-10.5h-5.5L13 3Z" strokeLinejoin="round" />
+        </svg>
+      );
+    case "layout":
+      return (
+        <svg viewBox="0 0 24 24" className={cls} {...common}>
+          <rect x="3.5" y="4" width="17" height="16" rx="1.5" />
+          <path d="M3.5 9.5h17M9 9.5V20" />
+        </svg>
+      );
+    case "shield":
+      return (
+        <svg viewBox="0 0 24 24" className={cls} {...common}>
+          <path d="M12 3.5l7 2.6v5.4c0 4.5-2.9 7.7-7 9-4.1-1.3-7-4.5-7-9V6.1l7-2.6Z" strokeLinejoin="round" />
+          <path d="M9 12.2l2 2 4-4.2" strokeLinejoin="round" />
         </svg>
       );
     default:

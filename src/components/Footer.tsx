@@ -46,21 +46,21 @@ export function Footer() {
 
   return (
     <footer className="border-t border-line bg-navy">
-      <Container className="py-16 lg:py-20">
-        <div className="max-w-lg">
-          <Logomark className="h-10 w-auto sm:h-12" />
-          <p className="mt-6 text-pretty font-display text-2xl font-bold leading-snug text-ink sm:text-[1.75rem]">
-            UX, product thinking and AI, combined to design better
-            experiences and smarter ways of working.
-          </p>
-          <div className="mt-8">
-            <Button href="/#contact" variant="primary">
-              Let&rsquo;s talk
-            </Button>
+      <Container className="py-14 lg:py-16">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-3 lg:grid-cols-[1.15fr_0.85fr_0.85fr_0.85fr] lg:gap-8">
+          <div className="max-w-sm sm:col-span-3 lg:col-span-1">
+            <Logomark className="h-10 w-auto sm:h-12" />
+            <p className="mt-5 text-pretty font-display text-xl font-bold leading-snug text-ink sm:text-2xl">
+              UX, product thinking and AI, combined to design better
+              experiences and smarter ways of working.
+            </p>
+            <div className="mt-6">
+              <Button href="/#contact" variant="primary">
+                Let&rsquo;s talk
+              </Button>
+            </div>
           </div>
-        </div>
 
-        <div className="mt-16 grid grid-cols-1 gap-10 sm:grid-cols-3 lg:mt-20">
           {COLUMNS.map((column) => (
             <div key={column.title}>
               <span className="eyebrow text-ink-4">{column.title}</span>
@@ -91,7 +91,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-6 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between lg:mt-20">
+        <div className="mt-12 flex flex-col gap-6 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between lg:mt-14">
           <p className="text-sm text-ink-4">© {year} NegiFlow</p>
           <nav className="flex flex-wrap items-center gap-x-6 gap-y-2">
             {BOTTOM_LINKS.map((link) => (
