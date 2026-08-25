@@ -37,7 +37,7 @@ export function ContactSection() {
               <div className="mt-10 border-t border-line pt-8">
                 <p className="eyebrow text-ink-4">Or, email directly</p>
                 <a
-                  href="mailto:hello@negiflow.com"
+                  href="mailto:jesh.negi@gmail.com"
                   className="group mt-3 inline-flex items-center gap-2 font-display text-2xl font-semibold text-ink transition-colors duration-200 hover:text-blue"
                 >
                   hello@negiflow.com

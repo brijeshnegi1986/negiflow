@@ -805,9 +805,14 @@ function computeStackedTransform(index: number, total: number, progress: number)
     active,
     style: {
       top: `${CARD_TOP_VH}vh`,
-      transform: `translateY(calc(${enterOffsetVh}vh + ${stagger}px)) scale(${scale})`,
-      opacity,
-      filter: blur ? `blur(${blur}px)` : undefined,
+      // Rounded rather than left at full float precision — once a card
+      // plateaus (fully settled, fully receded, or not yet started), the
+      // rounded string comes out byte-identical frame to frame, which is
+      // what lets the caller skip re-writing (and re-compositing/re-
+      // blurring) a card whose value hasn't actually changed.
+      transform: `translateY(calc(${enterOffsetVh.toFixed(2)}vh + ${stagger}px)) scale(${scale.toFixed(4)})`,
+      opacity: Number(opacity.toFixed(3)),
+      filter: blur > 0.01 ? `blur(${blur.toFixed(2)}px)` : undefined,
       transformOrigin: "top center",
     } as const,
   };
@@ -839,12 +844,63 @@ export function WorkflowShowcase() {
 
   const stackRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: stackRef, offset: ["start start", "end end"] });
-  const [progress, setProgress] = useState(0);
-  // Reads the MotionValue into plain state rather than feeding it straight
-  // into a `useTransform`-driven style — Framer Motion's WAAPI-accelerated
-  // transforms can render stale values when chained directly off scroll in
-  // this app, so plain numbers computed at render time are used instead.
-  useMotionValueEvent(scrollYProgress, "change", setProgress);
+  const cardEls = useRef<(HTMLDivElement | null)[]>([]);
+  const activeFlagsRef = useRef<boolean[]>(WORKFLOWS.map(() => false));
+  const [activeFlags, setActiveFlags] = useState<boolean[]>(() => WORKFLOWS.map(() => false));
+  // What was actually last written to each card's DOM node, so an unchanged
+  // card (already fully settled, already maxed-out/receded, or not yet
+  // started) can be skipped entirely instead of re-writing — and forcing
+  // the browser to re-blur/re-composite — a `filter` value that's identical
+  // to what's already there. At any given scroll position only one or two
+  // cards are actually mid-transition; this is what stops the other four
+  // from doing pointless work every single frame.
+  const lastWritten = useRef<{ transform: string; opacity: string; filter: string }[]>(
+    Array.from({ length: STACK_TOTAL }, () => ({ transform: "", opacity: "", filter: "" })),
+  );
+
+  // Transform/opacity/filter change on essentially every scroll frame.
+  // Piping that through React state (setProgress → re-render every card's
+  // JSX every frame) was the actual source of the jerkiness — six cards'
+  // worth of reconciliation work stacked on top of `filter: blur()`
+  // repaints, every single frame. Writing the computed styles straight to
+  // each card's DOM node here skips React's render cycle for the hot path
+  // entirely, the same way the diagram's own particle animation already
+  // does. `active` (which gates the diagram's animation) changes rarely —
+  // once per card transition, not every frame — so it's the only piece
+  // still routed through state, and only when it actually changes.
+  useMotionValueEvent(scrollYProgress, "change", (v) => {
+    const nextActive: boolean[] = new Array(WORKFLOWS.length);
+    let activeChanged = false;
+    for (let i = 0; i < STACK_TOTAL; i++) {
+      const { active, style } = computeStackedTransform(i, STACK_TOTAL, v);
+      const el = cardEls.current[i];
+      if (el) {
+        const cache = lastWritten.current[i];
+        const opacityStr = String(style.opacity);
+        const filterStr = style.filter ?? "none";
+        if (cache.transform !== style.transform) {
+          el.style.transform = style.transform;
+          cache.transform = style.transform;
+        }
+        if (cache.opacity !== opacityStr) {
+          el.style.opacity = opacityStr;
+          cache.opacity = opacityStr;
+        }
+        if (cache.filter !== filterStr) {
+          el.style.filter = filterStr;
+          cache.filter = filterStr;
+        }
+      }
+      if (i < WORKFLOWS.length) {
+        nextActive[i] = active;
+        if (activeFlagsRef.current[i] !== active) activeChanged = true;
+      }
+    }
+    if (activeChanged) {
+      activeFlagsRef.current = nextActive;
+      setActiveFlags(nextActive);
+    }
+  });
 
   return (
     <section id="use-cases" className="scroll-mt-24 py-20 lg:py-28">
@@ -885,23 +941,42 @@ export function WorkflowShowcase() {
           <div className="sticky top-0 h-screen">
             <Container className="relative h-full">
               {WORKFLOWS.map((workflow, i) => {
-                const { zIndex, active, style } = computeStackedTransform(i, STACK_TOTAL, progress);
+                // Only the very first paint reads `progress` directly (via
+                // .get(), a plain synchronous read — not a subscription) —
+                // covers loading the page already scrolled mid-section.
+                // Every update after that comes from the DOM-writing effect
+                // above, not from a re-render.
+                const { zIndex, style } = computeStackedTransform(i, STACK_TOTAL, scrollYProgress.get());
                 return (
-                  <div key={workflow.agent} className="absolute inset-x-0 flex justify-center" style={{ ...style, zIndex }}>
+                  <div
+                    key={workflow.agent}
+                    ref={(el) => {
+                      cardEls.current[i] = el;
+                    }}
+                    className="absolute inset-x-0 flex justify-center"
+                    style={{ ...style, zIndex, willChange: "transform, opacity, filter" }}
+                  >
                     <MeasuredHeight
                       onHeight={(h) =>
                         setCardHeights((prev) => (prev[i] === h ? prev : prev.map((v, idx) => (idx === i ? h : v))))
                       }
                     >
-                      <WorkflowCard workflow={workflow} active={active} minHeight={maxCardHeight} />
+                      <WorkflowCard workflow={workflow} active={activeFlags[i]} minHeight={maxCardHeight} />
                     </MeasuredHeight>
                   </div>
                 );
               })}
               {(() => {
-                const { zIndex, style } = computeStackedTransform(WORKFLOWS.length, STACK_TOTAL, progress);
+                const i = WORKFLOWS.length;
+                const { zIndex, style } = computeStackedTransform(i, STACK_TOTAL, scrollYProgress.get());
                 return (
-                  <div className="absolute inset-x-0 flex justify-center" style={{ ...style, zIndex }}>
+                  <div
+                    ref={(el) => {
+                      cardEls.current[i] = el;
+                    }}
+                    className="absolute inset-x-0 flex justify-center"
+                    style={{ ...style, zIndex, willChange: "transform, opacity, filter" }}
+                  >
                     <FinalCard />
                   </div>
                 );
