@@ -15,14 +15,13 @@ export function ContactSection() {
             </Reveal>
             <Reveal delay={0.06}>
               <h2 className="mt-4 text-balance font-display text-4xl font-bold tracking-tight sm:text-5xl">
-                Have a problem worth solving?
+                What would you automate?
               </h2>
             </Reveal>
             <Reveal delay={0.12}>
               <p className="mt-6 max-w-md text-pretty text-lg leading-relaxed text-ink-2">
-                Tell us what you&rsquo;re trying to improve. We&rsquo;ll
-                explore whether better design, an AI agent or an automated
-                workflow could help.
+                Every business has workflows that take more time than they should. Tell us what&rsquo;s slowing 
+                you down, and we&rsquo;ll explore what an AI agent could handle.
               </p>
             </Reveal>
             {/* <Reveal delay={0.16}>

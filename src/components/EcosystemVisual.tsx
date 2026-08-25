@@ -3,7 +3,7 @@ const OUTPUT_LABELS = ["Action", "Update", "Notify"];
 
 export function EcosystemVisual() {
   return (
-    <div className="w-full max-w-[620px] overflow-hidden rounded-2xl border border-line-strong bg-surface shadow-[0_30px_80px_-40px_rgba(0,0,0,0.6)]">
+    <div className="w-full max-w-155 overflow-hidden rounded-2xl border border-line-strong bg-surface shadow-[0_30px_80px_-40px_rgba(0,0,0,0.6)]">
       <div className="flex items-center gap-4 border-b border-line px-4 py-3">
         <div className="flex items-center gap-1.5">
           <span className="size-2.5 rounded-full bg-ink-4/30" />

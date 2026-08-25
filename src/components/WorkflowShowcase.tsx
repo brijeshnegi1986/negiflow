@@ -5,6 +5,7 @@ import { useScroll, useMotionValueEvent } from "framer-motion";
 import { Container } from "./ui/Container";
 import { Reveal } from "./ui/Reveal";
 import { Button } from "./ui/Button";
+import { HeroBackground } from "./HeroBackground";
 import { NodeIcon, type NodeIconId } from "./ui/workflow-icons";
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 import { cn } from "@/lib/utils";
@@ -56,8 +57,8 @@ type Workflow = {
 
 // ---- layout helpers --------------------------------------------------
 
-const LABEL_H = 20; // vertical space reserved below a node for its two-line label
-const TIER_GAP = 17; // additional breathing room between tiers
+const LABEL_H = 16; // vertical space reserved below a node for its two-line label
+const TIER_GAP = 10; // additional breathing room between tiers
 
 type TierSpec = {
   nodes: { id: string; icon: NodeIconId; label: string; sub: string; emphasis?: boolean }[];
@@ -492,7 +493,12 @@ function MiniWorkflowDiagram({ workflow, active }: { workflow: Workflow; active:
 
   return (
     <div role="img" aria-label={diagramLabel} className="w-full">
-      <svg viewBox={`0 0 ${viewBox.w} ${viewBox.h}`} fill="none" aria-hidden="true" className="h-auto w-full text-ink">
+      <svg
+        viewBox={`0 0 ${viewBox.w} ${viewBox.h}`}
+        fill="none"
+        aria-hidden="true"
+        className="mx-auto h-auto max-h-[520px] w-full text-ink lg:max-h-[450px] lg:w-auto"
+      >
         <defs>
           <linearGradient id={`wf-node-bg-${uid}`} x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor="var(--surface)" />
@@ -629,7 +635,7 @@ function MiniWorkflowDiagram({ workflow, active }: { workflow: Workflow; active:
         })}
       </svg>
 
-      <p key={step.status} className="animate-fade-in mt-2 text-center font-mono text-[10px] uppercase tracking-wide text-ink-3">
+      <p key={step.status} className="animate-fade-in mt-1 text-center font-mono text-[10px] uppercase tracking-wide text-ink-3">
         {step.status}
       </p>
     </div>
@@ -653,7 +659,7 @@ function WorkflowCard({
   return (
     <div
       className={cn(
-        "relative mx-auto grid w-full max-w-7xl gap-8 overflow-hidden rounded-3xl border border-line-strong p-7 shadow-[0_40px_100px_-50px_rgba(0,0,0,0.7)] sm:p-10 lg:grid-cols-2 lg:items-center lg:gap-10 lg:p-12",
+        "workflow-card relative mx-auto grid w-full max-w-7xl gap-6 overflow-visible rounded-3xl border border-line-strong p-5 shadow-[0_40px_100px_-50px_rgba(0,0,0,0.7)] sm:p-7 lg:grid-cols-2 lg:items-center lg:gap-8 lg:p-8",
         // Accent tint lives in the top-right corner (behind the diagram),
         // fading to fully opaque `surface` well before it reaches the text
         // column on the left — a translucent sweep across the text itself
@@ -661,6 +667,7 @@ function WorkflowCard({
         workflow.accent === "amber"
           ? "bg-linear-to-bl from-amber/20 via-surface via-30% to-surface"
           : "bg-linear-to-bl from-blue/16 via-surface via-30% to-surface",
+        active && "workflow-card-active",
       )}
       style={minHeight ? { minHeight } : undefined}
     >
@@ -715,25 +722,6 @@ function WorkflowCard({
   );
 }
 
-function FinalCard() {
-  return (
-    <div className="mx-auto flex w-full max-w-7xl flex-col justify-center rounded-3xl bg-blue p-8 text-ink shadow-[0_40px_100px_-50px_rgba(0,0,0,0.7)] sm:p-12 lg:p-16">
-      <h3 className="text-balance font-display text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-        What would you automate?
-      </h3>
-      <p className="mt-5 max-w-lg text-pretty text-lg leading-relaxed text-ink/75">
-        Every business has different workflows. Tell us what takes too much
-        time and we&rsquo;ll explore what an AI agent could handle.
-      </p>
-      <div className="mt-8">
-        <Button href="#contact" variant="outline" className="border-ink/30 text-ink hover:border-ink/60">
-          Tell us what you want to automate
-        </Button>
-      </div>
-    </div>
-  );
-}
-
 function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value));
 }
@@ -742,8 +730,8 @@ function lerp(a: number, b: number, t: number) {
   return a + (b - a) * clamp(t, 0, 1);
 }
 
-// Total stacked items = every workflow card plus the closing CTA card.
-const STACK_TOTAL = WORKFLOWS.length + 1;
+// Total stacked items = every workflow card.
+const STACK_TOTAL = WORKFLOWS.length;
 // One unit of scroll range per real *transition*: card 0 needs none (it's
 // simply present from the start), cards 1..N-1 each need one to enter, and
 // one extra "phantom" unit with no card of its own gives the *last* card
@@ -761,7 +749,7 @@ const SCROLL_PER_CARD_VH = 65;
 // the gap above the very first card (on top of the section heading's own
 // margin) read as an oversized empty space with nothing animating to
 // justify it, since the first card no longer slides in to fill that time.
-const CARD_TOP_VH = 10;
+const CARD_TOP_VH = 50;
 // Once a card has settled, each later card that settles keeps its own
 // stagger fixed — this is what leaves the earlier card's top edge visibly
 // peeking out above the one that just covered it, forming a fanned deck.
@@ -841,7 +829,7 @@ function computeStackedTransform(index: number, total: number, progress: number)
       // rounded string comes out byte-identical frame to frame, which is
       // what lets the caller skip re-writing (and re-compositing) a card
       // whose value hasn't actually changed.
-      transform: `translateY(calc(${enterOffsetVh.toFixed(2)}vh + ${stagger}px)) scale(${scale.toFixed(4)})`,
+      transform: `translateY(calc(-50% + ${enterOffsetVh.toFixed(2)}vh + ${stagger}px)) scale(${scale.toFixed(4)})`,
       opacity: Number(opacity.toFixed(3)),
       transformOrigin: "top center",
     } as const,
@@ -875,8 +863,8 @@ export function WorkflowShowcase() {
   const stackRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: stackRef, offset: ["start start", "end end"] });
   const cardEls = useRef<(HTMLDivElement | null)[]>([]);
-  const activeFlagsRef = useRef<boolean[]>(WORKFLOWS.map(() => false));
-  const [activeFlags, setActiveFlags] = useState<boolean[]>(() => WORKFLOWS.map(() => false));
+  const activeFlagsRef = useRef<boolean[]>(WORKFLOWS.map((_, i) => i === 0));
+  const [activeFlags, setActiveFlags] = useState<boolean[]>(() => WORKFLOWS.map((_, i) => i === 0));
   // What was actually last written to each card's DOM node, so an unchanged
   // card (already fully settled, already maxed-out/receded, or not yet
   // started) can be skipped entirely instead of re-writing a value that's
@@ -927,11 +915,23 @@ export function WorkflowShowcase() {
   });
 
   return (
-    <section id="use-cases" className="scroll-mt-24 py-20 lg:py-28">
+    <section id="use-cases" className="relative isolate scroll-mt-24 pt-14 pb-8 lg:pt-20 lg:pb-12">
+      <HeroBackground
+        showHub={false}
+        className="pointer-events-none absolute inset-0 -z-10 opacity-20"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 opacity-60"
+        style={{
+          background:
+            "radial-gradient(ellipse 55% 40% at 78% 48%, color-mix(in srgb, var(--brand-blue) 12%, transparent), transparent 72%), radial-gradient(ellipse 45% 35% at 20% 72%, color-mix(in srgb, var(--amber) 8%, transparent), transparent 74%)",
+        }}
+      />
       <Container>
         <div className="max-w-2xl">
           <Reveal>
-            <span className="eyebrow text-blue">What we build</span>
+            <span className="eyebrow text-blue">Solutions Built for Your Business</span>
           </Reveal>
           <Reveal delay={0.06}>
             <h2 className="mt-4 text-balance font-display text-4xl font-bold tracking-tight sm:text-5xl">
@@ -954,16 +954,33 @@ export function WorkflowShowcase() {
       </Container>
 
       {prefersReducedMotion ? (
-        <Container className="mt-14 flex flex-col gap-6 lg:mt-16">
+        <Container className="flex flex-col gap-6">
           {WORKFLOWS.map((workflow) => (
             <WorkflowCard key={workflow.agent} workflow={workflow} active={false} />
           ))}
-          <FinalCard />
         </Container>
       ) : (
-        <div ref={stackRef} className="relative mt-14 lg:mt-16" style={{ height: `${STACK_UNITS * SCROLL_PER_CARD_VH}vh` }}>
+        <div ref={stackRef} className="relative" style={{ height: `${STACK_UNITS * SCROLL_PER_CARD_VH}vh` }}>
           <div className="sticky top-0 h-screen">
             <Container className="relative h-full">
+              <div
+                aria-label="Workflow progress"
+                className="pointer-events-none absolute right-[-3.5rem] top-1/2 z-30 hidden -translate-y-1/2 flex-col gap-2 border-l border-line-strong pl-3 lg:flex"
+                role="img"
+              >
+                {WORKFLOWS.map((workflow, i) => (
+                  <span
+                    key={workflow.agent}
+                    title={workflow.agent}
+                    className={cn(
+                      "relative z-10 flex size-6 items-center justify-center rounded-sm border border-line-strong bg-surface font-mono text-[9px] text-ink-4 transition-all duration-300",
+                      activeFlags[i] && "border-amber bg-amber/10 text-amber",
+                    )}
+                  >
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                ))}
+              </div>
               {WORKFLOWS.map((workflow, i) => {
                 // Only the very first paint reads `progress` directly (via
                 // .get(), a plain synchronous read — not a subscription) —
@@ -990,21 +1007,6 @@ export function WorkflowShowcase() {
                   </div>
                 );
               })}
-              {(() => {
-                const i = WORKFLOWS.length;
-                const { zIndex, style } = computeStackedTransform(i, STACK_TOTAL, scrollYProgress.get());
-                return (
-                  <div
-                    ref={(el) => {
-                      cardEls.current[i] = el;
-                    }}
-                    className="absolute inset-x-0 flex justify-center"
-                    style={{ ...style, zIndex, willChange: "transform, opacity" }}
-                  >
-                    <FinalCard />
-                  </div>
-                );
-              })()}
             </Container>
           </div>
         </div>

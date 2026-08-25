@@ -121,6 +121,72 @@
       opacity: 1;
     }
   }
+  @keyframes workflow-border {
+    0% {
+      background-position: -100% 0, 100% -100%, 100% 100%, 0 100%;
+    }
+    100% {
+      background-position: 100% 0, 100% 100%, -100% 100%, 0 -100%;
+    }
+  }
+}
+
+.workflow-card-active {
+  isolation: isolate;
+  border-color: transparent;
+}
+
+.workflow-card-active::before {
+  position: absolute;
+  inset: -1px;
+  z-index: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(
+        90deg,
+        transparent 0%,
+        var(--brand-blue) 42%,
+        var(--brand-amber) 50%,
+        transparent 58%,
+        transparent 100%
+      )
+      top left / 200% 1px no-repeat,
+    linear-gradient(
+        180deg,
+        transparent 0%,
+        var(--brand-blue) 42%,
+        var(--brand-amber) 50%,
+        transparent 58%,
+        transparent 100%
+      )
+      top right / 1px 200% no-repeat,
+    linear-gradient(
+        270deg,
+        transparent 0%,
+        var(--brand-blue) 42%,
+        var(--brand-amber) 50%,
+        transparent 58%,
+        transparent 100%
+      )
+      bottom right / 200% 1px no-repeat,
+    linear-gradient(
+        0deg,
+        transparent 0%,
+        var(--brand-blue) 42%,
+        var(--brand-amber) 50%,
+        transparent 58%,
+        transparent 100%
+      )
+      bottom left / 1px 200% no-repeat;
+  content: "";
+  animation: workflow-border 3.2s linear infinite;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.workflow-card-active > :not([aria-hidden="true"]) {
+  position: relative;
+  z-index: 1;
 }
 
 svg circle.animate-radar,

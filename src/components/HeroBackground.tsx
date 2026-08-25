@@ -168,9 +168,11 @@ function particlePosition(p: Particle): Vec {
 export function HeroBackground({
   className,
   theme = "light",
+  showHub = true,
 }: {
   className?: string;
   theme?: Theme;
+  showHub?: boolean;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -276,10 +278,9 @@ export function HeroBackground({
       }
       particles = particles.filter((p) => p.t < 1.02);
 
-      // trail fade
-      ctx!.globalAlpha = 1;
-      ctx!.fillStyle = palette.trailFade;
-      ctx!.fillRect(0, 0, W, H);
+      // Keep the canvas transparent between frames so it stays a texture
+      // behind the workflow instead of accumulating an opaque wash.
+      ctx!.clearRect(0, 0, W, H);
 
       // dot grid texture
       if (dotPattern) {
@@ -302,35 +303,37 @@ export function HeroBackground({
       }
       ctx!.globalAlpha = 1;
 
-      // hub
-      const hubR = Math.min(W, H) * 0.1;
-      ctx!.beginPath();
-      ctx!.arc(HUB.x * W, HUB.y * H, hubR, 0, Math.PI * 2);
-      ctx!.fillStyle = palette.hubFill;
-      ctx!.fill();
-      ctx!.strokeStyle = palette.hubStroke;
-      ctx!.lineWidth = 1;
-      ctx!.stroke();
+        if (showHub) {
+          // hub
+          const hubR = Math.min(W, H) * 0.1;
+          ctx!.beginPath();
+          ctx!.arc(HUB.x * W, HUB.y * H, hubR, 0, Math.PI * 2);
+          ctx!.fillStyle = palette.hubFill;
+          ctx!.fill();
+          ctx!.strokeStyle = palette.hubStroke;
+          ctx!.lineWidth = 1;
+          ctx!.stroke();
 
-      const breathe = 0.85 + Math.sin(now / 900) * 0.15;
-      const latticeOffsets: [number, number, string][] = [
-        [-0.35, -0.35, palette.blue],
-        [0.35, -0.35, palette.hubMuted],
-        [-0.35, 0.35, palette.hubMuted],
-        [0.35, 0.35, palette.amber],
-        [0, 0, palette.blue],
-      ];
-      for (const [ox, oy, color] of latticeOffsets) {
-        ctx!.beginPath();
-        ctx!.arc(
-          HUB.x * W + ox * hubR,
-          HUB.y * H + oy * hubR,
-          2.2 * (color === palette.blue ? breathe : 1),
-          0,
-          Math.PI * 2,
-        );
-        ctx!.fillStyle = color;
-        ctx!.fill();
+          const breathe = 0.85 + Math.sin(now / 900) * 0.15;
+          const latticeOffsets: [number, number, string][] = [
+            [-0.35, -0.35, palette.blue],
+            [0.35, -0.35, palette.hubMuted],
+            [-0.35, 0.35, palette.hubMuted],
+            [0.35, 0.35, palette.amber],
+            [0, 0, palette.blue],
+          ];
+          for (const [ox, oy, color] of latticeOffsets) {
+            ctx!.beginPath();
+            ctx!.arc(
+              HUB.x * W + ox * hubR,
+              HUB.y * H + oy * hubR,
+              2.2 * (color === palette.blue ? breathe : 1),
+              0,
+              Math.PI * 2,
+            );
+            ctx!.fillStyle = color;
+            ctx!.fill();
+          }
       }
 
       // pipeline nodes
@@ -404,10 +407,10 @@ export function HeroBackground({
       ro.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [showStatic, palette]);
+  }, [showStatic, palette, showHub]);
 
   if (showStatic) {
-    return <HeroBackgroundStatic className={className} theme={theme} />;
+    return <HeroBackgroundStatic className={className} theme={theme} showHub={showHub} />;
   }
 
   return (
@@ -420,9 +423,11 @@ export function HeroBackground({
 function HeroBackgroundStatic({
   className,
   theme,
+  showHub,
 }: {
   className?: string;
   theme: Theme;
+  showHub: boolean;
 }) {
   const palette = THEMES[theme];
 
@@ -450,12 +455,16 @@ function HeroBackgroundStatic({
         <circle key={i} cx={s.x * 1200} cy={s.y * 700} r="3" fill={palette.source} opacity={palette.sourceAlpha} />
       ))}
 
-      <circle cx={HUB.x * 1200} cy={HUB.y * 700} r={70} fill={palette.hubFill} stroke={palette.hubStroke} />
-      <circle cx={HUB.x * 1200 - 24} cy={HUB.y * 700 - 24} r="2.2" fill={palette.blue} />
-      <circle cx={HUB.x * 1200 + 24} cy={HUB.y * 700 - 24} r="2.2" fill={palette.hubMuted} />
-      <circle cx={HUB.x * 1200 - 24} cy={HUB.y * 700 + 24} r="2.2" fill={palette.hubMuted} />
-      <circle cx={HUB.x * 1200 + 24} cy={HUB.y * 700 + 24} r="2.2" fill={palette.amber} />
-      <circle cx={HUB.x * 1200} cy={HUB.y * 700} r="2.2" fill={palette.blue} />
+      {showHub && (
+        <>
+          <circle cx={HUB.x * 1200} cy={HUB.y * 700} r={70} fill={palette.hubFill} stroke={palette.hubStroke} />
+          <circle cx={HUB.x * 1200 - 24} cy={HUB.y * 700 - 24} r="2.2" fill={palette.blue} />
+          <circle cx={HUB.x * 1200 + 24} cy={HUB.y * 700 - 24} r="2.2" fill={palette.hubMuted} />
+          <circle cx={HUB.x * 1200 - 24} cy={HUB.y * 700 + 24} r="2.2" fill={palette.hubMuted} />
+          <circle cx={HUB.x * 1200 + 24} cy={HUB.y * 700 + 24} r="2.2" fill={palette.amber} />
+          <circle cx={HUB.x * 1200} cy={HUB.y * 700} r="2.2" fill={palette.blue} />
+        </>
+      )}
 
       {PIPELINE.map((node, i) => (
         <circle

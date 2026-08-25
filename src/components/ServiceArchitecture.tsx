@@ -76,25 +76,27 @@ export function ServiceArchitecture() {
               const Icon = capability.icon;
               return (
                 <Reveal key={capability.title} y={16} delay={i * 0.06}>
-                  <div className="h-full rounded-2xl border border-line-strong bg-surface p-8 sm:p-9">
-                    <div className="flex size-12 items-center justify-center rounded-full border border-line-strong bg-paper-alt">
-                      <Icon className="size-5 text-blue" />
-                    </div>
-                    <h3 className="mt-5 font-display text-2xl font-bold text-ink">
-                      {capability.title}
-                    </h3>
-                    <p className="mt-3 text-pretty leading-relaxed text-ink-2">
-                      {capability.description}
-                    </p>
-                    <div className="mt-6 flex flex-wrap gap-1.5">
-                      {capability.items.map((item) => (
-                        <span
-                          key={item}
-                          className="rounded-full border border-line-strong px-3 py-1 text-xs text-ink-2"
-                        >
-                          {item}
-                        </span>
-                      ))}
+                  <div className="h-full rounded-2xl bg-linear-to-br from-blue/80 via-line-strong to-amber/80 p-px">
+                    <div className="h-full rounded-[15px] bg-surface p-8 sm:p-9">
+                      <div className="flex size-12 items-center justify-center rounded-full border border-line-strong bg-paper-alt">
+                        <Icon className="size-5 text-blue" />
+                      </div>
+                      <h3 className="mt-5 font-display text-2xl font-bold text-ink">
+                        {capability.title}
+                      </h3>
+                      <p className="mt-3 text-pretty leading-relaxed text-ink-2">
+                        {capability.description}
+                      </p>
+                      <div className="mt-6 flex flex-wrap gap-1.5">
+                        {capability.items.map((item) => (
+                          <span
+                            key={item}
+                            className="rounded-full border border-line-strong px-3 py-1 text-xs text-ink-2"
+                          >
+                            {item}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   </div>
                 </Reveal>

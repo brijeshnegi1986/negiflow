@@ -53,7 +53,7 @@ export function WhyNegiFlowSection() {
               {DISCIPLINES.map((d) => (
                 <span
                   key={d}
-                  className="rounded-full border border-ink/15 px-3.5 py-1.5 font-mono text-xs uppercase tracking-[0.05em] text-ink/70"
+                  className="rounded-full border border-ink/15 px-3.5 py-1.5 font-mono text-xs uppercase tracking-wider text-ink/70"
                 >
                   {d}
                 </span>

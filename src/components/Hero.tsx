@@ -1,6 +1,7 @@
 import { Container } from "./ui/Container";
 import { Button } from "./ui/Button";
 import { Reveal } from "./ui/Reveal";
+import { HeroBackground } from "./HeroBackground";
 import { HeroFlowMotif } from "./HeroFlowMotif";
 
 export function Hero() {
@@ -14,8 +15,19 @@ export function Hero() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-[-10%] left-[-5%] -z-10 h-80 w-80 rounded-full bg-amber/[0.05] blur-[100px]"
+        className="pointer-events-none absolute bottom-[-10%] left-[-5%] -z-10 h-80 w-80 rounded-full bg-amber/5 blur-[100px]"
       />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0"
+        style={{
+          maskImage: "linear-gradient(to right, transparent 0%, transparent 34%, black 70%, black 100%)",
+          WebkitMaskImage:
+            "linear-gradient(to right, transparent 0%, transparent 34%, black 70%, black 100%)",
+        }}
+      >
+        <HeroBackground className="h-full w-full opacity-70" showHub={false} />
+      </div>
       <Container className="grid items-center gap-16 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-7">
           <Reveal>
