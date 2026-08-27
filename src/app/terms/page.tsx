@@ -70,10 +70,10 @@ export default function TermsPage() {
         <p>
           Questions about these terms can go to{" "}
           <a
-            href="mailto:contact@negiflow.com"
+            href="mailto:hello@negiflow.com"
             className="text-blue underline underline-offset-2"
           >
-            contact@negiflow.com
+            hello@negiflow.com
           </a>
           .
         </p>

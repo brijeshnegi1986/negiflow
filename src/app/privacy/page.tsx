@@ -52,10 +52,10 @@ export default function PrivacyPage() {
           an ongoing or potential working relationship. If you&rsquo;d like
           your information deleted at any point, email{" "}
           <a
-            href="mailto:contact@negiflow.com"
+            href="mailto:hello@negiflow.com"
             className="text-blue underline underline-offset-2"
           >
-            contact@negiflow.com
+            hello@negiflow.com
           </a>{" "}
           and we&rsquo;ll take care of it.
         </p>
@@ -77,10 +77,10 @@ export default function PrivacyPage() {
           You can ask what information we hold about you, ask us to correct
           it, or ask us to delete it, at any time. Reach out to{" "}
           <a
-            href="mailto:contact@negiflow.com"
+            href="mailto:hello@negiflow.com"
             className="text-blue underline underline-offset-2"
           >
-            contact@negiflow.com
+            hello@negiflow.com
           </a>{" "}
           and we&rsquo;ll respond directly.
         </p>
@@ -97,10 +97,10 @@ export default function PrivacyPage() {
         <p>
           Questions about this policy can go to{" "}
           <a
-            href="mailto:contact@negiflow.com"
+            href="mailto:hello@negiflow.com"
             className="text-blue underline underline-offset-2"
           >
-            contact@negiflow.com
+            hello@negiflow.com
           </a>
           .
         </p>
