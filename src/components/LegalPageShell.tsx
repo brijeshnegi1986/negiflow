@@ -18,7 +18,7 @@ export function LegalPageShell({
     <>
       <a
         href="#legal-content"
-        className="skip-link rounded-lg bg-blue px-5 py-2.5 text-sm font-semibold text-ink"
+        className="skip-link rounded-lg bg-blue px-5 py-2.5 text-sm font-semibold text-on-brand"
       >
         Skip to content
       </a>
@@ -30,7 +30,7 @@ export function LegalPageShell({
             <h1 className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">
               {title}
             </h1>
-            <p className="mt-4 text-sm text-ink-4">
+            <p className="mt-4 text-sm text-ink-3">
               Last updated: {lastUpdated}
             </p>
 

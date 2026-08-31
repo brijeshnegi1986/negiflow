@@ -200,3 +200,37 @@ export function Check(props: SVGProps<SVGSVGElement>) {
     </svg>
   );
 }
+
+export function Play(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      {...props}
+    >
+      <path d="M4.5 3.5L12.5 8L4.5 12.5V3.5Z" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function RotateCcw(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      {...props}
+    >
+      <path
+        d="M3.5 8a4.5 4.5 0 1 0 1.5-3.36M3.5 8V4.5M3.5 8H7"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}

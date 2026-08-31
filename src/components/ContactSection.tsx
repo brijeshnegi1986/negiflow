@@ -20,23 +20,26 @@ export function ContactSection() {
             </Reveal>
             <Reveal delay={0.12}>
               <p className="mt-6 max-w-md text-pretty text-lg leading-relaxed text-ink-2">
-                Every business has processes that take more time than they should. Tell us what&rsquo;s slowing 
-                you down, and we&rsquo;ll explore what an AI agent could handle.
+                Tell us where your team spends too much time. We&rsquo;ll help
+                you explore what AI could take off your plate.
               </p>
             </Reveal>
-            {/* <Reveal delay={0.16}>
-              <div className="mt-8">
+            <Reveal delay={0.16}>
+              <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-5">
                 <Button href="#contact-form" variant="primary">
-                  Let&rsquo;s explore it
+                  Let&rsquo;s talk
+                </Button>
+                <Button href="https://app.negiflow.com" variant="secondary">
+                  Try the demo
                 </Button>
               </div>
-            </Reveal> */}
+            </Reveal>
 
             <Reveal delay={0.18}>
               <div className="mt-10 border-t border-line pt-8">
-                <p className="eyebrow text-ink-4">Or, email directly</p>
+                <p className="eyebrow text-ink-3">Or, email directly</p>
                 <a
-                  href="mailto:jesh.negi@gmail.com"
+                  href="mailto:hello@negiflow.com"
                   className="group mt-3 inline-flex items-center gap-2 font-display text-2xl font-semibold text-ink transition-colors duration-200 hover:text-blue"
                 >
                   hello@negiflow.com

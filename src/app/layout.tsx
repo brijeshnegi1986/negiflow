@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
-import { Manrope, JetBrains_Mono } from "next/font/google";
+import { Manrope, JetBrains_Mono, Bricolage_Grotesque } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next"
 import "./globals.css";
 
 const manrope = Manrope({
   variable: "--font-manrope",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
   display: "swap",
 });
 
@@ -21,34 +28,32 @@ const siteUrl = "https://negiflow.com";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "NegiFlow — AI Agents, Automation & Intelligent Workflows",
+    default: "NegiFlow — AI Workflows Built Around Your Business",
     template: "%s — NegiFlow",
   },
   description:
-    "NegiFlow designs and builds custom AI agents, automations and intelligent workflows that help businesses reduce repetitive work, connect systems and get more done.",
+    "NegiFlow designs and implements AI workflows that automate the repetitive work slowing your business down — built around your tools, your processes and your team.",
   keywords: [
     "NegiFlow",
-    "AI agents",
-    "AI automation",
-    "workflow automation",
-    "intelligent workflows",
-    "AI agency",
-    "custom AI agents",
+    "AI workflows",
     "business automation",
+    "workflow automation",
+    "AI implementation",
+    "automate repetitive work",
   ],
   openGraph: {
-    title: "NegiFlow — AI Agents, Automation & Intelligent Workflows",
+    title: "NegiFlow — AI Workflows Built Around Your Business",
     description:
-      "If you can describe the work you want done, we can explore how an AI agent or automated workflow could help do it.",
+      "We design and implement AI workflows that automate the repetitive work slowing your business down.",
     url: siteUrl,
     siteName: "NegiFlow",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "NegiFlow — AI Agents, Automation & Intelligent Workflows",
+    title: "NegiFlow — AI Workflows Built Around Your Business",
     description:
-      "If you can describe the work you want done, we can explore how an AI agent or automated workflow could help do it.",
+      "We design and implement AI workflows that automate the repetitive work slowing your business down.",
   },
 };
 
@@ -60,9 +65,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${manrope.variable} ${jetbrainsMono.variable} scroll-pt-24`}
+      className={`${manrope.variable} ${bricolage.variable} ${jetbrainsMono.variable} scroll-pt-24`}
     >
-      <body className="min-h-svh bg-paper text-ink antialiased selection:bg-blue selection:text-ink">
+      <body className="min-h-svh bg-paper text-ink antialiased selection:bg-blue selection:text-white">
         {children}
         <Analytics />
       </body>
