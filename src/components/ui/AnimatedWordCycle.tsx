@@ -52,15 +52,29 @@ export function AnimatedWordCycle({
     return <span className={cn("text-blue", className)}>{words[0]}</span>;
   }
 
+  // Reserves width for the longest word so the growing/shrinking typed
+  // text never reflows the words that follow it on the line.
+  const longestWord = words.reduce((a, b) => (b.length > a.length ? b : a));
+
   return (
-    <span className={cn("inline-flex items-baseline text-blue", className)}>
-      {words[wordIndex].slice(0, charCount)}
-      <motion.span
-        aria-hidden="true"
-        className="ml-[0.05em] inline-block h-[0.8em] w-[0.07em] translate-y-[0.06em] self-center bg-blue"
-        animate={{ opacity: [1, 1, 0, 0] }}
-        transition={{ duration: 0.9, repeat: Infinity, times: [0, 0.5, 0.5, 1], ease: "linear" }}
-      />
+    <span className="relative inline-block align-bottom">
+      <span aria-hidden="true" className={cn("invisible", "text-blue", className)}>
+        {longestWord}
+      </span>
+      <span
+        className={cn(
+          "absolute inset-y-0 left-0 inline-flex items-baseline text-blue",
+          className,
+        )}
+      >
+        {words[wordIndex].slice(0, charCount)}
+        <motion.span
+          aria-hidden="true"
+          className="ml-[0.05em] inline-block h-[0.8em] w-[0.07em] translate-y-[0.06em] self-center bg-blue"
+          animate={{ opacity: [1, 1, 0, 0] }}
+          transition={{ duration: 0.9, repeat: Infinity, times: [0, 0.5, 0.5, 1], ease: "linear" }}
+        />
+      </span>
     </span>
   );
 }
