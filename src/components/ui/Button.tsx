@@ -8,6 +8,7 @@ type ButtonProps = {
   className?: string;
   children: React.ReactNode;
   type?: "button" | "submit";
+  target?: string;
 };
 
 export function Button({
@@ -15,6 +16,7 @@ export function Button({
   variant = "primary",
   className,
   children,
+  target,
 }: ButtonProps) {
   const content = (
     <>
@@ -42,6 +44,8 @@ export function Button({
   return (
     <Link
       href={href}
+      target={target}
+      rel={target === "_blank" ? "noopener noreferrer" : undefined}
       className={cn(
         "group relative inline-flex items-center gap-2.5 whitespace-nowrap",
         variant === "primary" &&
