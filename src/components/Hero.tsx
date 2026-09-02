@@ -3,7 +3,6 @@ import { Button } from "./ui/Button";
 import { Reveal } from "./ui/Reveal";
 import { AnimatedWordCycle } from "./ui/AnimatedWordCycle";
 import { HeroBackground } from "./HeroBackground";
-import { InteractiveWorkflow } from "./InteractiveWorkflow";
 
 export function Hero() {
   return (
@@ -39,8 +38,7 @@ export function Hero() {
             <Reveal as="span" className="block" delay={0.14}>
               that{" "}
               <AnimatedWordCycle
-                words={["AI", "automation", "agents", "workflows"]}
-                className="text-blue"
+                words={["automation", "AI agents", "workflows", "bots"]}
               />{" "}
               can handle.
             </Reveal>
@@ -48,10 +46,8 @@ export function Hero() {
 
           <Reveal delay={0.3}>
             <p className="mt-8 max-w-xl text-pretty text-lg leading-relaxed text-ink-2 sm:text-xl">
-              NegiFlow designs and implements AI agents and workflows for
-              startups and growing businesses — automating repetitive work,
-              connecting the tools you already use, and giving your team
-              time back.
+              Build smarter workflows, AI agents and bots that take
+              repetitive work off your plate.
             </p>
           </Reveal>
 
@@ -66,12 +62,6 @@ export function Hero() {
             </div>
           </Reveal>
         </div>
-
-        <Reveal delay={0.24} y={20}>
-          <div className="mt-16 lg:mt-20">
-            <InteractiveWorkflow />
-          </div>
-        </Reveal>
       </Container>
     </section>
   );

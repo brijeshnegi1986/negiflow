@@ -1,54 +1,66 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 import { cn } from "@/lib/utils";
 
+const TYPE_MS = 55;
+const DELETE_MS = 30;
+const HOLD_MS = 1500;
+const GAP_MS = 300;
+
+type Phase = "typing" | "deleting";
+
 export function AnimatedWordCycle({
   words,
-  interval = 2200,
   className,
 }: {
   words: string[];
-  interval?: number;
   className?: string;
 }) {
-  const [index, setIndex] = useState(0);
   const shouldReduceMotion = usePrefersReducedMotion();
+  const [wordIndex, setWordIndex] = useState(0);
+  const [charCount, setCharCount] = useState(0);
+  const [phase, setPhase] = useState<Phase>("typing");
 
   useEffect(() => {
     if (shouldReduceMotion || words.length <= 1) return;
-    const id = setInterval(() => {
-      setIndex((i) => (i + 1) % words.length);
-    }, interval);
-    return () => clearInterval(id);
-  }, [words.length, interval, shouldReduceMotion]);
+    const word = words[wordIndex];
+
+    if (phase === "typing") {
+      if (charCount < word.length) {
+        const id = setTimeout(() => setCharCount((c) => c + 1), TYPE_MS);
+        return () => clearTimeout(id);
+      }
+      const id = setTimeout(() => setPhase("deleting"), HOLD_MS);
+      return () => clearTimeout(id);
+    }
+
+    if (charCount > 0) {
+      const id = setTimeout(() => setCharCount((c) => c - 1), DELETE_MS);
+      return () => clearTimeout(id);
+    }
+    const id = setTimeout(() => {
+      setWordIndex((i) => (i + 1) % words.length);
+      setPhase("typing");
+    }, GAP_MS);
+    return () => clearTimeout(id);
+  }, [charCount, phase, wordIndex, words, shouldReduceMotion]);
 
   if (shouldReduceMotion) {
-    return <span className={className}>{words[0]}</span>;
+    return <span className={cn("text-blue", className)}>{words[0]}</span>;
   }
 
-  const longestWord = words.reduce((a, b) => (b.length > a.length ? b : a));
-
   return (
-    <span className="relative inline-block align-bottom">
-      {/* reserves width for the longest word so cycling never reflows the line */}
-      <span aria-hidden="true" className={cn(className, "invisible")}>
-        {longestWord}
-      </span>
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.span
-          key={words[index]}
-          className={cn(className, "absolute inset-y-0 left-0")}
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -14 }}
-          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-        >
-          {words[index]}
-        </motion.span>
-      </AnimatePresence>
+    <span className={cn("inline-flex items-baseline text-blue", className)}>
+      {words[wordIndex].slice(0, charCount)}
+      <motion.span
+        aria-hidden="true"
+        className="ml-[0.05em] inline-block h-[0.8em] w-[0.07em] translate-y-[0.06em] self-center bg-blue"
+        animate={{ opacity: [1, 1, 0, 0] }}
+        transition={{ duration: 0.9, repeat: Infinity, times: [0, 0.5, 0.5, 1], ease: "linear" }}
+      />
     </span>
   );
 }
