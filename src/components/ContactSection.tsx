@@ -30,7 +30,7 @@ export function ContactSection() {
                   Let&rsquo;s talk
                 </Button>
                 <Button href="https://app.negiflow.com" variant="secondary">
-                  Try the demo
+                  Get started
                 </Button>
               </div>
             </Reveal>

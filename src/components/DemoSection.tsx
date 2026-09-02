@@ -60,7 +60,7 @@ export function DemoSection() {
             <Reveal delay={0.16}>
               <div className="mt-8">
                 <Button href={DEMO_URL} variant="primary">
-                  Try the demo
+                  Get started
                 </Button>
               </div>
             </Reveal>

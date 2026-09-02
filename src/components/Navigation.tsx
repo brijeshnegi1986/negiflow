@@ -76,7 +76,7 @@ export function Navigation() {
           <div className="flex items-center gap-x-2 lg:gap-x-3">
             <div className="hidden lg:block">
               <Button href={DEMO_URL} variant="primary">
-                Try the demo
+                Get started
               </Button>
             </div>
 
@@ -114,7 +114,7 @@ export function Navigation() {
                 ))}
                 <div className="pt-6 pb-2">
                   <Button href={DEMO_URL} variant="primary" className="w-full justify-center">
-                    Try the demo
+                    Get started
                   </Button>
                 </div>
               </Container>
