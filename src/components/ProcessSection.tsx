@@ -17,19 +17,19 @@ const STEPS: Step[] = [
     index: "01",
     title: "Discover",
     description:
-      "We understand how your business works and identify repetitive processes worth automating.",
+      "We learn how your business actually works and pinpoint where automation and AI genuinely make sense — not just where they sound impressive.",
   },
   {
     index: "02",
     title: "Build",
     description:
-      "We design and implement an AI workflow around your existing tools and processes.",
+      "We design the workflow, connect it to the tools you already use, and test it against real cases before it goes anywhere near your business.",
   },
   {
     index: "03",
     title: "Run",
     description:
-      "Your workflow works in the background while you stay in control.",
+      "The system runs in the background, with people kept in the loop for anything that needs a judgment call. You stay in control of what it's allowed to do.",
   },
 ];
 
@@ -103,7 +103,7 @@ export function ProcessSection() {
               </span>
               <div className="relative">
                 <h3 className="font-display text-2xl font-bold text-ink">{step.title}</h3>
-                <p className="mt-3 max-w-2xs text-pretty text-[0.9375rem] leading-relaxed text-ink-2">
+                <p className="mt-3 max-w-xs text-pretty text-[0.9375rem] leading-relaxed text-ink-2">
                   {step.description}
                 </p>
               </div>

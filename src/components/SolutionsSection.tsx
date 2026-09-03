@@ -30,7 +30,7 @@ const CATEGORIES: Category[] = [
       "Campaign planning",
       "Performance reporting",
     ],
-    workflow: ["Research", "Generate", "Review", "Publish", "Analyse"],
+    workflow: ["Brief received", "AI drafts content", "You review", "Published", "Performance tracked"],
   },
   {
     id: "operations",
@@ -44,7 +44,7 @@ const CATEGORIES: Category[] = [
       "Document handling",
       "Internal workflows",
     ],
-    workflow: ["Capture", "Process", "Decide", "Update", "Notify"],
+    workflow: ["Invoice received", "AI extracts data", "Matched to records", "Exceptions flagged", "System updated"],
   },
   {
     id: "sales",
@@ -58,7 +58,7 @@ const CATEGORIES: Category[] = [
       "CRM updates",
       "Sales reporting",
     ],
-    workflow: ["Capture lead", "Research", "Qualify", "Follow up", "CRM"],
+    workflow: ["Lead comes in", "AI qualifies", "CRM updated", "Follow-up sent", "Team notified"],
   },
 ];
 

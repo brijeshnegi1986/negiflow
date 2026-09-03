@@ -134,6 +134,12 @@ svg circle.animate-spin-slow {
 }
 
 html {
+  /* Nudges the whole rem-based scale (type + spacing together) up from the
+     16px default so body copy reads at a more generous ~18px baseline,
+     rather than bumping individual text-* classes piecemeal. Percentage,
+     not a fixed px, so it still scales from the visitor's own browser
+     default if they've changed it for accessibility. */
+  font-size: 112.5%;
   scroll-behavior: smooth;
   -webkit-tap-highlight-color: transparent;
 }

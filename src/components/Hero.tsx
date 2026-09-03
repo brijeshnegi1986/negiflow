@@ -3,10 +3,22 @@ import { Button } from "./ui/Button";
 import { Reveal } from "./ui/Reveal";
 import { AnimatedWordCycle } from "./ui/AnimatedWordCycle";
 import { HeroBackground } from "./HeroBackground";
+import { ShaderBackground } from "./ui/shader-background";
+import { WorkflowStrip } from "./ui/WorkflowStrip";
 
 export function Hero() {
   return (
-    <section className="relative isolate overflow-hidden pt-32 pb-20 lg:pt-44 lg:pb-28">
+    <section className="on-dark sticky top-0 z-0 isolate overflow-hidden bg-navy pt-32 pb-20 text-ink lg:pt-44 lg:pb-28">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-20 h-208"
+        style={{
+          maskImage: "linear-gradient(to bottom, black 0%, black 55%, transparent 100%)",
+          WebkitMaskImage: "linear-gradient(to bottom, black 0%, black 55%, transparent 100%)",
+        }}
+      >
+        <ShaderBackground className="h-full w-full" />
+      </div>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-208"
@@ -20,6 +32,14 @@ export function Hero() {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-32 right-[-8%] -z-10 h-144 w-xl rounded-full bg-blue/6 blur-[130px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-0 -z-10 w-full max-w-4xl"
+        style={{
+          background:
+            "linear-gradient(to right, var(--paper) 0%, var(--paper) 55%, transparent 100%)",
+        }}
       />
 
       <Container>
@@ -59,6 +79,15 @@ export function Hero() {
               <Button href="#how-it-works" variant="secondary">
                 See how it works
               </Button>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.58}>
+            <div className="mt-14 max-w-sm">
+              <span className="eyebrow mb-3 block text-ink-3">
+                A real workflow, running now
+              </span>
+              <WorkflowStrip steps={["Lead in", "AI qualifies", "CRM updated", "Follow-up sent"]} />
             </div>
           </Reveal>
         </div>
