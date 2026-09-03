@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LegalPageShell, LegalSection } from "@/components/LegalPageShell";
+import { CookiePreferencesTrigger } from "@/components/cookie-consent/CookiePreferencesTrigger";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -11,7 +12,7 @@ export default function PrivacyPage() {
     <LegalPageShell
       eyebrow="Legal"
       title="Privacy Policy"
-      lastUpdated="24 August 2026"
+      lastUpdated="3 September 2026"
     >
       <LegalSection title="The short version">
         <p>
@@ -30,10 +31,36 @@ export default function PrivacyPage() {
           information is sent so we can read and reply to you.
         </p>
         <p>
-          This site does not use cookies, analytics or third-party tracking
-          scripts. We don&rsquo;t build a profile of visitors, and we
-          don&rsquo;t know who&rsquo;s browsing unless you choose to tell us
-          via the form.
+          Beyond the contact form, we don&rsquo;t build a profile of
+          visitors, and we don&rsquo;t know who&rsquo;s browsing unless you
+          choose to tell us via the form. See &ldquo;Cookies&rdquo; below for
+          what runs in your browser.
+        </p>
+      </LegalSection>
+
+      <LegalSection title="Cookies">
+        <p>
+          This site sets one cookie: a preference cookie
+          (<code>negiflow_cookie_consent</code>) that remembers your cookie
+          choice so we don&rsquo;t ask again on every visit. It doesn&rsquo;t
+          identify you and isn&rsquo;t used for tracking.
+        </p>
+        <p>
+          With your permission, we also use{" "}
+          <a
+            href="https://vercel.com/docs/analytics"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-blue underline underline-offset-2"
+          >
+            Vercel Analytics
+          </a>{" "}
+          to understand which pages are useful. It&rsquo;s cookie-free and
+          doesn&rsquo;t collect personal information, and it only runs if you
+          accept optional cookies. You can change your choice at any time.
+        </p>
+        <p>
+          <CookiePreferencesTrigger className="text-blue! underline underline-offset-2" />
         </p>
       </LegalSection>
 

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Container } from "./ui/Container";
 import { Logomark } from "./ui/Logomark";
 import { Button } from "./ui/Button";
+import { CookiePreferencesTrigger } from "./cookie-consent/CookiePreferencesTrigger";
 
 const SOLUTIONS = ["Marketing", "Operations", "Sales"];
 
@@ -84,6 +85,7 @@ export function Footer() {
                 {link.label}
               </Link>
             ))}
+            <CookiePreferencesTrigger />
           </nav>
         </div>
       </Container>

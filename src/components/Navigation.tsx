@@ -9,7 +9,8 @@ import { Button } from "./ui/Button";
 import { Close, Menu } from "./ui/icons";
 import { cn } from "@/lib/utils";
 
-const DEMO_URL = "https://app.negiflow.com";
+const DEMO_URL = "https://app.negiflow.com/get-started";
+const LOGIN_URL = "https://app.negiflow.com/login";
 
 const NAV_LINKS = [
   { label: "Solutions", href: "/#solutions" },
@@ -74,7 +75,10 @@ export function Navigation() {
           </div>
 
           <div className="flex items-center gap-x-2 lg:gap-x-3">
-            <div className="hidden lg:block">
+            <div className="hidden items-center gap-x-3 lg:flex">
+              <Button href={LOGIN_URL} variant="outline" target="_blank">
+                Log in
+              </Button>
               <Button href={DEMO_URL} variant="primary" target="_blank">
                 Get started
               </Button>
@@ -112,7 +116,10 @@ export function Navigation() {
                     {link.label}
                   </Link>
                 ))}
-                <div className="pt-6 pb-2">
+                <div className="flex flex-col gap-3 pt-6 pb-2">
+                  <Button href={LOGIN_URL} variant="outline" className="w-full justify-center" target="_blank">
+                    Log in
+                  </Button>
                   <Button href={DEMO_URL} variant="primary" className="w-full justify-center" target="_blank">
                     Get started
                   </Button>

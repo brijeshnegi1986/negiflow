@@ -4,7 +4,7 @@ import { Button } from "./ui/Button";
 import { HeroBackground } from "./HeroBackground";
 import { WorkflowStrip } from "./ui/WorkflowStrip";
 
-const DEMO_URL = "https://app.negiflow.com";
+const DEMO_URL = "https://app.negiflow.com/get-started";
 
 function WorkflowConsole() {
   return (

@@ -49,9 +49,9 @@ export function Button({
       className={cn(
         "group relative inline-flex items-center gap-2.5 whitespace-nowrap",
         variant === "primary" &&
-          "rounded-full bg-blue py-2.5 pl-6 pr-1.5 text-[0.9375rem] font-semibold text-on-brand transition-colors duration-300 hover:bg-blue-ink",
+          "rounded-lg bg-linear-to-r from-blue to-blue-ink py-2.5 pl-6 pr-1.5 text-[0.9375rem] font-semibold text-on-brand transition-[filter] duration-300 hover:brightness-90",
         variant === "outline" &&
-          "rounded-full py-2.5 pl-6 pr-1.5 text-[0.9375rem] font-medium text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] transition-shadow duration-300 hover:shadow-[inset_0_0_0_1px_var(--brand-blue)]",
+          "rounded-lg py-2.5 pl-6 pr-1.5 text-[0.9375rem] font-medium text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] transition-shadow duration-300 hover:shadow-[inset_0_0_0_1px_var(--brand-blue)]",
         variant === "secondary" &&
           "text-[0.9375rem] font-medium text-ink hover:text-blue-ink",
         className,

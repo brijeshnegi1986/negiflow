@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { Manrope, JetBrains_Mono, Bricolage_Grotesque } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next"
+import { CookieConsentProvider } from "@/components/cookie-consent/CookieConsentProvider";
+import { CookieConsentScript } from "@/components/cookie-consent/CookieConsentScript";
+import { CookieBanner } from "@/components/cookie-consent/CookieBanner";
+import { CookiePreferencesModal } from "@/components/cookie-consent/CookiePreferencesModal";
+import { ConditionalAnalytics } from "@/components/cookie-consent/ConditionalAnalytics";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -66,10 +70,18 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${manrope.variable} ${bricolage.variable} ${jetbrainsMono.variable} scroll-pt-24`}
+      suppressHydrationWarning
     >
+      <head>
+        <CookieConsentScript />
+      </head>
       <body className="min-h-svh bg-paper text-ink antialiased selection:bg-blue selection:text-white">
-        {children}
-        <Analytics />
+        <CookieConsentProvider>
+          {children}
+          <CookieBanner />
+          <CookiePreferencesModal />
+          <ConditionalAnalytics />
+        </CookieConsentProvider>
       </body>
     </html>
   );
