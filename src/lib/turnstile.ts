@@ -22,25 +22,30 @@ export async function verifyTurnstileToken(
   remoteIp?: string | null,
 ): Promise<TurnstileResult> {
   const secret = process.env.TURNSTILE_SECRET_KEY;
-  const tokenPresent = typeof token === "string" && token.length > 0;
+  const secretExists = Boolean(secret);
+  const tokenExists = typeof token === "string" && token.length > 0;
   const tokenLength = typeof token === "string" ? token.length : 0;
   if (!secret) {
-    console.error("NegiFlow Turnstile verification:", {
-      tokenPresent,
+    console.warn("NegiFlow Turnstile diagnostic:", {
+      secretExists,
+      tokenExists,
       tokenLength,
-      cloudflareSuccess: false,
-      cloudflareErrorCodes: ["server-missing-TURNSTILE_SECRET_KEY"],
-      cloudflareHostname: undefined,
+      success: undefined,
+      errorCodes: undefined,
+      hostname: undefined,
+      action: undefined,
     });
     return { ok: false, reason: "not-configured" };
   }
   if (typeof token !== "string" || !token || token.length > 2048) {
-    console.error("NegiFlow Turnstile verification:", {
-      tokenPresent,
+    console.warn("NegiFlow Turnstile diagnostic:", {
+      secretExists,
+      tokenExists,
       tokenLength,
-      cloudflareSuccess: false,
-      cloudflareErrorCodes: ["missing-or-invalid-token"],
-      cloudflareHostname: undefined,
+      success: undefined,
+      errorCodes: undefined,
+      hostname: undefined,
+      action: undefined,
     });
     return { ok: false, reason: "missing-token" };
   }
@@ -60,12 +65,14 @@ export async function verifyTurnstileToken(
       hostname?: string;
       "error-codes"?: string[];
     };
-    console.error("NegiFlow Turnstile verification:", {
-      tokenPresent,
+    console.info("NegiFlow Turnstile diagnostic:", {
+      secretExists,
+      tokenExists,
       tokenLength,
-      cloudflareSuccess: data.success === true,
-      cloudflareErrorCodes: data["error-codes"] ?? [],
-      cloudflareHostname: data.hostname,
+      success: data.success,
+      errorCodes: data["error-codes"],
+      hostname: data.hostname,
+      action: data.action,
     });
     if (!res.ok) return { ok: false, reason: "invalid" };
     return data.success &&
@@ -74,8 +81,16 @@ export async function verifyTurnstileToken(
       EXPECTED_HOSTNAMES.has(data.hostname)
       ? { ok: true }
       : { ok: false, reason: "invalid" };
-  } catch (err) {
-    console.error("Turnstile siteverify failed:", err);
+  } catch {
+    console.warn("NegiFlow Turnstile diagnostic:", {
+      secretExists,
+      tokenExists,
+      tokenLength,
+      success: undefined,
+      errorCodes: undefined,
+      hostname: undefined,
+      action: undefined,
+    });
     return { ok: false, reason: "invalid" };
   }
 }

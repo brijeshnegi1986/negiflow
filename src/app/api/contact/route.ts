@@ -50,7 +50,6 @@ export async function POST(request: Request) {
   const turnstile = await verifyTurnstileToken(body.turnstileToken, remoteIp);
   if (!turnstile.ok) {
     if (turnstile.reason === "not-configured") {
-      console.error("Contact form: TURNSTILE_SECRET_KEY isn't set.");
       return NextResponse.json(
         { ok: false, error: "Verification isn't configured." },
         { status: 500 },
