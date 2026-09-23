@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { ArrowUpRight, Check } from "./ui/icons";
+import { TurnstileWidget, type TurnstileHandle } from "./TurnstileWidget";
 import { cn } from "@/lib/utils";
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -9,8 +10,12 @@ type Status = "idle" | "submitting" | "success" | "error";
 const inputClasses =
   "w-full rounded-xl border border-line-strong bg-paper px-4 py-3 text-[0.9375rem] text-ink placeholder:text-ink-4 outline-none transition-colors duration-200 focus:border-blue focus:ring-2 focus:ring-blue/15";
 
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
+
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const turnstileRef = useRef<TurnstileHandle>(null);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -21,6 +26,7 @@ export function ContactForm() {
       email: data.get("email"),
       company: data.get("company"),
       message: data.get("message"),
+      turnstileToken,
     };
 
     setStatus("submitting");
@@ -35,6 +41,8 @@ export function ContactForm() {
       form.reset();
     } catch {
       setStatus("error");
+      // Tokens are single-use, so a failed attempt needs a fresh challenge.
+      turnstileRef.current?.reset();
     }
   }
 
@@ -124,6 +132,13 @@ export function ContactForm() {
         />
       </div>
 
+      <TurnstileWidget
+        ref={turnstileRef}
+        siteKey={TURNSTILE_SITE_KEY}
+        onToken={setTurnstileToken}
+        className="mt-5"
+      />
+
       {status === "error" && (
         <p className="mt-4 text-sm text-red-600">
           Something went wrong sending that — try again, or email directly
@@ -133,7 +148,7 @@ export function ContactForm() {
 
       <button
         type="submit"
-        disabled={status === "submitting"}
+        disabled={status === "submitting" || !turnstileToken}
         className="group relative mt-7 inline-flex items-center gap-2.5 rounded-lg bg-linear-to-r from-blue to-blue-ink py-2.5 pl-6 pr-1.5 text-[0.9375rem] font-semibold text-on-brand transition-[filter] duration-300 hover:brightness-90 disabled:opacity-60"
       >
         <span>{status === "submitting" ? "Sending…" : "Send message"}</span>

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import { verifyTurnstileToken } from "@/lib/turnstile";
 
 // Constructed lazily, inside the handler — not at module scope. Next
 // evaluates this module during `next build`'s page-data-collection step
@@ -42,6 +43,22 @@ export async function POST(request: Request) {
     return NextResponse.json(
       { ok: false, error: "Missing required fields." },
       { status: 400 },
+    );
+  }
+
+  const remoteIp = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  const turnstile = await verifyTurnstileToken(body.turnstileToken, remoteIp);
+  if (!turnstile.ok) {
+    if (turnstile.reason === "not-configured") {
+      console.error("Contact form: TURNSTILE_SECRET_KEY isn't set.");
+      return NextResponse.json(
+        { ok: false, error: "Verification isn't configured." },
+        { status: 500 },
+      );
+    }
+    return NextResponse.json(
+      { ok: false, error: "Verification failed. Please try again." },
+      { status: 403 },
     );
   }
 
