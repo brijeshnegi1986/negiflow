@@ -22,31 +22,8 @@ export async function verifyTurnstileToken(
   remoteIp?: string | null,
 ): Promise<TurnstileResult> {
   const secret = process.env.TURNSTILE_SECRET_KEY;
-  const secretExists = Boolean(secret);
-  const tokenExists = typeof token === "string" && token.length > 0;
-  const tokenLength = typeof token === "string" ? token.length : 0;
-  if (!secret) {
-    console.warn("NegiFlow Turnstile diagnostic:", {
-      secretExists,
-      tokenExists,
-      tokenLength,
-      success: undefined,
-      errorCodes: undefined,
-      hostname: undefined,
-      action: undefined,
-    });
-    return { ok: false, reason: "not-configured" };
-  }
+  if (!secret) return { ok: false, reason: "not-configured" };
   if (typeof token !== "string" || !token || token.length > 2048) {
-    console.warn("NegiFlow Turnstile diagnostic:", {
-      secretExists,
-      tokenExists,
-      tokenLength,
-      success: undefined,
-      errorCodes: undefined,
-      hostname: undefined,
-      action: undefined,
-    });
     return { ok: false, reason: "missing-token" };
   }
 
@@ -65,15 +42,6 @@ export async function verifyTurnstileToken(
       hostname?: string;
       "error-codes"?: string[];
     };
-    console.info("NegiFlow Turnstile diagnostic:", {
-      secretExists,
-      tokenExists,
-      tokenLength,
-      success: data.success,
-      errorCodes: data["error-codes"],
-      hostname: data.hostname,
-      action: data.action,
-    });
     if (!res.ok) return { ok: false, reason: "invalid" };
     return data.success &&
       data.action === EXPECTED_ACTION &&
@@ -82,15 +50,6 @@ export async function verifyTurnstileToken(
       ? { ok: true }
       : { ok: false, reason: "invalid" };
   } catch {
-    console.warn("NegiFlow Turnstile diagnostic:", {
-      secretExists,
-      tokenExists,
-      tokenLength,
-      success: undefined,
-      errorCodes: undefined,
-      hostname: undefined,
-      action: undefined,
-    });
     return { ok: false, reason: "invalid" };
   }
 }
