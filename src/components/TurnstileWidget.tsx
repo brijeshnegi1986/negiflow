@@ -1,6 +1,12 @@
 "use client";
 
-import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
+import {
+  forwardRef,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from "react";
 
 type TurnstileApi = {
   render: (
@@ -60,6 +66,7 @@ export const TurnstileWidget = forwardRef<TurnstileHandle, Props>(
   function TurnstileWidget({ siteKey, onToken, className }, ref) {
     const containerRef = useRef<HTMLDivElement>(null);
     const widgetIdRef = useRef<string | null>(null);
+    const [error, setError] = useState(false);
     // Keep the latest callback without re-rendering the widget.
     const onTokenRef = useRef(onToken);
     useEffect(() => {
@@ -77,19 +84,38 @@ export const TurnstileWidget = forwardRef<TurnstileHandle, Props>(
 
     useEffect(() => {
       let cancelled = false;
+      if (!siteKey) {
+        setError(true);
+        return () => {
+          cancelled = true;
+        };
+      }
+
+      setError(false);
       loadTurnstile()
         .then(() => {
           if (cancelled || !containerRef.current || !window.turnstile) return;
-          widgetIdRef.current = window.turnstile.render(containerRef.current, {
-            sitekey: siteKey,
-            theme: "auto",
-            size: "flexible",
-            callback: (token) => onTokenRef.current(token),
-            "expired-callback": () => onTokenRef.current(null),
-            "error-callback": () => onTokenRef.current(null),
-          });
+          try {
+            widgetIdRef.current = window.turnstile.render(containerRef.current, {
+              sitekey: siteKey,
+              theme: "auto",
+              size: "flexible",
+              callback: (token) => onTokenRef.current(token),
+              "expired-callback": () => onTokenRef.current(null),
+              "error-callback": () => {
+                onTokenRef.current(null);
+                setError(true);
+              },
+            });
+          } catch (err) {
+            console.error("Turnstile render failed:", err);
+            setError(true);
+          }
         })
-        .catch((err) => console.error(err));
+        .catch((err) => {
+          console.error(err);
+          setError(true);
+        });
 
       return () => {
         cancelled = true;
@@ -100,6 +126,14 @@ export const TurnstileWidget = forwardRef<TurnstileHandle, Props>(
       };
     }, [siteKey]);
 
-    return <div ref={containerRef} className={className} />;
+    return (
+      <div ref={containerRef} className={className}>
+        {error && (
+          <p className="text-sm text-red-600">
+            Verification is unavailable. Please refresh and try again.
+          </p>
+        )}
+      </div>
+    );
   },
 );
