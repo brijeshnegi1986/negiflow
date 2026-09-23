@@ -32,6 +32,11 @@ export function ContactForm() {
       turnstileToken,
     };
 
+      console.info("NegiFlow Turnstile token:", {
+        tokenPresent: typeof turnstileToken === "string" && turnstileToken.length > 0,
+        tokenLength: turnstileToken?.length ?? 0,
+      });
+
     setStatus("submitting");
     try {
       const res = await fetch("/api/contact", {

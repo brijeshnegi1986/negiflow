@@ -102,7 +102,13 @@ export const TurnstileWidget = forwardRef<TurnstileHandle, Props>(
               action: "contact",
               theme: "auto",
               size: "flexible",
-              callback: (token) => onTokenRef.current(token),
+              callback: (token) => {
+                console.info("NegiFlow Turnstile token:", {
+                  tokenPresent: token.length > 0,
+                  tokenLength: token.length,
+                });
+                onTokenRef.current(token);
+              },
               "expired-callback": () => onTokenRef.current(null),
               "error-callback": () => {
                 onTokenRef.current(null);

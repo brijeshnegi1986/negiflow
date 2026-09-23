@@ -21,26 +21,53 @@ export async function verifyTurnstileToken(
   token: unknown,
   remoteIp?: string | null,
 ): Promise<TurnstileResult> {
-  const secret =
-    process.env.TURNSTILE_SECRET ??
-    process.env.TURNSTILE_SECRET_KEY ??
-    process.env.CLOUDFLARE_TURNSTILE_SECRET_KEY;
-  if (!secret) return { ok: false, reason: "not-configured" };
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  const tokenPresent = typeof token === "string" && token.length > 0;
+  const tokenLength = typeof token === "string" ? token.length : 0;
+  if (!secret) {
+    console.error("NegiFlow Turnstile verification:", {
+      tokenPresent,
+      tokenLength,
+      cloudflareSuccess: false,
+      cloudflareErrorCodes: ["server-missing-TURNSTILE_SECRET_KEY"],
+      cloudflareHostname: undefined,
+    });
+    return { ok: false, reason: "not-configured" };
+  }
   if (typeof token !== "string" || !token || token.length > 2048) {
+    console.error("NegiFlow Turnstile verification:", {
+      tokenPresent,
+      tokenLength,
+      cloudflareSuccess: false,
+      cloudflareErrorCodes: ["missing-or-invalid-token"],
+      cloudflareHostname: undefined,
+    });
     return { ok: false, reason: "missing-token" };
   }
 
-  const form = new URLSearchParams({ secret, response: token });
+  const form = new URLSearchParams({ secret, response: token.trim() });
   if (remoteIp) form.set("remoteip", remoteIp);
 
   try {
-    const res = await fetch(SITEVERIFY_URL, { method: "POST", body: form });
-    if (!res.ok) return { ok: false, reason: "invalid" };
+    const res = await fetch(SITEVERIFY_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: form,
+    });
     const data = (await res.json()) as {
       success?: boolean;
       action?: string;
       hostname?: string;
+      "error-codes"?: string[];
     };
+    console.error("NegiFlow Turnstile verification:", {
+      tokenPresent,
+      tokenLength,
+      cloudflareSuccess: data.success === true,
+      cloudflareErrorCodes: data["error-codes"] ?? [],
+      cloudflareHostname: data.hostname,
+    });
+    if (!res.ok) return { ok: false, reason: "invalid" };
     return data.success &&
       data.action === EXPECTED_ACTION &&
       typeof data.hostname === "string" &&
