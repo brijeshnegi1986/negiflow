@@ -13,6 +13,7 @@ type TurnstileApi = {
     container: HTMLElement,
     options: {
       sitekey: string;
+      action?: string;
       theme?: "auto" | "light" | "dark";
       size?: "normal" | "flexible" | "compact";
       callback?: (token: string) => void;
@@ -98,6 +99,7 @@ export const TurnstileWidget = forwardRef<TurnstileHandle, Props>(
           try {
             widgetIdRef.current = window.turnstile.render(containerRef.current, {
               sitekey: siteKey,
+              action: "contact",
               theme: "auto",
               size: "flexible",
               callback: (token) => onTokenRef.current(token),

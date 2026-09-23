@@ -8,7 +8,11 @@ afterEach(() => {
 
 function mockSiteverify(success: boolean) {
   const fetchMock = vi.fn().mockResolvedValue({
-    json: async () => ({ success }),
+    ok: true,
+    json: async () =>
+      success
+        ? { success: true, action: "contact", hostname: "localhost" }
+        : { success: false },
   });
   vi.stubGlobal("fetch", fetchMock);
   return fetchMock;
@@ -48,6 +52,26 @@ describe("verifyTurnstileToken", () => {
   it("rejects when Cloudflare says the token is invalid", async () => {
     vi.stubEnv("TURNSTILE_SECRET_KEY", "secret");
     mockSiteverify(false);
+    expect(await verifyTurnstileToken("token")).toEqual({
+      ok: false,
+      reason: "invalid",
+    });
+  });
+
+  it("rejects a successful token for another action or hostname", async () => {
+    vi.stubEnv("TURNSTILE_SECRET_KEY", "secret");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          success: true,
+          action: "signup",
+          hostname: "example.com",
+        }),
+      }),
+    );
+
     expect(await verifyTurnstileToken("token")).toEqual({
       ok: false,
       reason: "invalid",

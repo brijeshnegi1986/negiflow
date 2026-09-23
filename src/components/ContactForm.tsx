@@ -10,7 +10,10 @@ type Status = "idle" | "submitting" | "success" | "error";
 const inputClasses =
   "w-full rounded-xl border border-line-strong bg-paper px-4 py-3 text-[0.9375rem] text-ink placeholder:text-ink-4 outline-none transition-colors duration-200 focus:border-blue focus:ring-2 focus:ring-blue/15";
 
-const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
+const TURNSTILE_SITE_KEY =
+  process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ??
+  process.env.CLOUDFLARE_TURNSTILE_SITE_KEY ??
+  "0x4AAAAAAFAyESJf8uKYt5K6";
 
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
