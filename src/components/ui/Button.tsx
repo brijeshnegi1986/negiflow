@@ -1,63 +1,81 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { ArrowUpRight } from "./icons";
+import { isExternal } from "@/lib/site";
+import { ArrowRight, ArrowUpRight } from "./icons";
+
+export type ButtonVariant = "primary" | "secondary" | "tertiary";
+export type ButtonSize = "sm" | "md" | "lg";
+
+// Mirrors the NegiFlow Design System v1.0 button component: Primary /
+// Secondary / Tertiary variants, Large (16×24) / Medium (44px, 12×16) /
+// Small (8×12) sizes, 8px radius, Inter Medium 14/20, 20px icons, 8px gap,
+// and distinct hover / pressed / disabled states.
+const VARIANT_CLASSES: Record<ButtonVariant, string> = {
+  primary:
+    "border border-blue bg-blue text-on-brand hover:border-blue-hover hover:bg-blue-hover active:border-blue-pressed active:bg-blue-pressed disabled:border-transparent disabled:bg-btn-disabled disabled:text-ink-4",
+  secondary:
+    "border border-line bg-btn-secondary text-ink-2 hover:border-border-strong hover:bg-btn-secondary-hover active:border-border-strong active:bg-btn-secondary-pressed disabled:border-line disabled:bg-btn-disabled disabled:text-ink-4",
+  tertiary:
+    "border border-transparent text-blue-ink hover:text-blue-hover active:text-blue-pressed disabled:text-ink-4",
+};
+
+const SIZE_CLASSES: Record<ButtonSize, string> = {
+  sm: "px-3 py-2",
+  md: "h-11 px-4 py-3",
+  lg: "px-6 py-4",
+};
+
+export function buttonStyles({
+  variant = "primary",
+  size = "md",
+  className,
+}: {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  className?: string;
+} = {}) {
+  return cn(
+    "group inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm leading-5 font-medium transition-colors duration-200 disabled:cursor-not-allowed",
+    VARIANT_CLASSES[variant],
+    SIZE_CLASSES[size],
+    variant === "tertiary" && size !== "sm" && "px-2",
+    className,
+  );
+}
 
 type ButtonProps = {
   href: string;
-  variant?: "primary" | "secondary" | "outline";
+  variant?: ButtonVariant;
+  size?: ButtonSize;
   className?: string;
   children: React.ReactNode;
-  type?: "button" | "submit";
-  target?: string;
+  /** Trailing icon. Defaults on only for external links (up-right arrow). */
+  icon?: boolean;
 };
 
 export function Button({
   href,
   variant = "primary",
+  size = "md",
   className,
   children,
-  target,
+  icon,
 }: ButtonProps) {
-  const content = (
-    <>
-      <span
-        className={cn(
-          variant === "secondary" &&
-            "border-b border-current/30 pb-0.5 transition-colors duration-300 group-hover:border-current",
-        )}
-      >
-        {children}
-      </span>
-      <span
-        className={cn(
-          "flex size-6 items-center justify-center rounded-md transition-all duration-300 ease-out",
-          variant === "primary" && "bg-on-brand/15 group-hover:bg-on-brand/25",
-          variant === "outline" && "bg-transparent group-hover:bg-ink/8",
-          variant === "secondary" && "size-4 rounded-sm",
-        )}
-      >
-        <ArrowUpRight className="size-3.5 shrink-0 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-      </span>
-    </>
-  );
+  const external = isExternal(href);
+  const Icon = external ? ArrowUpRight : ArrowRight;
+  const showIcon = icon ?? external;
 
   return (
     <Link
       href={href}
-      target={target}
-      rel={target === "_blank" ? "noopener noreferrer" : undefined}
-      className={cn(
-        "group relative inline-flex items-center gap-2.5 whitespace-nowrap",
-        variant === "primary" &&
-          "rounded-lg bg-linear-to-r from-blue to-blue-ink py-2.5 pl-6 pr-1.5 text-[0.9375rem] font-semibold text-on-brand transition-[filter] duration-300 hover:brightness-90",
-        variant === "outline" &&
-          "rounded-lg py-2.5 pl-6 pr-1.5 text-[0.9375rem] font-medium text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] transition-shadow duration-300 hover:shadow-[inset_0_0_0_1px_var(--brand-blue)]",
-        variant === "secondary" &&
-          "text-[0.9375rem] font-medium text-ink hover:text-blue-ink",
-        className,
-      )}
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
+      className={buttonStyles({ variant, size, className })}
     >
-      {content}
+      {children}
+      {showIcon && (
+        <Icon className="size-5 shrink-0 transition-transform duration-200 ease-out group-hover:translate-x-0.5" />
+      )}
     </Link>
   );
 }

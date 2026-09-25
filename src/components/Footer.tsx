@@ -3,85 +3,90 @@ import { Container } from "./ui/Container";
 import { Logomark } from "./ui/Logomark";
 import { Button } from "./ui/Button";
 import { CookiePreferencesTrigger } from "./cookie-consent/CookiePreferencesTrigger";
+import { APP_LOGIN_URL, BOOKING_URL, CONTACT_EMAIL } from "@/lib/site";
 
-const SOLUTIONS = ["Marketing", "Operations", "Sales"];
-
-const COMPANY_LINKS = [
-  { label: "How it works", href: "/#how-it-works" },
+const LINKS = [
+  { label: "Solutions", href: "/#automations" },
+  { label: "Pricing", href: "/#pricing" },
+  { label: "How It Works", href: "/#how-it-works" },
   { label: "About", href: "/#about" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Contact", href: "/#discovery" },
 ];
 
-const BOTTOM_LINKS = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/", external: true },
-  { label: "jeshnegi.com", href: "https://jeshnegi.com", external: true },
-  { label: "Privacy", href: "/privacy", external: false },
-  { label: "Terms", href: "/terms", external: false },
+const LEGAL = [
+  { label: "Privacy", href: "/privacy" },
+  { label: "Terms", href: "/terms" },
 ];
 
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="on-dark border-t border-line bg-navy">
+    <footer className="on-dark bg-navy text-ink">
       <Container className="py-14 lg:py-16">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-3 lg:grid-cols-[1.3fr_0.85fr_0.85fr] lg:gap-8">
-          <div className="max-w-sm sm:col-span-3 lg:col-span-1">
-            <Logomark variant="light" className="h-10 w-auto sm:h-12" />
-            <p className="mt-5 text-pretty font-display text-xl font-bold leading-snug text-ink sm:text-2xl">
-              AI workflows built around your business.
+        <div className="grid gap-10 md:grid-cols-12">
+          <div className="md:col-span-6">
+            <Logomark variant="light" className="h-8 w-auto" />
+            <p className="mt-5 max-w-sm text-pretty text-lg font-semibold leading-snug">
+              Practical AI implementation for real businesses.
             </p>
             <div className="mt-6">
-              <Button href="/#contact" variant="primary">
-                Let&rsquo;s automate
+              <Button href={BOOKING_URL} size="md">
+                Book a Call
               </Button>
             </div>
           </div>
 
-          <div>
-            <span className="eyebrow text-ink-3">Solutions</span>
+          <nav aria-label="Footer" className="md:col-span-3">
+            <p className="eyebrow text-ink-3">NegiFlow</p>
             <ul className="mt-4 flex flex-col gap-3">
-              {SOLUTIONS.map((item) => (
-                <li key={item}>
-                  <Link
-                    href="/#solutions"
-                    className="text-sm text-ink-2 transition-colors duration-200 hover:text-ink"
-                  >
-                    {item}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <span className="eyebrow text-ink-3">Company</span>
-            <ul className="mt-4 flex flex-col gap-3">
-              {COMPANY_LINKS.map((link) => (
+              {LINKS.map((link) => (
                 <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-ink-2 transition-colors duration-200 hover:text-ink"
-                  >
+                  <Link href={link.href} className="rounded text-sm text-ink-2 transition-colors hover:text-ink">
                     {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
+          </nav>
+
+          <div className="md:col-span-3">
+            <p className="eyebrow text-ink-3">Get in touch</p>
+            <ul className="mt-4 flex flex-col gap-3">
+              <li>
+                <a href={`mailto:${CONTACT_EMAIL}`} className="rounded text-sm text-ink-2 transition-colors hover:text-ink">
+                  {CONTACT_EMAIL}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={APP_LOGIN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded text-sm text-ink-2 transition-colors hover:text-ink"
+                >
+                  Client log in
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://jeshnegi.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded text-sm text-ink-2 transition-colors hover:text-ink"
+                >
+                  jeshnegi.com
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-6 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between lg:mt-14">
+        <div className="mt-12 flex flex-col gap-4 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-ink-3">© {year} NegiFlow</p>
-          <nav className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            {BOTTOM_LINKS.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                target={link.external ? "_blank" : undefined}
-                rel={link.external ? "noopener noreferrer" : undefined}
-                className="text-sm font-medium text-ink-2 transition-colors duration-200 hover:text-ink"
-              >
+          <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            {LEGAL.map((link) => (
+              <Link key={link.label} href={link.href} className="rounded text-sm text-ink-2 transition-colors hover:text-ink">
                 {link.label}
               </Link>
             ))}

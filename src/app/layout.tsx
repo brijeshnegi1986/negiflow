@@ -1,63 +1,58 @@
 import type { Metadata } from "next";
-import { Manrope, JetBrains_Mono, Bricolage_Grotesque } from "next/font/google";
+import { Inter } from "next/font/google";
 import { CookieConsentProvider } from "@/components/cookie-consent/CookieConsentProvider";
 import { CookieConsentScript } from "@/components/cookie-consent/CookieConsentScript";
 import { CookieBanner } from "@/components/cookie-consent/CookieBanner";
 import { CookiePreferencesModal } from "@/components/cookie-consent/CookiePreferencesModal";
 import { ConditionalAnalytics } from "@/components/cookie-consent/ConditionalAnalytics";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+// Inter — the NegiFlow Design System v1.0 typeface.
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  // Optical size axis: large headlines render with Inter Display's tighter
+  // spacing and finer details, body text with the text cut.
+  axes: ["opsz"],
   display: "swap",
 });
 
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-});
-
-const siteUrl = "https://negiflow.com";
+const title = "NegiFlow — AI Automation & Implementation for Businesses";
+const description =
+  "Stop doing work that AI can handle. NegiFlow designs and implements practical AI agents and automated workflows around the way your business actually works — set up, integrated and monitored for you.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "NegiFlow — AI Workflows Built Around Your Business",
+    default: title,
     template: "%s — NegiFlow",
   },
-  description:
-    "NegiFlow designs and implements AI workflows that automate the repetitive work slowing your business down — built around your tools, your processes and your team.",
+  description,
   keywords: [
-    "NegiFlow",
-    "AI workflows",
-    "business automation",
-    "workflow automation",
+    "AI automation for businesses",
     "AI implementation",
-    "automate repetitive work",
+    "business process automation",
+    "AI agents for business",
+    "workflow automation",
+    "business automation services",
+    "AI automation Australia",
   ],
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "NegiFlow — AI Workflows Built Around Your Business",
+    title,
     description:
-      "We design and implement AI workflows that automate the repetitive work slowing your business down.",
-    url: siteUrl,
-    siteName: "NegiFlow",
+      "Practical AI agents and automated workflows, designed around your business and implemented for you.",
+    url: SITE_URL,
+    siteName: SITE_NAME,
     type: "website",
+    locale: "en_AU",
   },
   twitter: {
     card: "summary_large_image",
-    title: "NegiFlow — AI Workflows Built Around Your Business",
+    title,
     description:
-      "We design and implement AI workflows that automate the repetitive work slowing your business down.",
+      "Practical AI agents and automated workflows, designed around your business and implemented for you.",
   },
 };
 
@@ -69,7 +64,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${manrope.variable} ${bricolage.variable} ${jetbrainsMono.variable} scroll-pt-24`}
+      className={`${inter.variable} scroll-pt-20`}
       suppressHydrationWarning
     >
       <head>

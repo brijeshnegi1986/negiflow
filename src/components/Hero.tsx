@@ -1,95 +1,85 @@
 import { Container } from "./ui/Container";
 import { Button } from "./ui/Button";
-import { Reveal } from "./ui/Reveal";
-import { AnimatedWordCycle } from "./ui/AnimatedWordCycle";
-import { HeroBackground } from "./HeroBackground";
-import { ShaderBackground } from "./ui/shader-background";
-import { WorkflowStrip } from "./ui/WorkflowStrip";
+import { HeroWorkflow } from "./HeroWorkflow";
+import { NodeIcon } from "./ui/workflow-icons";
+import { BOOKING_URL } from "@/lib/site";
 
 export function Hero() {
   return (
-    <section className="on-dark sticky top-0 z-0 isolate overflow-hidden bg-navy pt-32 pb-20 text-ink lg:pt-44 lg:pb-28">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-20 h-208"
-        style={{
-          maskImage: "linear-gradient(to bottom, black 0%, black 55%, transparent 100%)",
-          WebkitMaskImage: "linear-gradient(to bottom, black 0%, black 55%, transparent 100%)",
-        }}
-      >
-        <ShaderBackground className="h-full w-full" />
-      </div>
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-208"
-        style={{
-          maskImage: "linear-gradient(to bottom, black 0%, black 60%, transparent 100%)",
-          WebkitMaskImage: "linear-gradient(to bottom, black 0%, black 60%, transparent 100%)",
-        }}
-      >
-        <HeroBackground className="h-full w-full opacity-80" showHub={false} />
-      </div>
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-32 right-[-8%] -z-10 h-144 w-xl rounded-full bg-blue/6 blur-[130px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 -z-10 w-full max-w-4xl"
-        style={{
-          background:
-            "linear-gradient(to right, var(--paper) 0%, var(--paper) 55%, transparent 100%)",
-        }}
-      />
-
+    <section aria-labelledby="hero-title" className="relative pt-32 pb-16 sm:pt-40 lg:pt-44 lg:pb-24">
       <Container>
-        <div className="max-w-4xl">
-          <Reveal>
-            <div className="mb-7 inline-flex items-center gap-2.5">
-              <span className="size-1.5 rounded-full bg-amber" />
-              <span className="eyebrow text-ink-3">AI workflows for your business</span>
+        <p className="eyebrow inline-flex items-center gap-2 text-ink-3">
+          <span aria-hidden="true" className="size-1.5 rounded-full bg-amber" />
+          AI implementation and automation partner
+        </p>
+
+        {/* The headline is the page's one oversized element: Inter at its
+            display optical size, tight tracking, set to fill the measure. */}
+        <h1
+          id="hero-title"
+          className="mt-6 max-w-[14ch] text-balance text-[3.25rem] leading-[0.95] font-semibold tracking-[-0.045em] text-ink sm:text-7xl lg:text-[6.75rem]"
+        >
+          Stop doing work that AI can handle.
+        </h1>
+
+        <div className="mt-10 grid gap-8 lg:mt-12 lg:grid-cols-12 lg:items-end lg:gap-12">
+          <p className="max-w-xl text-pretty text-lg leading-relaxed text-ink-2 sm:text-xl lg:col-span-6">
+            NegiFlow designs and implements practical AI agents and automated
+            workflows around the way your business actually works.
+          </p>
+          <div className="flex flex-col gap-3 sm:flex-row lg:col-span-6 lg:justify-end">
+            <Button href="#automations" size="lg">
+              Explore Automations
+            </Button>
+            <Button href={BOOKING_URL} variant="secondary" size="lg">
+              Book a Discovery Call
+            </Button>
+          </div>
+        </div>
+
+        {/* The stage: a navy panel that holds the product itself. */}
+        <div className="on-dark relative mt-14 overflow-hidden rounded-3xl bg-navy lg:mt-20">
+          <div
+            aria-hidden="true"
+            className="bg-grid pointer-events-none absolute inset-0 opacity-40"
+            style={{
+              maskImage: "radial-gradient(ellipse 60% 70% at 75% 40%, black 10%, transparent 75%)",
+              WebkitMaskImage: "radial-gradient(ellipse 60% 70% at 75% 40%, black 10%, transparent 75%)",
+            }}
+          />
+          <div className="relative grid gap-10 p-4 pt-8 sm:p-10 lg:grid-cols-12 lg:items-center lg:gap-12 lg:p-14">
+            <div className="min-w-0 lg:col-span-5">
+              <p className="text-balance text-3xl leading-[1.1] font-semibold tracking-[-0.03em] text-ink sm:text-4xl">
+                No AI for the sake of AI.
+              </p>
+              <p className="mt-4 max-w-sm text-pretty text-lg leading-relaxed text-ink-2">
+                Just practical automation that saves your team time, connected
+                to the tools you already use.
+              </p>
+              <ul aria-label="Works with tools such as" className="mt-8 flex items-center gap-2">
+                {(
+                  [
+                    ["gmail", "Gmail"],
+                    ["calendar", "Google Calendar"],
+                    ["hubspot", "HubSpot"],
+                    ["slack", "Slack"],
+                  ] as const
+                ).map(([id, label]) => (
+                  <li
+                    key={id}
+                    title={label}
+                    className="flex size-10 items-center justify-center rounded-xl border border-line bg-surface"
+                  >
+                    <NodeIcon id={id} active className="size-5" />
+                    <span className="sr-only">{label}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </Reveal>
-
-          <h1 className="font-display text-[3.25rem] leading-[0.96] font-extrabold tracking-tight text-balance sm:text-[4.75rem] lg:text-[5.75rem]">
-            <Reveal as="span" className="block" delay={0.05}>
-              Stop doing work
-            </Reveal>
-            <Reveal as="span" className="block" delay={0.14}>
-              that{" "}
-              <AnimatedWordCycle
-                words={["automation", "AI agents", "workflows", "bots"]}
-              />{" "}
-              can handle.
-            </Reveal>
-          </h1>
-
-          <Reveal delay={0.3}>
-            <p className="mt-8 max-w-xl text-pretty text-lg leading-relaxed text-ink-2 sm:text-xl">
-              Build smarter workflows, AI agents and bots that take
-              repetitive work off your plate.
-            </p>
-          </Reveal>
-
-          <Reveal delay={0.46}>
-            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
-              <Button href="#automate" variant="primary">
-                What would you automate?
-              </Button>
-              <Button href="#how-it-works" variant="secondary">
-                See how it works
-              </Button>
+            <div className="min-w-0 lg:col-span-7 xl:col-span-6 xl:col-start-7">
+              <HeroWorkflow />
             </div>
-          </Reveal>
-
-          <Reveal delay={0.58}>
-            <div className="mt-14 max-w-sm">
-              <span className="eyebrow mb-3 block text-ink-3">
-                A real workflow, running now
-              </span>
-              <WorkflowStrip steps={["Lead in", "AI qualifies", "CRM updated", "Follow-up sent"]} />
-            </div>
-          </Reveal>
+          </div>
         </div>
       </Container>
     </section>

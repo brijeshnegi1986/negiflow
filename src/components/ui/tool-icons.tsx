@@ -1,4 +1,4 @@
-import { siN8n, siZapier, siMake, siNotion, siAirtable, siGooglesheets, siGmail, siHubspot, siClaude, siAsana, siTrello } from "simple-icons";
+import { siN8n, siZapier, siMake, siNotion, siAirtable, siGooglesheets, siGmail, siHubspot, siClaude, siAsana, siTrello, siGooglecalendar } from "simple-icons";
 
 export type ToolId =
   | "n8n"
@@ -11,20 +11,22 @@ export type ToolId =
   | "hubspot"
   | "claude"
   | "asana"
-  | "trello";
+  | "trello"
+  | "calendar";
 
 export const TOOLS: { id: ToolId; label: string }[] = [
-  { id: "n8n", label: "n8n" },
-  { id: "zapier", label: "Zapier" },
   { id: "gmail", label: "Gmail" },
-  { id: "notion", label: "Notion" },
-  { id: "hubspot", label: "HubSpot" },
-  { id: "claude", label: "Claude" },
-  { id: "airtable", label: "Airtable" },
+  { id: "calendar", label: "Google Calendar" },
   { id: "sheets", label: "Google Sheets" },
-  { id: "make", label: "Make" },
+  { id: "hubspot", label: "HubSpot" },
+  { id: "notion", label: "Notion" },
+  { id: "airtable", label: "Airtable" },
   { id: "asana", label: "Asana" },
   { id: "trello", label: "Trello" },
+  { id: "zapier", label: "Zapier" },
+  { id: "make", label: "Make" },
+  { id: "n8n", label: "n8n" },
+  { id: "claude", label: "Claude" },
 ];
 
 // Real brand marks only (via simple-icons, MIT-licensed) — shown at their
@@ -42,6 +44,7 @@ const BRAND_ICONS: Record<ToolId, { path: string; hex: string }> = {
   claude: { path: siClaude.path, hex: siClaude.hex },
   asana: { path: siAsana.path, hex: siAsana.hex },
   trello: { path: siTrello.path, hex: siTrello.hex },
+  calendar: { path: siGooglecalendar.path, hex: siGooglecalendar.hex },
 };
 
 export function ToolIcon({ id, className }: { id: ToolId; className?: string }) {

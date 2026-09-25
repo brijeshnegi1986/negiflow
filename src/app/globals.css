@@ -1,59 +1,77 @@
 @import "tailwindcss";
 
+/* Token values follow the NegiFlow Design System v1.0 (Figma) — slate
+   neutrals, 8px radius, Inter, cyan focus ring — with the NegiFlow brand
+   palette (#1A6FD4 blue, #1E2235 dark, #D97706 amber) standing in for the
+   design system's generic action blue. */
 :root {
-  --paper: #f4f5f8;
-  --paper-alt: #eaedf3;
+  --paper: #f7f8fa;
+  --paper-alt: #f1f5f9;
   --surface: #ffffff;
-  --ink: #12141c;
-  --ink-2: #4b4f5e;
-  --ink-3: #676a7f;
-  --ink-4: #c3c6d1;
-  --line: rgba(18, 20, 28, 0.09);
-  --line-strong: rgba(18, 20, 28, 0.16);
-  --navy: #12141c;
-  --navy-2: #1d2029;
+  --ink: #1e2235;
+  --ink-2: #334155;
+  --ink-3: #5b6477;
+  --ink-4: #94a3b8;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+  --border-strong: #94a3b8;
+  --navy: #1e2235;
+  --navy-2: #272c44;
   --brand-blue: #1a6fd4;
+  --brand-blue-hover: #1559b0;
+  --brand-blue-pressed: #124a93;
   --brand-blue-ink: #14559f;
   --brand-blue-tint: rgba(26, 111, 212, 0.08);
   --brand-amber: #d97706;
+  /* Amber at #D97706 is under 4.5:1 on white — text uses this darker ink. */
+  --brand-amber-ink: #b45309;
   --brand-amber-tint: rgba(217, 119, 6, 0.1);
   /* Reserved for workflow-execution / success states only (diagram nodes,
      connections, status ticks) — not a general brand accent. */
   --brand-green: #16a34a;
   --brand-green-ink: #15803d;
   --brand-green-tint: rgba(22, 163, 74, 0.12);
+  /* Design-system button tokens (button/secondary/*, button/primary/disabled). */
+  --btn-secondary: #f1f5f9;
+  --btn-secondary-hover: #e2e8f0;
+  --btn-secondary-pressed: #cbd5e1;
+  --btn-disabled: #e2e8f0;
+  /* color/status/info — the design system's focus ring. */
+  --focus: #0891b2;
   /* Fixed white foreground for elements on a solid brand-blue background
-     (primary buttons, active states) — deliberately NOT theme-tokenised,
-     since a blue button needs the same foreground regardless of whether
-     the page around it is light or an .on-dark panel. */
+     (primary buttons, active states) — deliberately NOT theme-tokenised. */
   --on-brand: #ffffff;
 
   color-scheme: light;
 }
 
 /* Scopes a subtree to the dark half of the token system — used for the
-   handful of strategic dark surfaces (the hero/demo device panels, the
-   Trust section, the footer) rather than a page-wide dark mode. Every
-   existing component already reads colour through these custom
-   properties, so wrapping a subtree in this class is enough to make it
-   render dark without touching the component's own markup. */
+   handful of strategic dark surfaces (the "Why NegiFlow" panel, the custom
+   agent card, the footer) rather than a page-wide dark mode. */
 .on-dark {
-  --paper: #12141c;
-  --paper-alt: #1a1d27;
-  --surface: #1d2029;
-  --ink: #f3f4f7;
-  --ink-2: #b7bac6;
-  --ink-3: #7d8092;
-  --ink-4: #4b4e5c;
-  --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.16);
-  --navy: #0c0d12;
-  --navy-2: #262a38;
-  --brand-blue-ink: #4a90e8;
-  --brand-blue-tint: rgba(26, 111, 212, 0.16);
-  --brand-amber-tint: rgba(217, 119, 6, 0.16);
+  --paper: #1e2235;
+  --paper-alt: #232840;
+  --surface: #272c44;
+  --ink: #f8fafc;
+  --ink-2: #cbd5e1;
+  --ink-3: #9aa3b5;
+  --ink-4: #5b6477;
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --border-strong: rgba(255, 255, 255, 0.32);
+  --navy: #161a2a;
+  --navy-2: #272c44;
+  --brand-blue-ink: #7fb3f0;
+  --brand-blue-tint: rgba(26, 111, 212, 0.2);
+  --brand-amber-ink: #f59e0b;
+  --brand-amber-tint: rgba(217, 119, 6, 0.18);
   --brand-green-ink: #4ade80;
   --brand-green-tint: rgba(34, 197, 94, 0.16);
+  --btn-secondary: rgba(255, 255, 255, 0.08);
+  --btn-secondary-hover: rgba(255, 255, 255, 0.14);
+  --btn-secondary-pressed: rgba(255, 255, 255, 0.2);
+  --btn-disabled: rgba(255, 255, 255, 0.08);
+  --focus: #22d3ee;
 
   color-scheme: dark;
 }
@@ -68,45 +86,40 @@
   --color-ink-4: var(--ink-4);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
+  --color-border-strong: var(--border-strong);
   --color-navy: var(--navy);
   --color-navy-2: var(--navy-2);
   --color-blue: var(--brand-blue);
+  --color-blue-hover: var(--brand-blue-hover);
+  --color-blue-pressed: var(--brand-blue-pressed);
   --color-blue-ink: var(--brand-blue-ink);
   --color-blue-tint: var(--brand-blue-tint);
   --color-amber: var(--brand-amber);
+  --color-amber-ink: var(--brand-amber-ink);
   --color-amber-tint: var(--brand-amber-tint);
   --color-green: var(--brand-green);
   --color-green-ink: var(--brand-green-ink);
   --color-green-tint: var(--brand-green-tint);
+  --color-btn-secondary: var(--btn-secondary);
+  --color-btn-secondary-hover: var(--btn-secondary-hover);
+  --color-btn-secondary-pressed: var(--btn-secondary-pressed);
+  --color-btn-disabled: var(--btn-disabled);
+  --color-focus: var(--focus);
   --color-on-brand: var(--on-brand);
 
-  --font-display: var(--font-bricolage);
-  --font-sans: var(--font-manrope);
-  --font-mono: var(--font-jetbrains-mono);
+  --font-display: var(--font-inter);
+  --font-sans: var(--font-inter);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --container-page: 90rem;
+  --container-page: 80rem;
 
-  --animate-flow: flow 5.5s linear infinite;
-  --animate-flow-slow: flow 9s linear infinite;
-  --animate-pulse-node: pulse-node 3.2s ease-in-out infinite;
-  --animate-spin-slow: spin 40s linear infinite;
+  --animate-pulse-node: pulse-node 1.6s ease-in-out infinite;
   --animate-fade-in: fade-in 0.4s ease-out;
-  --animate-marquee: marquee 32s linear infinite;
 
-  @keyframes flow {
-    to {
-      stroke-dashoffset: -200;
-    }
-  }
-  @keyframes marquee {
-    to {
-      transform: translateX(-50%);
-    }
-  }
   @keyframes pulse-node {
     0%,
     100% {
-      opacity: 0.35;
+      opacity: 0.45;
       transform: scale(0.85);
     }
     50% {
@@ -124,22 +137,18 @@
   }
 }
 
-svg circle.animate-spin-slow {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-* {
-  border-color: var(--line);
+/* Default border colour lives in the base layer so Tailwind's border-*
+   colour utilities (layered) can still override it — as an unlayered rule
+   it silently beat every one of them. */
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--line);
+  }
 }
 
 html {
-  /* Nudges the whole rem-based scale (type + spacing together) up from the
-     16px default so body copy reads at a more generous ~18px baseline,
-     rather than bumping individual text-* classes piecemeal. Percentage,
-     not a fixed px, so it still scales from the visitor's own browser
-     default if they've changed it for accessibility. */
-  font-size: 112.5%;
   scroll-behavior: smooth;
   -webkit-tap-highlight-color: transparent;
 }
@@ -148,6 +157,8 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  font-optical-sizing: auto;
 }
 
 ::selection {
@@ -155,10 +166,13 @@ body {
   color: var(--on-brand);
 }
 
-:focus-visible {
-  outline: 2px solid var(--brand-blue);
-  outline-offset: 3px;
-  border-radius: 2px;
+/* Design-system focus state: a 2px color/status/info ring sitting 4px
+   outside the element. Layered so component radius/outline utilities win. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 4px;
+  }
 }
 
 .skip-link {
@@ -173,13 +187,11 @@ body {
   top: 1rem;
 }
 
-/* Editorial numeral / eyebrow style used throughout */
+/* Section label: small, sentence case, medium weight. */
 .eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
 }
 
 .text-balance {
@@ -191,13 +203,28 @@ body {
 }
 
 /* Frosted header bar — tied to the `surface` token via color-mix rather
-   than a hardcoded rgba, so it stays correct if the header is ever placed
-   over an .on-dark context. */
+   than a hardcoded rgba. */
 .header-glass {
-  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
-  box-shadow: 0 1px 0 0 var(--line);
+}
+
+/* Faint engineering grid behind the hero — structure, not decoration. */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Native <details> disclosure — hide the default marker so the FAQ can use
+   its own chevron. */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
 }
 
 /* Set on <html> by CookieConsentScript before first paint when a valid,
@@ -219,4 +246,12 @@ html[data-cookie-consent="given"] #cookie-consent-banner {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Custom chevron for native <select>s (appearance: none). */
+.select-chevron {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5.5 8L10 12.5L14.5 8' stroke='%235b6477' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: right 0.75rem center;
+  background-size: 1.25rem;
+  background-repeat: no-repeat;
 }

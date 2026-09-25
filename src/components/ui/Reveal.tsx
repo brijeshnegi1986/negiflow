@@ -1,14 +1,14 @@
-"use client";
-
-import { motion, type Variants } from "motion/react";
 import type { ReactNode } from "react";
-import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
+
+// Sections render in place, without an entrance animation. Motion on the
+// page is reserved for the moments that explain the product (the hero
+// workflow and the example runs), so these wrappers only keep the markup
+// structure and the per-call `as` element. `delay`, `y` and `stagger` are
+// accepted for call-site compatibility and intentionally ignored.
 
 export function Reveal({
   children,
   className,
-  delay = 0,
-  y = 22,
   as = "div",
 }: {
   children: ReactNode;
@@ -17,53 +17,20 @@ export function Reveal({
   y?: number;
   as?: "div" | "span" | "li";
 }) {
-  const shouldReduceMotion = usePrefersReducedMotion();
-
-  const variants: Variants = {
-    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : y },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] },
-    },
-  };
-
-  const MotionTag = motion[as];
-
-  return (
-    <MotionTag
-      className={className}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: "-10% 0px -10% 0px" }}
-      variants={variants}
-    >
-      {children}
-    </MotionTag>
-  );
+  const Tag = as;
+  return <Tag className={className}>{children}</Tag>;
 }
 
 export function RevealGroup({
   children,
   className,
-  stagger = 0.09,
+  as = "div",
 }: {
   children: ReactNode;
   className?: string;
   stagger?: number;
+  as?: "div" | "ol" | "ul";
 }) {
-  return (
-    <motion.div
-      className={className}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: "-10% 0px -10% 0px" }}
-      variants={{
-        hidden: {},
-        visible: { transition: { staggerChildren: stagger } },
-      }}
-    >
-      {children}
-    </motion.div>
-  );
+  const Tag = as;
+  return <Tag className={className}>{children}</Tag>;
 }

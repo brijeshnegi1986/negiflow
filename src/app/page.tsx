@@ -1,41 +1,85 @@
 import { Navigation } from "@/components/Navigation";
 import { Hero } from "@/components/Hero";
-import { ToolsMarquee } from "@/components/ToolsMarquee";
-import { SolutionsSection } from "@/components/SolutionsSection";
-import { AutomationTiersSection } from "@/components/AutomationTiersSection";
+import { ProblemSection } from "@/components/ProblemSection";
+import { WorkflowExamplesSection } from "@/components/WorkflowExamplesSection";
 import { ProcessSection } from "@/components/ProcessSection";
-import { AutomateSection } from "@/components/AutomateSection";
-import { DemoSection } from "@/components/DemoSection";
-import { TrustSection } from "@/components/TrustSection";
-import { ContactSection } from "@/components/ContactSection";
+import { AutomationsSection } from "@/components/AutomationsSection";
+import { PricingSection } from "@/components/PricingSection";
+import { IntegrationsSection } from "@/components/IntegrationsSection";
+import { WhySection } from "@/components/WhySection";
+import { AudienceSection } from "@/components/AudienceSection";
+import { DiscoverySection } from "@/components/DiscoverySection";
+import { FaqSection } from "@/components/FaqSection";
 import { Footer } from "@/components/Footer";
+import { FAQS } from "@/lib/faq";
+import { AUTOMATIONS } from "@/lib/offerings";
+import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from "@/lib/site";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: `${SITE_URL}/brand/logo-dark.png`,
+      email: CONTACT_EMAIL,
+      description:
+        "NegiFlow identifies, designs and implements practical AI agents and automated workflows around the way your business actually works.",
+    },
+    {
+      "@type": "Service",
+      name: "AI automation and implementation for businesses",
+      provider: { "@id": `${SITE_URL}/#organization` },
+      serviceType: "Business process automation",
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Automation services",
+        itemListElement: AUTOMATIONS.map((a) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name: a.name, description: a.summary },
+        })),
+      },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: FAQS.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+  ],
+};
 
 export default function Home() {
   return (
     <>
       <a
-        href="#top"
+        href="#main"
         className="skip-link rounded-lg bg-blue px-5 py-2.5 text-sm font-semibold text-on-brand"
       >
         Skip to content
       </a>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
+      />
       <Navigation />
-      <main id="top">
+      <main id="main">
+        <div id="top" />
         <Hero />
-        {/* Hero is position:sticky, so this wrapper — solid, rounded at the
-            top, with its own shadow — scrolls up and visually covers it,
-            reading as one card stacking over another rather than a plain
-            scroll. */}
-        <div className="relative z-10 overflow-hidden rounded-t-[2.5rem] bg-paper shadow-[0_-40px_80px_-20px_rgba(0,0,0,0.35)]">
-          <ToolsMarquee />
-          <SolutionsSection />
-          <AutomationTiersSection />
-          <ProcessSection />
-          <AutomateSection />
-          <DemoSection />
-          <TrustSection />
-          <ContactSection />
-        </div>
+        <ProblemSection />
+        <AutomationsSection />
+        <WorkflowExamplesSection />
+        <ProcessSection />
+        <PricingSection />
+        <IntegrationsSection />
+        <WhySection />
+        <AudienceSection />
+        <DiscoverySection />
+        <FaqSection />
       </main>
       <Footer />
     </>

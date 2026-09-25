@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { verifyTurnstileToken } from "@/lib/turnstile";
+import { DISCOVERY_FIELDS, parseDiscoveryPayload } from "@/lib/discovery";
 
 // Constructed lazily, inside the handler — not at module scope. Next
 // evaluates this module during `next build`'s page-data-collection step
@@ -31,23 +32,16 @@ function escapeHtml(value: string) {
 export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
 
-  if (
-    !body ||
-    typeof body.name !== "string" ||
-    !body.name.trim() ||
-    typeof body.email !== "string" ||
-    !body.email.trim() ||
-    typeof body.message !== "string" ||
-    !body.message.trim()
-  ) {
+  const parsed = parseDiscoveryPayload(body);
+  if (!parsed.ok) {
     return NextResponse.json(
-      { ok: false, error: "Missing required fields." },
+      { ok: false, error: "Missing or invalid fields.", field: parsed.field },
       { status: 400 },
     );
   }
 
   const remoteIp = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  const turnstile = await verifyTurnstileToken(body.turnstileToken, remoteIp);
+  const turnstile = await verifyTurnstileToken(body?.turnstileToken, remoteIp);
   if (!turnstile.ok) {
     if (turnstile.reason === "not-configured") {
       return NextResponse.json(
@@ -61,11 +55,6 @@ export async function POST(request: Request) {
     );
   }
 
-  const name = body.name.trim();
-  const email = body.email.trim();
-  const company = typeof body.company === "string" ? body.company.trim() : "";
-  const message = body.message.trim();
-
   const client = getResendClient();
   const from = process.env.CONTACT_EMAIL_FROM;
   const to = process.env.CONTACT_EMAIL_TO;
@@ -77,20 +66,22 @@ export async function POST(request: Request) {
     );
   }
 
+  const data = parsed.data;
+  const answered = DISCOVERY_FIELDS.filter((f) => data[f.name]);
+
   try {
     const { error } = await client.emails.send({
       from,
       to,
-      replyTo: email,
-      subject: `New enquiry from ${name}${company ? ` (${company})` : ""}`,
-      html: `
-        <p><strong>Name:</strong> ${escapeHtml(name)}</p>
-        <p><strong>Email:</strong> ${escapeHtml(email)}</p>
-        ${company ? `<p><strong>Company:</strong> ${escapeHtml(company)}</p>` : ""}
-        <p><strong>What they're trying to solve:</strong></p>
-        <p>${escapeHtml(message).replace(/\n/g, "<br />")}</p>
-      `,
-      text: `Name: ${name}\nEmail: ${email}${company ? `\nCompany: ${company}` : ""}\n\n${message}`,
+      replyTo: data.email,
+      subject: `Workflow discovery: ${data.businessName} (${data.name})`,
+      html: answered
+        .map(
+          (f) =>
+            `<p><strong>${escapeHtml(f.label)}</strong><br />${escapeHtml(data[f.name]).replace(/\n/g, "<br />")}</p>`,
+        )
+        .join("\n"),
+      text: answered.map((f) => `${f.label}:\n${data[f.name]}`).join("\n\n"),
     });
 
     if (error) {

@@ -1,112 +1,154 @@
-"use client";
-
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
 import { Container } from "./ui/Container";
 import { Reveal, RevealGroup } from "./ui/Reveal";
-import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
+import { SectionHeading } from "./ui/SectionHeading";
+import { cn } from "@/lib/utils";
 
-type Step = {
-  index: string;
+type Stage = {
+  n: string;
   title: string;
-  description: string;
+  cost: string;
+  tone: "neutral" | "amber" | "blue";
+  steps: { n: string; title: string; description: string }[];
+  youDo: string;
+  youGet: string;
 };
 
-const STEPS: Step[] = [
+// The brief's six steps, grouped into the three stages a business owner
+// actually experiences, each tied to what they do, what they get, and how
+// it maps to the pricing model (nothing / one-time / monthly).
+const STAGES: Stage[] = [
   {
-    index: "01",
-    title: "Discover",
-    description:
-      "We learn how your business actually works and pinpoint where automation and AI genuinely make sense — not just where they sound impressive.",
+    n: "1",
+    title: "We learn your process",
+    cost: "Before anything is built",
+    tone: "neutral",
+    steps: [
+      { n: "01", title: "Understand", description: "We learn how your business currently works." },
+      { n: "02", title: "Identify", description: "We find repetitive processes where automation can help." },
+    ],
+    youDo: "Walk us through how the work gets done today, on a call or through the form.",
+    youGet: "A clear view of what's worth automating, and what should stay with your team.",
   },
   {
-    index: "02",
-    title: "Build",
-    description:
-      "We design the workflow, connect it to the tools you already use, and test it against real cases before it goes anywhere near your business.",
+    n: "2",
+    title: "We build it for you",
+    cost: "One-time implementation",
+    tone: "amber",
+    steps: [
+      { n: "03", title: "Design", description: "We map the workflow and decide where AI, automation and human approval belong." },
+      { n: "04", title: "Implement", description: "We build and connect the systems." },
+      { n: "05", title: "Test", description: "We test real scenarios, edge cases and failure paths." },
+    ],
+    youDo: "Approve the workflow design and give us access to the tools it connects to.",
+    youGet: "A tested automation connected to the tools you already use.",
   },
   {
-    index: "03",
-    title: "Run",
-    description:
-      "The system runs in the background, with people kept in the loop for anything that needs a judgment call. You stay in control of what it's allowed to do.",
+    n: "3",
+    title: "We keep it running",
+    cost: "Monthly subscription",
+    tone: "blue",
+    steps: [
+      {
+        n: "06",
+        title: "Launch",
+        description: "Your workflow goes live and NegiFlow continues monitoring it according to your plan.",
+      },
+    ],
+    youDo: "Approve anything the workflow flags for a person to decide.",
+    youGet: "Monitoring, support and ongoing improvements, without managing any of it yourself.",
   },
 ];
 
-// The line fills left-to-right as the section scrolls into view, standing
-// in for the arc the copy names underneath it — business problem on the
-// left, a working system on the right — rather than illustrating each
-// step literally.
-function Timeline() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const prefersReducedMotion = usePrefersReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start 0.85", "end 0.6"],
-  });
-  const fillWidth = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
-
-  return (
-    <div ref={containerRef}>
-      <div className="mb-3 flex items-center justify-between font-mono text-[0.6875rem] uppercase tracking-widest text-ink-3">
-        <span>Business problem</span>
-        <span>Working system</span>
-      </div>
-      <div className="relative h-px w-full bg-line-strong">
-        <motion.div
-          aria-hidden="true"
-          className="absolute inset-y-0 left-0 bg-blue"
-          style={{ width: prefersReducedMotion ? "100%" : fillWidth }}
-        />
-        {STEPS.map((step, i) => (
-          <span
-            key={step.index}
-            aria-hidden="true"
-            className="absolute top-1/2 size-2 -translate-y-1/2 rounded-full bg-paper-alt ring-2 ring-line-strong"
-            style={{ left: `${(i / (STEPS.length - 1)) * 100}%` }}
-          />
-        ))}
-      </div>
-    </div>
-  );
-}
+const TONE = {
+  neutral: { tag: "border-line-strong bg-paper text-ink-2", badge: "bg-paper-alt text-ink" },
+  amber: { tag: "border-amber/30 bg-amber-tint text-amber-ink", badge: "bg-amber-tint text-amber-ink" },
+  blue: { tag: "border-blue/25 bg-blue-tint text-blue-ink", badge: "bg-blue-tint text-blue-ink" },
+};
 
 export function ProcessSection() {
   return (
-    <section id="how-it-works" className="scroll-mt-24 py-20 lg:py-28">
+    <section id="how-it-works" aria-labelledby="how-title" className="scroll-mt-24 py-20 lg:py-28">
       <Container>
-        <div className="max-w-2xl">
-          <Reveal>
-            <span className="eyebrow text-blue">How it works</span>
-          </Reveal>
-          <Reveal delay={0.06}>
-            <h2 className="mt-4 text-balance font-display text-4xl font-bold tracking-tight sm:text-5xl">
-              Three steps, one workflow.
-            </h2>
+        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+          <SectionHeading
+            id="how-title"
+            eyebrow="How it works"
+            title="From manual process to working automation."
+            intro={<p>Three stages. We do the technical work in every one of them.</p>}
+          />
+          <Reveal delay={0.1}>
+            <p className="max-w-sm rounded-xl border border-blue/20 bg-blue-tint px-5 py-4 text-pretty text-[0.9375rem] leading-relaxed text-ink">
+              <strong className="font-semibold">You don&rsquo;t need to become an AI expert.</strong>{" "}
+              We handle the implementation.
+            </p>
           </Reveal>
         </div>
 
-        <Reveal delay={0.1}>
-          <div className="mt-16 lg:mt-20">
-            <Timeline />
-          </div>
-        </Reveal>
-
-        <RevealGroup className="mt-14 grid grid-cols-1 gap-x-10 gap-y-12 sm:grid-cols-3 lg:mt-16">
-          {STEPS.map((step) => (
-            <Reveal key={step.index} y={16} className="relative">
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-6 -left-1 font-display text-7xl font-extrabold text-ink-4/25 select-none sm:text-8xl"
+        <RevealGroup as="ol" className="mt-14 grid gap-5 lg:grid-cols-3" stagger={0.1}>
+          {STAGES.map((stage, i) => (
+            <Reveal key={stage.n} as="li" y={14} className="relative">
+              <article
+                aria-labelledby={`stage-${stage.n}`}
+                className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface"
               >
-                {step.index}
-              </span>
-              <div className="relative">
-                <h3 className="font-display text-2xl font-bold text-ink">{step.title}</h3>
-                <p className="mt-3 max-w-xs text-pretty text-[0.9375rem] leading-relaxed text-ink-2">
-                  {step.description}
-                </p>
-              </div>
+                <header className="border-b border-line p-6">
+                  <div className="flex items-center justify-between gap-3">
+                    <span
+                      className={cn(
+                        "flex size-9 items-center justify-center rounded-lg text-sm font-bold",
+                        TONE[stage.tone].badge,
+                      )}
+                    >
+                      {stage.n}
+                    </span>
+                    <span
+                      className={cn(
+                        "rounded-full border px-2.5 py-0.5 text-xs font-semibold",
+                        TONE[stage.tone].tag,
+                      )}
+                    >
+                      {stage.cost}
+                    </span>
+                  </div>
+                  <h3 id={`stage-${stage.n}`} className="mt-4 text-xl font-semibold text-ink">
+                    {stage.title}
+                  </h3>
+                </header>
+
+                <ol className="flex flex-col gap-4 p-6">
+                  {stage.steps.map((step) => (
+                    <li key={step.n} className="flex gap-3">
+                      <span className="w-6 shrink-0 pt-0.5 text-xs font-semibold text-blue-ink tabular-nums">
+                        {step.n}
+                      </span>
+                      <div>
+                        <p className="text-[0.9375rem] font-semibold text-ink">{step.title}</p>
+                        <p className="mt-0.5 text-pretty text-sm leading-6 text-ink-2">{step.description}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+
+                <dl className="mt-auto grid gap-4 border-t border-dashed border-line-strong bg-paper p-6 text-sm leading-6">
+                  <div>
+                    <dt className="text-xs font-semibold text-ink-3">What you do</dt>
+                    <dd className="mt-1 text-pretty text-ink-2">{stage.youDo}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs font-semibold text-ink-3">What you get</dt>
+                    <dd className="mt-1 text-pretty font-medium text-ink">{stage.youGet}</dd>
+                  </div>
+                </dl>
+              </article>
+
+              {i < STAGES.length - 1 && (
+                <span
+                  aria-hidden="true"
+                  className="absolute top-1/2 -right-4 z-10 hidden size-7 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-surface text-sm text-ink-3 lg:flex"
+                >
+                  →
+                </span>
+              )}
             </Reveal>
           ))}
         </RevealGroup>

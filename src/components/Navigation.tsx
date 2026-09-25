@@ -7,33 +7,8 @@ import { Container } from "./ui/Container";
 import { Logomark } from "./ui/Logomark";
 import { Button } from "./ui/Button";
 import { Close, Menu } from "./ui/icons";
+import { APP_LOGIN_URL, BOOKING_URL, NAV_LINKS } from "@/lib/site";
 import { cn } from "@/lib/utils";
-
-const DEMO_URL = "https://app.negiflow.com/get-started";
-const LOGIN_URL = "https://app.negiflow.com/login";
-
-const NAV_LINKS = [
-  { label: "Solutions", href: "/#solutions" },
-  { label: "How it works", href: "/#how-it-works" },
-  { label: "About", href: "/#about" },
-  { label: "Contact", href: "/#contact" },
-];
-
-function DesktopNav() {
-  return (
-    <nav className="hidden items-center gap-1 lg:flex">
-      {NAV_LINKS.map((link) => (
-        <Link
-          key={link.label}
-          href={link.href}
-          className="px-3.5 py-2 text-[0.9375rem] font-medium text-ink-2 transition-colors duration-200 hover:text-ink"
-        >
-          {link.label}
-        </Link>
-      ))}
-    </nav>
-  );
-}
 
 export function Navigation() {
   const [scrolled, setScrolled] = useState(false);
@@ -48,87 +23,95 @@ export function Navigation() {
 
   useEffect(() => {
     document.documentElement.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
     return () => {
       document.documentElement.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
     };
   }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-4 sm:pt-4">
-      <div
-        className={cn(
-          "header-glass relative mx-auto max-w-page rounded-2xl border border-line transition-shadow duration-300",
-          (scrolled || open) && "shadow-xl",
-        )}
-      >
-        <Container
-          className={cn(
-            "flex items-center justify-between transition-[height] duration-300",
-            scrolled ? "h-15" : "h-17",
-          )}
-        >
-          <div className="flex items-center gap-x-6 lg:gap-x-8">
-            <Link href="/#top" className="shrink-0" onClick={() => setOpen(false)}>
-              <Logomark />
-            </Link>
-            <DesktopNav />
-          </div>
+    <header
+      className={cn(
+        "header-glass fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300",
+        scrolled || open ? "border-line" : "border-transparent",
+      )}
+    >
+      <Container className="flex h-16 items-center justify-between lg:h-18">
+        <div className="flex items-center gap-x-10">
+          <Link href="/#top" className="shrink-0 rounded-lg" onClick={() => setOpen(false)}>
+            <Logomark className="h-7 w-auto sm:h-8" />
+          </Link>
+          <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                className="rounded-lg px-3 py-2 text-sm font-medium text-ink-2 transition-colors duration-200 hover:bg-paper-alt hover:text-ink"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
 
-          <div className="flex items-center gap-x-2 lg:gap-x-3">
-            <div className="hidden items-center gap-x-3 lg:flex">
-              <Button href={LOGIN_URL} variant="outline" target="_blank">
-                Log in
-              </Button>
-              <Button href={DEMO_URL} variant="primary" target="_blank">
-                Get started
-              </Button>
-            </div>
+        <div className="flex items-center gap-2">
+          <Button href={BOOKING_URL} size="sm" className="hidden sm:inline-flex">
+            Book a Call
+          </Button>
+          <button
+            type="button"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((v) => !v)}
+            className="flex size-10 items-center justify-center rounded-lg text-ink transition-colors hover:bg-paper-alt lg:hidden"
+          >
+            {open ? <Close className="size-5" /> : <Menu className="size-5" />}
+          </button>
+        </div>
+      </Container>
 
-            <button
-              type="button"
-              aria-label={open ? "Close menu" : "Open menu"}
-              aria-expanded={open}
-              onClick={() => setOpen((v) => !v)}
-              className="flex size-11 items-center justify-center rounded-full text-ink lg:hidden"
-            >
-              {open ? <Close className="size-5" /> : <Menu className="size-5" />}
-            </button>
-          </div>
-        </Container>
-
-        <AnimatePresence>
-          {open && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="max-h-[calc(100vh-6rem)] overflow-y-auto overflow-x-hidden rounded-b-2xl border-t border-line bg-surface lg:hidden"
-            >
-              <Container className="flex flex-col gap-1 py-4">
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="mobile-menu"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            className="max-h-[calc(100svh-4rem)] overflow-y-auto border-t border-line bg-surface lg:hidden"
+          >
+            <Container className="flex flex-col py-4">
+              <nav aria-label="Mobile" className="flex flex-col">
                 {NAV_LINKS.map((link) => (
                   <Link
                     key={link.label}
                     href={link.href}
                     onClick={() => setOpen(false)}
-                    className="border-b border-line py-4 font-display text-2xl text-ink"
+                    className="border-b border-line py-4 text-xl font-semibold text-ink"
                   >
                     {link.label}
                   </Link>
                 ))}
-                <div className="flex flex-col gap-3 pt-6 pb-2">
-                  <Button href={LOGIN_URL} variant="outline" className="w-full justify-center" target="_blank">
-                    Log in
-                  </Button>
-                  <Button href={DEMO_URL} variant="primary" className="w-full justify-center" target="_blank">
-                    Get started
-                  </Button>
-                </div>
-              </Container>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
+              </nav>
+              <div className="flex flex-col gap-3 pt-6 pb-4" onClick={() => setOpen(false)}>
+                <Button href={BOOKING_URL} size="lg" className="w-full">
+                  Book a Call
+                </Button>
+                <Button href="/#discovery-form" variant="secondary" size="lg" className="w-full" icon={false}>
+                  Describe My Workflow
+                </Button>
+                <Button href={APP_LOGIN_URL} variant="tertiary" className="w-full">
+                  Client log in
+                </Button>
+              </div>
+            </Container>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }
