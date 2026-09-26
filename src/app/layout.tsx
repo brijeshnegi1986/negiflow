@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { CookieConsentProvider } from "@/components/cookie-consent/CookieConsentProvider";
 import { CookieConsentScript } from "@/components/cookie-consent/CookieConsentScript";
@@ -19,9 +19,14 @@ const inter = Inter({
 });
 
 const title = "NegiFlow — AI Automation & Implementation for Businesses";
+// Kept under ~160 characters so Google shows it without truncation.
 const description =
-  "Stop doing work that AI can handle. NegiFlow designs and implements practical AI agents and automated workflows around the way your business actually works — set up, integrated and monitored for you.";
+  "NegiFlow designs and implements practical AI agents and automated workflows for businesses — integrated with your existing tools, set up and monitored for you.";
+const socialDescription =
+  "Practical AI agents and automated workflows, designed around your business and implemented for you.";
 
+// Canonical URLs and Open Graph urls are set per page: metadata merges
+// shallowly, so anything set here would be inherited by every route.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -29,6 +34,7 @@ export const metadata: Metadata = {
     template: "%s — NegiFlow",
   },
   description,
+  applicationName: SITE_NAME,
   keywords: [
     "AI automation for businesses",
     "AI implementation",
@@ -38,12 +44,21 @@ export const metadata: Metadata = {
     "business automation services",
     "AI automation Australia",
   ],
-  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
     title,
-    description:
-      "Practical AI agents and automated workflows, designed around your business and implemented for you.",
-    url: SITE_URL,
+    description: socialDescription,
+    url: "/",
     siteName: SITE_NAME,
     type: "website",
     locale: "en_AU",
@@ -51,9 +66,13 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title,
-    description:
-      "Practical AI agents and automated workflows, designed around your business and implemented for you.",
+    description: socialDescription,
   },
+  formatDetection: { telephone: false, address: false, email: false },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#f7f8fa",
 };
 
 export default function RootLayout({
@@ -63,7 +82,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="en-AU"
       className={`${inter.variable} scroll-pt-20`}
       suppressHydrationWarning
     >

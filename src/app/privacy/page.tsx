@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
-import { LegalPageShell, LegalSection } from "@/components/LegalPageShell";
+import { LegalPageShell, LegalSection, legalPageMetadata } from "@/components/LegalPageShell";
 import { CookiePreferencesTrigger } from "@/components/cookie-consent/CookiePreferencesTrigger";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: "How NegiFlow collects, uses and protects your information.",
-};
+export const metadata: Metadata = legalPageMetadata("/privacy", "Privacy Policy", "How NegiFlow collects, uses and protects your information.");
 
 export default function PrivacyPage() {
   return (

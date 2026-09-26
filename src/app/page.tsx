@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Navigation } from "@/components/Navigation";
 import { Hero } from "@/components/Hero";
 import { ProblemSection } from "@/components/ProblemSection";
@@ -15,6 +16,10 @@ import { FAQS } from "@/lib/faq";
 import { AUTOMATIONS } from "@/lib/offerings";
 import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from "@/lib/site";
 
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
@@ -23,10 +28,29 @@ const structuredData = {
       "@id": `${SITE_URL}/#organization`,
       name: SITE_NAME,
       url: SITE_URL,
-      logo: `${SITE_URL}/brand/logo-dark.png`,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/brand/logo-dark.png`,
+        width: 855,
+        height: 184,
+      },
       email: CONTACT_EMAIL,
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        email: CONTACT_EMAIL,
+        availableLanguage: "English",
+      },
       description:
         "NegiFlow identifies, designs and implements practical AI agents and automated workflows around the way your business actually works.",
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      inLanguage: "en-AU",
+      publisher: { "@id": `${SITE_URL}/#organization` },
     },
     {
       "@type": "Service",

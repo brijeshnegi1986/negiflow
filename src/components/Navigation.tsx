@@ -42,7 +42,7 @@ export function Navigation() {
       <Container className="flex h-16 items-center justify-between lg:h-18">
         <div className="flex items-center gap-x-10">
           <Link href="/#top" className="shrink-0 rounded-lg" onClick={() => setOpen(false)}>
-            <Logomark className="h-7 w-auto sm:h-8" />
+            <Logomark preload className="h-7 w-auto sm:h-8" />
           </Link>
           <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
             {NAV_LINKS.map((link) => (

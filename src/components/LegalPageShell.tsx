@@ -1,7 +1,33 @@
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Navigation } from "./Navigation";
 import { Footer } from "./Footer";
 import { Container } from "./ui/Container";
+
+/**
+ * Metadata for a legal page. Metadata merges shallowly, so a page that sets
+ * openGraph loses the root opengraph-image and would otherwise inherit the
+ * homepage's twitter title — both are restated here.
+ */
+export function legalPageMetadata(path: string, title: string, description: string): Metadata {
+  const fullTitle = `${title} — NegiFlow`;
+  const image = { url: "/opengraph-image", width: 1200, height: 630, alt: "NegiFlow" };
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      title: fullTitle,
+      description,
+      url: path,
+      siteName: "NegiFlow",
+      type: "website",
+      locale: "en_AU",
+      images: [image],
+    },
+    twitter: { card: "summary_large_image", title: fullTitle, description, images: [image] },
+  };
+}
 
 export function LegalPageShell({
   eyebrow,
