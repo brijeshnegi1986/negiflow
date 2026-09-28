@@ -2,13 +2,11 @@ import type { Metadata } from "next";
 import { Navigation } from "@/components/Navigation";
 import { Hero } from "@/components/Hero";
 import { ProblemSection } from "@/components/ProblemSection";
-import { WorkflowExamplesSection } from "@/components/WorkflowExamplesSection";
 import { ProcessSection } from "@/components/ProcessSection";
 import { AutomationsSection } from "@/components/AutomationsSection";
 import { PricingSection } from "@/components/PricingSection";
 import { IntegrationsSection } from "@/components/IntegrationsSection";
 import { WhySection } from "@/components/WhySection";
-import { AudienceSection } from "@/components/AudienceSection";
 import { DiscoverySection } from "@/components/DiscoverySection";
 import { FaqSection } from "@/components/FaqSection";
 import { Footer } from "@/components/Footer";
@@ -104,12 +102,10 @@ export default function Home() {
         <Hero />
         <ProblemSection />
         <AutomationsSection />
-        <WorkflowExamplesSection />
         <ProcessSection />
         <PricingSection />
         <IntegrationsSection />
         <WhySection />
-        <AudienceSection />
         <DiscoverySection />
         <FaqSection />
       </main>

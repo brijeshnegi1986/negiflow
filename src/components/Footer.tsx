@@ -4,10 +4,14 @@ import { Logomark } from "./ui/Logomark";
 import { Button } from "./ui/Button";
 import { CookiePreferencesTrigger } from "./cookie-consent/CookiePreferencesTrigger";
 import { APP_LOGIN_URL, BOOKING_URL, CONTACT_EMAIL } from "@/lib/site";
-import { SERVICES, automationFor } from "@/lib/services";
+import { CATEGORIES, getService, serviceInfo } from "@/lib/services";
+
+// The footer can't list all 17 solutions, so it links each category plus
+// the most-searched ones; /services lists everything.
+const FEATURED = ["ai-receptionist", "ai-email-automation", "invoice-automation", "whatsapp-chatbot"];
 
 const LINKS = [
-  { label: "All services", href: "/services" },
+  { label: "All solutions", href: "/services" },
   { label: "Pricing", href: "/#pricing" },
   { label: "How It Works", href: "/#how-it-works" },
   { label: "About", href: "/#about" },
@@ -38,16 +42,26 @@ export function Footer() {
             </div>
           </div>
 
-          <nav aria-label="Services" className="md:col-span-3">
-            <p className="eyebrow text-ink-3">Services</p>
+          <nav aria-label="Solutions" className="md:col-span-3">
+            <p className="eyebrow text-ink-3">Solutions</p>
             <ul className="mt-4 flex flex-col gap-3">
-              {SERVICES.map((s) => (
-                <li key={s.slug}>
-                  <Link href={`/services/${s.slug}`} className="rounded text-sm text-ink-2 transition-colors hover:text-ink">
-                    {automationFor(s).name}
+              {CATEGORIES.map((c) => (
+                <li key={c.id}>
+                  <Link href={`/services#${c.id}`} className="rounded text-sm text-ink-2 transition-colors hover:text-ink">
+                    {c.label}
                   </Link>
                 </li>
               ))}
+              {FEATURED.map((slug) => {
+                const service = getService(slug)!;
+                return (
+                  <li key={slug}>
+                    <Link href={`/services/${slug}`} className="rounded text-sm text-ink-2 transition-colors hover:text-ink">
+                      {serviceInfo(service).name}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 

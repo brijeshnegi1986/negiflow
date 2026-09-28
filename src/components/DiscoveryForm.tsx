@@ -6,7 +6,7 @@ import { Check } from "./ui/icons";
 import { buttonStyles } from "./ui/Button";
 import { TurnstileWidget, type TurnstileHandle } from "./TurnstileWidget";
 import { FREQUENCY_OPTIONS, TEAM_SIZE_OPTIONS, DISCOVERY_FIELDS } from "@/lib/discovery";
-import { INTEREST_OPTIONS } from "@/lib/offerings";
+import { INTEREST_OPTIONS } from "@/lib/services";
 import { INTEREST_EVENT } from "@/lib/interest";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { cn } from "@/lib/utils";

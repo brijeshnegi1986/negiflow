@@ -11,8 +11,7 @@ import { InterestButton } from "@/components/ui/InterestButton";
 import { Button } from "@/components/ui/Button";
 import { NodeIcon } from "@/components/ui/workflow-icons";
 import { Check } from "@/components/ui/icons";
-import { planName } from "@/lib/offerings";
-import { SERVICES, automationFor, getService } from "@/lib/services";
+import { CATEGORIES, SERVICES, getService, serviceInfo } from "@/lib/services";
 import { breadcrumbList, jsonLd, pageMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 
@@ -34,9 +33,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ServicePage({ params }: Props) {
   const service = getService((await params).slug);
   if (!service) notFound();
-  const automation = automationFor(service);
+  const automation = serviceInfo(service);
   const path = `/services/${service.slug}`;
-  const related = SERVICES.filter((s) => s.slug !== service.slug);
+  const category = CATEGORIES.find((c) => c.id === service.category)!;
+  // Same-category solutions first, then others - four cards, so the section
+  // stays scannable now that there are 17 solutions.
+  const related = [
+    ...SERVICES.filter((s) => s.category === service.category && s.slug !== service.slug),
+    ...SERVICES.filter((s) => s.category !== service.category),
+  ].slice(0, 4);
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -53,7 +58,7 @@ export default async function ServicePage({ params }: Props) {
         areaServed: { "@type": "Country", name: "Australia" },
       },
       breadcrumbList([
-        ["Services", "/services"],
+        ["Solutions", "/services"],
         [automation.name, path],
       ]),
       {
@@ -81,7 +86,9 @@ export default async function ServicePage({ params }: Props) {
               <ol className="flex flex-wrap items-center gap-2 text-sm text-ink-3">
                 <li><Link href="/" className="rounded hover:text-ink">Home</Link></li>
                 <li aria-hidden="true">/</li>
-                <li><Link href="/services" className="rounded hover:text-ink">Services</Link></li>
+                <li><Link href="/services" className="rounded hover:text-ink">Solutions</Link></li>
+                <li aria-hidden="true">/</li>
+                <li><Link href={`/services#${category.id}`} className="rounded hover:text-ink">{category.label}</Link></li>
                 <li aria-hidden="true">/</li>
                 <li aria-current="page" className="text-ink-2">{automation.name}</li>
               </ol>
@@ -113,9 +120,9 @@ export default async function ServicePage({ params }: Props) {
               </div>
 
               <aside className="rounded-2xl border border-line bg-surface p-6 sm:p-7 lg:col-span-5">
-                <p className="text-xs font-semibold text-ink-3">Runs on</p>
+                <p className="text-xs font-semibold text-ink-3">{automation.customBuild ? "Pricing" : "Runs on"}</p>
                 <p className="mt-0.5 text-sm font-semibold text-ink">
-                  {automation.planNote ?? `${planName(automation.plan)} plan and above`}
+                  {automation.planLabel}
                 </p>
                 <p className="mt-5 text-xs font-semibold text-ink">Includes</p>
                 <ul className="mt-3 grid gap-2">
@@ -187,10 +194,10 @@ export default async function ServicePage({ params }: Props) {
 
         <section aria-labelledby="related-title" className="border-t border-line py-20 lg:py-28">
           <Container>
-            <SectionHeading id="related-title" eyebrow="More automations" title="Other work we automate." />
-            <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            <SectionHeading id="related-title" eyebrow="More solutions" title="Other solutions we build." />
+            <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {related.map((s) => {
-                const a = automationFor(s);
+                const a = serviceInfo(s);
                 return (
                   <li key={s.slug}>
                     <Link

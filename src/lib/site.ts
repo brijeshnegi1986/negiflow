@@ -14,7 +14,7 @@ export const HAS_BOOKING_URL = Boolean(configuredBookingUrl);
 export const BOOKING_URL = configuredBookingUrl || DISCOVERY_HREF;
 
 export const NAV_LINKS = [
-  { label: "Solutions", href: "/#automations" },
+  { label: "Solutions", href: "/services" },
   { label: "How It Works", href: "/#how-it-works" },
   { label: "Pricing", href: "/#pricing" },
   { label: "About", href: "/#about" },

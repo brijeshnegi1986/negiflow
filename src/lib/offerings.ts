@@ -198,8 +198,3 @@ export function planName(id: PlanId) {
   return PLANS.find((p) => p.id === id)!.name;
 }
 
-/** Options for the discovery form's "interested in" field. */
-export const INTEREST_OPTIONS = [
-  ...AUTOMATIONS.map((a) => a.name),
-  ...PLANS.map((p) => `${p.name} plan`),
-];

@@ -1,6 +1,6 @@
 import { FAQS } from "@/lib/faq";
-import { PLANS, planName } from "@/lib/offerings";
-import { SERVICES, automationFor } from "@/lib/services";
+import { PLANS } from "@/lib/offerings";
+import { CATEGORIES, serviceInfo, servicesInCategory } from "@/lib/services";
 import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from "@/lib/site";
 
 // /llms.txt (llmstxt.org): a plain-Markdown summary of the site for AI
@@ -11,11 +11,13 @@ import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from "@/lib/site";
 export const dynamic = "force-static";
 
 function body() {
-  const services = SERVICES.map((s) => {
-    const a = automationFor(s);
-    const plan = a.planNote ? `Plan: ${a.planNote}.` : `Runs from the ${planName(a.plan)} plan.`;
-    return `- [${a.name}: ${s.metaTitle}](${SITE_URL}/services/${s.slug}): ${s.metaDescription} ${plan}`;
-  }).join("\n");
+  const services = CATEGORIES.map((c) => {
+    const items = servicesInCategory(c.id).map((s) => {
+      const a = serviceInfo(s);
+      return `- [${a.name}: ${s.metaTitle}](${SITE_URL}/services/${s.slug}): ${s.metaDescription} Pricing: ${a.planLabel}.`;
+    });
+    return `### ${c.label}\n\n${c.description}\n\n${items.join("\n")}`;
+  }).join("\n\n");
 
   const plans = PLANS.map(
     (p) => `- ${p.name}: ${p.monthly}/month, ${p.setup.toLowerCase()}. ${p.description} ${p.example}`,
@@ -25,17 +27,17 @@ function body() {
 
   return `# ${SITE_NAME}
 
-> ${SITE_NAME} is an Australian AI automation agency. We design, implement and monitor practical AI agents and automated workflows for small and growing businesses. The workflows connect to the tools a business already uses, and important decisions stay with its team.
+> ${SITE_NAME} is an Australian AI automation agency. We design, build and monitor practical automations, AI agents and chatbots for small and growing businesses. The workflows connect to the tools a business already uses, and important decisions stay with its team.
 
 NegiFlow does the technical work (workflow analysis, design, integrations, testing and ongoing monitoring), so clients get done-for-you automation rather than a DIY tool. It serves Australia first, and English-speaking clients elsewhere.
 
-## Services
+## Solutions
 
 ${services}
 
 ## Pricing
 
-Every automation runs on one of three monthly plans. Setup is scoped separately.
+Core automations run on one of three monthly plans, with setup scoped separately. AI agents and bots marked as custom builds are scoped and quoted after a discovery call.
 
 ${plans}
 
@@ -46,7 +48,7 @@ ${faqs}
 ## Key pages
 
 - [Home](${SITE_URL}/): overview, pricing, how it works, and the discovery form
-- [All services](${SITE_URL}/services)
+- [All solutions](${SITE_URL}/services)
 - [Privacy policy](${SITE_URL}/privacy)
 - [Terms](${SITE_URL}/terms)
 

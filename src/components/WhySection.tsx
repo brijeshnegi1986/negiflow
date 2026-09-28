@@ -47,6 +47,12 @@ export function WhySection() {
               automation genuinely help, and where they don&rsquo;t.
             </p>
           </Reveal>
+          <Reveal delay={0.14}>
+            <p className="mt-4 max-w-md text-pretty text-base leading-relaxed text-ink-3">
+              Built for startups, growing and established businesses, and teams
+              without an in-house AI team.
+            </p>
+          </Reveal>
         </div>
 
         <RevealGroup className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:col-span-7">

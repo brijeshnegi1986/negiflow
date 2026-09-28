@@ -2,46 +2,11 @@ import { Container } from "./ui/Container";
 import { Reveal, RevealGroup } from "./ui/Reveal";
 import { SectionHeading } from "./ui/SectionHeading";
 import { InterestButton } from "./ui/InterestButton";
+import { Button } from "./ui/Button";
 import { NodeIcon } from "./ui/workflow-icons";
 import { Check } from "./ui/icons";
 import { PLANS, type Plan } from "@/lib/offerings";
 import { cn } from "@/lib/utils";
-
-function CostLegend() {
-  return (
-    <div className="grid overflow-hidden rounded-2xl border border-line bg-surface sm:grid-cols-[1fr_auto_1fr]">
-      <div className="flex gap-4 p-5 sm:p-6">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-amber-tint text-sm font-bold text-amber-ink">
-          1
-        </span>
-        <div>
-          <p className="text-xs font-semibold text-amber-ink">
-            One-time implementation
-          </p>
-          <p className="mt-1.5 text-pretty text-[0.9375rem] leading-relaxed text-ink">
-            NegiFlow designs, configures, integrates and launches the automation.
-          </p>
-        </div>
-      </div>
-      <div aria-hidden="true" className="flex items-center justify-center border-y border-line py-2 text-ink-4 sm:border-x sm:border-y-0 sm:px-4 sm:py-0">
-        <span className="rotate-90 text-lg sm:rotate-0">→</span>
-      </div>
-      <div className="flex gap-4 p-5 sm:p-6">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-blue-tint text-sm font-bold text-blue-ink">
-          2
-        </span>
-        <div>
-          <p className="text-xs font-semibold text-blue-ink">
-            Monthly subscription
-          </p>
-          <p className="mt-1.5 text-pretty text-[0.9375rem] leading-relaxed text-ink">
-            NegiFlow keeps the automation running, monitored and maintained.
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 function PlanCard({ plan }: { plan: Plan }) {
   return (
@@ -115,20 +80,15 @@ export function PricingSection() {
           title="Simple pricing. Practical automation."
           intro={
             <p>
-              Every business is different, so implementation is scoped
-              separately. Your monthly subscription covers the automation
-              service, monitoring, support and ongoing optimisation.
+              Two parts: a one-time setup, scoped to your workflow, then a
+              monthly plan that covers the service, monitoring, support and
+              ongoing optimisation.
             </p>
           }
         />
 
-        <Reveal delay={0.1} className="mt-12">
-          <CostLegend />
-        </Reveal>
-
-        <p className="mt-10 text-base leading-relaxed text-ink-2">
-          Choose a plan by how many automations you need. Every service above
-          runs on one of these plans.
+        <p className="mt-12 text-base leading-relaxed text-ink-2">
+          Choose a plan by how many automations you need.
         </p>
 
         <RevealGroup className="mt-5 grid gap-5 lg:grid-cols-3" stagger={0.08}>
@@ -156,13 +116,16 @@ export function PricingSection() {
                 <NodeIcon id="bulb" active className="size-5" />
               </span>
               <p className="text-pretty text-[0.9375rem] leading-relaxed text-ink">
-                <strong className="font-semibold">Need something different?</strong>{" "}
-                <span className="text-ink-2">We can build a custom workflow around your business.</span>
+                <strong className="font-semibold">Need an AI agent or chatbot?</strong>{" "}
+                <span className="text-ink-2">
+                  An AI receptionist, sales or support agent, or a WhatsApp bot is a custom build, scoped and
+                  quoted after a discovery call.
+                </span>
               </p>
             </div>
-            <InterestButton interest="Custom AI Agent" variant="secondary" className="shrink-0">
-              Discuss Your Workflow
-            </InterestButton>
+            <Button href="/services#agent" variant="secondary" className="shrink-0">
+              See AI Agents and Bots
+            </Button>
           </div>
         </Reveal>
       </Container>
