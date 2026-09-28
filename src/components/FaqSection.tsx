@@ -5,7 +5,14 @@ import { ChevronDown } from "./ui/icons";
 import { FAQS } from "@/lib/faq";
 import { CONTACT_EMAIL } from "@/lib/site";
 
-export function FaqSection() {
+export function FaqSection({
+  items = FAQS,
+  title = "Questions, answered.",
+}: {
+  /** Pass the same array to the page's FAQPage structured data. */
+  items?: { q: string; a: string }[];
+  title?: string;
+} = {}) {
   return (
     <section id="faq" aria-labelledby="faq-title" className="scroll-mt-24 border-t border-line py-20 lg:py-28">
       <Container className="grid gap-12 lg:grid-cols-12 lg:gap-12">
@@ -13,7 +20,7 @@ export function FaqSection() {
           <SectionHeading
             id="faq-title"
             eyebrow="FAQ"
-            title="Questions, answered."
+            title={title}
             intro={
               <p className="text-base">
                 Something else on your mind? Email{" "}
@@ -31,7 +38,7 @@ export function FaqSection() {
 
         <Reveal delay={0.1} className="lg:col-span-8">
           <div className="divide-y divide-line border-y border-line">
-            {FAQS.map((item) => (
+            {items.map((item) => (
               <details key={item.q} className="group">
                 <summary className="flex cursor-pointer items-center justify-between gap-6 py-5 text-left text-base font-semibold text-ink transition-colors hover:text-blue-ink sm:text-lg">
                   {item.q}

@@ -4,9 +4,10 @@ import { Logomark } from "./ui/Logomark";
 import { Button } from "./ui/Button";
 import { CookiePreferencesTrigger } from "./cookie-consent/CookiePreferencesTrigger";
 import { APP_LOGIN_URL, BOOKING_URL, CONTACT_EMAIL } from "@/lib/site";
+import { SERVICES, automationFor } from "@/lib/services";
 
 const LINKS = [
-  { label: "Solutions", href: "/#automations" },
+  { label: "All services", href: "/services" },
   { label: "Pricing", href: "/#pricing" },
   { label: "How It Works", href: "/#how-it-works" },
   { label: "About", href: "/#about" },
@@ -25,7 +26,7 @@ export function Footer() {
     <footer className="on-dark bg-navy text-ink">
       <Container className="py-14 lg:py-16">
         <div className="grid gap-10 md:grid-cols-12">
-          <div className="md:col-span-6">
+          <div className="md:col-span-4">
             <Logomark variant="light" className="h-8 w-auto" />
             <p className="mt-5 max-w-sm text-pretty text-lg font-semibold leading-snug">
               Practical AI implementation for real businesses.
@@ -37,7 +38,20 @@ export function Footer() {
             </div>
           </div>
 
-          <nav aria-label="Footer" className="md:col-span-3">
+          <nav aria-label="Services" className="md:col-span-3">
+            <p className="eyebrow text-ink-3">Services</p>
+            <ul className="mt-4 flex flex-col gap-3">
+              {SERVICES.map((s) => (
+                <li key={s.slug}>
+                  <Link href={`/services/${s.slug}`} className="rounded text-sm text-ink-2 transition-colors hover:text-ink">
+                    {automationFor(s).name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="Footer" className="md:col-span-2">
             <p className="eyebrow text-ink-3">NegiFlow</p>
             <ul className="mt-4 flex flex-col gap-3">
               {LINKS.map((link) => (

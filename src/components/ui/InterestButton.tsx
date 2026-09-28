@@ -16,8 +16,11 @@ export function InterestButton({
   variant = "primary",
   size = "md",
   className,
+  href = DISCOVERY_FORM_HREF,
 }: {
   interest: string;
+  /** Defaults to the homepage form; pages with their own form pass "#discovery-form". */
+  href?: string;
   children: string;
   variant?: ButtonVariant;
   size?: ButtonSize;
@@ -25,7 +28,7 @@ export function InterestButton({
 }) {
   return (
     <Link
-      href={DISCOVERY_FORM_HREF}
+      href={href}
       onClick={() => announceInterest(interest)}
       className={buttonStyles({ variant, size, className })}
       aria-label={`${children} — ${interest}`}

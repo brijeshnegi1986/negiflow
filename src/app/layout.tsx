@@ -18,10 +18,10 @@ const inter = Inter({
   display: "swap",
 });
 
-const title = "NegiFlow — AI Automation & Implementation for Businesses";
+const title = "AI Automation Agency in Australia — NegiFlow";
 // Kept under ~160 characters so Google shows it without truncation.
 const description =
-  "NegiFlow designs and implements practical AI agents and automated workflows for businesses — integrated with your existing tools, set up and monitored for you.";
+  "NegiFlow is an Australian AI automation agency. We design, implement and monitor practical AI agents and workflows that work with the tools you already use.";
 const socialDescription =
   "Practical AI agents and automated workflows, designed around your business and implemented for you.";
 
@@ -36,6 +36,7 @@ export const metadata: Metadata = {
   description,
   applicationName: SITE_NAME,
   keywords: [
+    "AI automation agency",
     "AI automation for businesses",
     "AI implementation",
     "business process automation",

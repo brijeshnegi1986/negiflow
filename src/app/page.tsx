@@ -15,6 +15,8 @@ import { Footer } from "@/components/Footer";
 import { FAQS } from "@/lib/faq";
 import { AUTOMATIONS } from "@/lib/offerings";
 import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from "@/lib/site";
+import { servicePath } from "@/lib/services";
+import { jsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -57,12 +59,18 @@ const structuredData = {
       name: "AI automation and implementation for businesses",
       provider: { "@id": `${SITE_URL}/#organization` },
       serviceType: "Business process automation",
+      areaServed: { "@type": "Country", name: "Australia" },
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Automation services",
         itemListElement: AUTOMATIONS.map((a) => ({
           "@type": "Offer",
-          itemOffered: { "@type": "Service", name: a.name, description: a.summary },
+          itemOffered: {
+            "@type": "Service",
+            name: a.name,
+            description: a.summary,
+            url: `${SITE_URL}${servicePath(a.id)}`,
+          },
         })),
       },
     },
@@ -88,7 +96,7 @@ export default function Home() {
       </a>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={jsonLd(structuredData)}
       />
       <Navigation />
       <main id="main">

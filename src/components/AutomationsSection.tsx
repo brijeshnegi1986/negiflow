@@ -6,10 +6,12 @@ import { InterestButton } from "./ui/InterestButton";
 import { NodeIcon } from "./ui/workflow-icons";
 import { Check } from "./ui/icons";
 import { AUTOMATIONS, planName, type Automation } from "@/lib/offerings";
+import { servicePath } from "@/lib/services";
 import { cn } from "@/lib/utils";
 
 function AutomationCard({ item }: { item: Automation }) {
   const custom = item.id === "custom-ai-agent";
+  const detailsHref = servicePath(item.id);
   return (
     <article
       aria-labelledby={`${item.id}-name`}
@@ -32,7 +34,13 @@ function AutomationCard({ item }: { item: Automation }) {
       </div>
 
       <h3 id={`${item.id}-name`} className="mt-5 text-xl font-semibold text-ink">
-        {item.name}
+        {detailsHref ? (
+          <Link href={detailsHref} className="rounded underline decoration-transparent underline-offset-4 transition-colors hover:decoration-current">
+            {item.name}
+          </Link>
+        ) : (
+          item.name
+        )}
       </h3>
       <p className="mt-2 text-pretty text-[0.9375rem] leading-relaxed text-ink-2">{item.summary}</p>
 
@@ -77,6 +85,15 @@ function AutomationCard({ item }: { item: Automation }) {
           ))}
         </ul>
       </div>
+
+      {detailsHref && (
+        <Link
+          href={detailsHref}
+          className="mt-6 rounded text-sm font-medium text-blue-ink underline decoration-blue/30 underline-offset-4 transition-colors hover:decoration-blue"
+        >
+          How the {item.name} works
+        </Link>
+      )}
 
       <InterestButton
         interest={item.name}

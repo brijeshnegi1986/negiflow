@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { LegalPageShell, LegalSection, legalPageMetadata } from "@/components/LegalPageShell";
+import { LegalPageShell, LegalSection } from "@/components/LegalPageShell";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = legalPageMetadata("/terms", "Terms of Use", "The terms that govern use of the NegiFlow website.");
+export const metadata: Metadata = pageMetadata("/terms", "Terms of Use", "The terms that govern use of the NegiFlow website.");
 
 export default function TermsPage() {
   return (

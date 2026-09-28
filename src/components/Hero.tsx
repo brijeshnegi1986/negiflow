@@ -10,7 +10,7 @@ export function Hero() {
       <Container>
         <p className="eyebrow inline-flex items-center gap-2 text-ink-3">
           <span aria-hidden="true" className="size-1.5 rounded-full bg-amber" />
-          AI implementation and automation partner
+          Australian AI automation agency
         </p>
 
         {/* The headline is the page's one oversized element: Inter at its
