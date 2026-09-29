@@ -7,7 +7,7 @@ import { CONTACT_EMAIL } from "@/lib/site";
 
 export function FaqSection({
   items = FAQS,
-  title = "Questions, answered.",
+  title = "Common questions.",
 }: {
   /** Pass the same array to the page's FAQPage structured data. */
   items?: { q: string; a: string }[];

@@ -25,7 +25,7 @@ export function Hero() {
         <div className="mt-10 grid gap-8 lg:mt-12 lg:grid-cols-12 lg:items-end lg:gap-12">
           <p className="max-w-xl text-pretty text-lg leading-relaxed text-ink-2 sm:text-xl lg:col-span-6">
             NegiFlow designs and implements practical AI agents and automated
-            workflows around the way your business actually works.
+            workflows around the way your business already runs.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row lg:col-span-6 lg:justify-end">
             <Button href="#automations" size="lg">
@@ -50,11 +50,10 @@ export function Hero() {
           <div className="relative grid gap-10 p-4 pt-8 sm:p-10 lg:grid-cols-12 lg:items-center lg:gap-12 lg:p-14">
             <div className="min-w-0 lg:col-span-5">
               <p className="text-balance text-3xl leading-[1.1] font-semibold tracking-[-0.03em] text-ink sm:text-4xl">
-                No AI for the sake of AI.
+                Automation connected to the tools you already use.
               </p>
               <p className="mt-4 max-w-sm text-pretty text-lg leading-relaxed text-ink-2">
-                Just practical automation that saves your team time, connected
-                to the tools you already use.
+                We only bring in AI where it saves your team time.
               </p>
               <ul aria-label="Works with tools such as" className="mt-8 flex items-center gap-2">
                 {(

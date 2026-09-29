@@ -120,19 +120,18 @@ export function ProblemSection() {
           <SectionHeading
             id="problem-title"
             eyebrow="The problem"
-            title="Your business already has a workflow. We make it work smarter."
+            title="Your business already has a workflow. We automate the repetitive parts."
             intro={
               <>
                 <p>
-                  Most businesses have repetitive work hiding inside everyday
-                  operations — reading emails, copying information, updating
+                  Most businesses have repetitive work buried in everyday
+                  operations: reading emails, copying information, updating
                   spreadsheets, checking calendars, sending follow-ups and
                   creating reports.
                 </p>
                 <p>
-                  NegiFlow finds those repetitive processes and determines where
-                  AI and automation can safely take the work off your
-                  team&rsquo;s plate.
+                  NegiFlow finds those tasks and works out which ones AI and
+                  automation can safely take off your team&rsquo;s plate.
                 </p>
               </>
             }

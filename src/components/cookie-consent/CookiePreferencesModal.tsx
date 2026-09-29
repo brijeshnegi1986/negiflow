@@ -181,9 +181,8 @@ export function CookiePreferencesModal() {
                   <h3 className="text-sm font-semibold text-ink">Analytics</h3>
                   <p className="mt-1 text-pretty text-sm leading-relaxed text-ink-2">
                     We use Vercel Analytics to understand which pages are useful and improve the
-                    site. It doesn&rsquo;t use cookies or store anything in your browser, and it
-                    doesn&rsquo;t collect personal information — but we still ask before enabling
-                    it.
+                    site. It doesn&rsquo;t use cookies, store anything in your browser or collect
+                    personal information, but we still ask before turning it on.
                   </p>
                 </div>
                 <Switch

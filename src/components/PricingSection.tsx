@@ -77,12 +77,12 @@ export function PricingSection() {
           id="pricing-title"
           split
           eyebrow="Pricing"
-          title="Simple pricing. Practical automation."
+          title="One setup fee, then a monthly plan."
           intro={
             <p>
-              Two parts: a one-time setup, scoped to your workflow, then a
-              monthly plan that covers the service, monitoring, support and
-              ongoing optimisation.
+              Setup is a one-time cost scoped to your workflow. The monthly
+              plan covers the service, monitoring, support and ongoing
+              optimisation.
             </p>
           }
         />

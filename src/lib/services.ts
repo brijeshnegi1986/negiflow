@@ -160,11 +160,11 @@ const CORE_SERVICES: CoreService[] = [
     category: "automation",
     metaTitle: "AI Review Management & Analysis",
     metaDescription:
-      "Turn customer reviews into business intelligence. Reviews are collected, categorised and analysed for sentiment and recurring issues, then reported.",
+      "Find out what your customer reviews have in common. Reviews are collected, categorised and analysed for sentiment and recurring issues, then reported.",
     eyebrow: "Review Intelligence",
     h1: "Review management that tells you what customers keep saying.",
     intro:
-      "Review Intelligence collects your customer reviews in one place, sorts them by theme and sentiment, and highlights recurring issues. You get a clear summary of what to fix and what's working, without reading every review yourself.",
+      "Review Intelligence collects your customer reviews in one place, sorts them by theme and sentiment, and flags recurring issues. You get a clear summary of what to fix and what's working, without reading every review yourself.",
     problemTitle: "Why reviews go unused",
     problems: [
       "Reviews are spread across platforms and nobody reads them all.",
@@ -267,14 +267,14 @@ const CUSTOM_SOLUTIONS: CustomSolution[] = [
     metaDescription:
       "Automated lead follow-up that replies to new enquiries fast, sends timely reminders and keeps every lead warm until they're ready to talk to your team.",
     eyebrow: "Lead Follow-up",
-    h1: "Lead follow-up that happens every time, not when someone remembers.",
+    h1: "Lead follow-up that goes out every time, without anyone having to remember.",
     intro:
       "Most leads go cold because nobody follows up in time. NegiFlow builds an automated follow-up workflow that responds to new enquiries quickly, sends the right reminders on a schedule, and stops as soon as the lead replies, so your team can take over the conversation.",
     problemTitle: "Where leads slip away",
     problems: [
       "New enquiries wait hours or days for a first reply.",
       "Follow-up depends on someone remembering to send it.",
-      "Leads that don't reply straight away are quietly forgotten.",
+      "Leads that don't reply straight away get forgotten.",
       "Nobody can see which leads were contacted, or when.",
     ],
     steps: [

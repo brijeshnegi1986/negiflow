@@ -3,8 +3,8 @@ import { Reveal, RevealGroup } from "./ui/Reveal";
 import { NodeIcon, type NodeIconId } from "./ui/workflow-icons";
 
 const PRINCIPLES: { title: string; description: string; icon: NodeIconId }[] = [
-  { title: "Practical", description: "We automate work where it actually creates value.", icon: "check" },
-  { title: "Human-aware", description: "Important decisions can remain with your team.", icon: "person" },
+  { title: "Practical", description: "We only automate work where it pays off.", icon: "check" },
+  { title: "Human-aware", description: "Important decisions stay with your team if you want them to.", icon: "person" },
   {
     title: "Built around your business",
     description: "We adapt the workflow to the way you already operate.",
@@ -37,20 +37,20 @@ export function WhySection() {
               id="about-title"
               className="mt-4 text-balance text-[2.25rem] leading-[1.05] font-semibold tracking-[-0.03em] sm:text-5xl lg:text-[3.5rem]"
             >
-              Start with the business problem, not the technology.
+              We start with the business problem, then pick the technology.
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-md text-pretty text-lg leading-relaxed text-ink-2">
-              We don&rsquo;t just recommend AI. We implement it. NegiFlow looks
-              at how your business works first, then decides where AI and
-              automation genuinely help, and where they don&rsquo;t.
+              NegiFlow looks at how your business works, decides where AI and
+              automation help and where they don&rsquo;t, and then builds it
+              for you.
             </p>
           </Reveal>
           <Reveal delay={0.14}>
             <p className="mt-4 max-w-md text-pretty text-base leading-relaxed text-ink-3">
-              Built for startups, growing and established businesses, and teams
-              without an in-house AI team.
+              Built for businesses of any size that don&rsquo;t have an in-house
+              AI team.
             </p>
           </Reveal>
         </div>

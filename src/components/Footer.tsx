@@ -33,7 +33,7 @@ export function Footer() {
           <div className="md:col-span-4">
             <Logomark variant="light" className="h-8 w-auto" />
             <p className="mt-5 max-w-sm text-pretty text-lg font-semibold leading-snug">
-              Practical AI implementation for real businesses.
+              Practical AI automation, built and run for you.
             </p>
             <div className="mt-6">
               <Button href={BOOKING_URL} size="md">

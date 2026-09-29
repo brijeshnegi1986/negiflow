@@ -88,7 +88,7 @@ export const AUTOMATIONS: Automation[] = [
     id: "review-intelligence",
     name: "Review Intelligence",
     plan: "starter",
-    summary: "Turns customer reviews into useful business intelligence.",
+    summary: "Shows what your customer reviews keep saying, good and bad.",
     includes: [
       "Review collection",
       "Categorisation",
@@ -105,7 +105,7 @@ export const AUTOMATIONS: Automation[] = [
     name: "Custom AI Agent",
     plan: "growth",
     planNote: "Growth or Scale, scoped to your workflow",
-    summary: "A custom AI-powered workflow designed around a specific business process.",
+    summary: "An AI agent built for one specific process in your business.",
     includes: [
       "Workflow analysis",
       "AI agent design",

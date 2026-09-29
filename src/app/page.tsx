@@ -42,7 +42,7 @@ const structuredData = {
         availableLanguage: "English",
       },
       description:
-        "NegiFlow identifies, designs and implements practical AI agents and automated workflows around the way your business actually works.",
+        "NegiFlow identifies, designs and implements practical AI agents and automated workflows around the way your business already runs.",
     },
     {
       "@type": "WebSite",

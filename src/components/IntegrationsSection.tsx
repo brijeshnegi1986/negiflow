@@ -24,8 +24,8 @@ export function IntegrationsSection() {
             title="Works with the tools you already use."
             intro={
               <p>
-                Connect your existing tools. Automate the work between them. No
-                need to replace the software your team already knows.
+                We automate the work that moves between your existing tools, so
+                your team keeps the software it already knows.
               </p>
             }
           />

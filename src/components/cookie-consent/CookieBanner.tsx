@@ -25,8 +25,8 @@ export function CookieBanner() {
                 <h2 className="font-display text-lg font-bold text-ink">We use cookies</h2>
                 <p className="mt-1.5 text-pretty text-sm leading-relaxed text-ink-2">
                   We use essential cookies to keep NegiFlow secure and working. With your
-                  permission, we may use optional cookies to understand how our website is used
-                  and improve your experience.
+                  permission, we may use optional cookies to see how our website is used and
+                  improve it.
                 </p>
               </div>
 
