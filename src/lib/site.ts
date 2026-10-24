@@ -1,7 +1,7 @@
 export const SITE_URL = "https://negiflow.com";
 export const SITE_NAME = "NegiFlow";
 export const CONTACT_EMAIL = "hello@negiflow.com";
-export const APP_LOGIN_URL = "https://app.negiflow.com/login";
+export const APP_LOGIN_URL = "https://console.negiflow.com/login";
 
 export const DISCOVERY_HREF = "/#discovery";
 export const DISCOVERY_FORM_HREF = "/#discovery-form";

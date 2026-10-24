@@ -10,7 +10,7 @@ export default function PrivacyPage() {
     <LegalPageShell
       eyebrow="Legal"
       title="Privacy Policy"
-      lastUpdated="29 September 2026"
+      lastUpdated="25 October 2026"
     >
       <LegalSection title="The short version">
         <p>
@@ -18,7 +18,7 @@ export default function PrivacyPage() {
           a data-processing operation to match. This policy covers two
           things: this website (negiflow.com), which collects the minimum
           needed to respond to the people who get in touch, and the NegiFlow
-          app (app.negiflow.com), which clients connect to their Google
+          app (console.negiflow.com), which clients connect to their Google
           account so we can run their automations.
         </p>
         <p>
