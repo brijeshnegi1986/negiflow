@@ -58,6 +58,48 @@ const CONTROL = [
   },
 ];
 
+/* Each line below points at something shipped: brand voice, a version per
+ * channel, approval, the claim check, the calendar, brands on paid plans.
+ * Nothing here is an outcome claim, because none of them are measured. */
+const AUDIENCES = [
+  {
+    who: "Creators",
+    line: "You are the brand, so it has to sound like you.",
+    points: [
+      "It writes from the way you describe yourself and what you post about.",
+      "One idea comes back as a post for each channel, sized for each one.",
+      "You read every post before it goes out.",
+    ],
+  },
+  {
+    who: "Content publishers",
+    line: "A lot going out, and all of it somewhere you can see.",
+    points: [
+      "The calendar holds the week, so you can see what's queued and move it.",
+      "Separate brands on the paid plans, each with its own voice and channels.",
+      "Anything half-written stays in review until you're happy with it.",
+    ],
+  },
+  {
+    who: "Marketing",
+    line: "Nothing reaches a feed without someone signing it off.",
+    points: [
+      "Claims your brand details don't support are flagged before approval.",
+      "Every post waits for a person; there is no unattended mode.",
+      "One login per account today, so sign-off happens in one place.",
+    ],
+  },
+  {
+    who: "Small business owners",
+    line: "No marketing team, and the posting keeps slipping.",
+    points: [
+      "Describe the business once, and it writes from that every time.",
+      "A sentence is enough to get a draft back.",
+      "The free plan needs no card, so you can see what it writes before you pay.",
+    ],
+  },
+];
+
 const PRINCIPLES = [
   "You approve everything before it goes anywhere.",
   "It writes in your voice, not a generic one.",
@@ -224,6 +266,50 @@ export default function Home() {
                 </Reveal>
               ))}
             </ol>
+          </Container>
+        </section>
+
+        {/* Who it's for */}
+        <section
+          id="who-its-for"
+          aria-labelledby="audiences-title"
+          className="scroll-mt-24 border-t border-line py-24 lg:py-32"
+        >
+          <Container>
+            <SectionHeading
+              id="audiences-title"
+              eyebrow="Who it's for"
+              title="Who gets the most out of it."
+              intro={
+                <p>Posting steadily takes more time than anyone plans for.</p>
+              }
+              split
+            />
+            <ul className="mt-16 grid gap-6 md:grid-cols-2">
+              {AUDIENCES.map((audience, i) => (
+                <Rise key={audience.who} as="li" delay={i * 0.06}>
+                  <div className="glass h-full rounded-2xl border border-white/10 p-7 transition-colors duration-300 hover:border-white/20 lg:p-8">
+                    <h3 className="text-xl font-semibold text-ink">{audience.who}</h3>
+                    <p className="mt-2 text-pretty leading-relaxed text-ink-2">{audience.line}</p>
+                    <ul className="mt-6 space-y-3">
+                      {audience.points.map((point) => (
+                        <li key={point} className="flex items-start gap-3">
+                          <span
+                            aria-hidden="true"
+                            className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-action/15 text-action-ink"
+                          >
+                            <Check className="size-3.5" />
+                          </span>
+                          <span className="text-pretty text-sm leading-relaxed text-ink-2">
+                            {point}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </Rise>
+              ))}
+            </ul>
           </Container>
         </section>
 
