@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { DiscoverySection } from "@/components/DiscoverySection";
+import { FaqSection } from "@/components/FaqSection";
 import { Container } from "@/components/ui/Container";
 import { NodeIcon } from "@/components/ui/workflow-icons";
 import { ArrowRight } from "@/components/ui/icons";
@@ -119,16 +120,15 @@ export default function ServicesPage() {
         <section className="border-t border-line py-12">
           <Container>
             <p className="text-pretty text-base leading-relaxed text-ink-3">
-              Core automations run on one of three plans; see{" "}
-              <Link href="/#pricing" className="font-medium text-action-ink underline decoration-action/30 underline-offset-4 hover:decoration-action">
-                pricing
-              </Link>
-              . Custom builds are scoped and quoted after a discovery call. Not sure what fits? Describe the
-              work below and we&rsquo;ll recommend something.
+              Automation work is scoped and quoted one job at a time, after a discovery call, because
+              what it takes depends on the tools you already run and how the work moves through them.
+              Not sure what fits? Describe the work below and we&rsquo;ll tell you what we&rsquo;d
+              suggest.
             </p>
           </Container>
         </section>
 
+        <FaqSection />
         <DiscoverySection />
       </main>
       <Footer />

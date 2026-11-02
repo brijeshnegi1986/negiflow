@@ -13,10 +13,10 @@ const configuredBookingUrl = process.env.NEXT_PUBLIC_BOOKING_URL?.trim();
 export const HAS_BOOKING_URL = Boolean(configuredBookingUrl);
 export const BOOKING_URL = configuredBookingUrl || DISCOVERY_HREF;
 
+// Custom automation ("Solutions") is a secondary line and lives in the
+// footer and the About band, not the header (strategy doc, D1).
 export const NAV_LINKS = [
   { label: "Automated Social Post", href: "/automated-social-posts" },
-  { label: "Solutions", href: "/services" },
-  { label: "How It Works", href: "/#how-it-works" },
   { label: "Pricing", href: "/#pricing" },
   { label: "About", href: "/#about" },
 ];
