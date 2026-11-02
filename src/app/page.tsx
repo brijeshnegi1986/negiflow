@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { Container } from "@/components/ui/Container";
@@ -137,6 +138,27 @@ export default function Home() {
               </Button>
             </div>
             <p className="mt-4 text-sm text-ink-3">Free plan. No card needed.</p>
+
+            {/* The product's own review screen, not a mock-up of one. It
+                carries the whole idea in a single frame: a draft, the claim
+                check that ran against the brand, and the approve button that
+                is the only way it goes anywhere. */}
+            <figure className="mt-14 lg:mt-16">
+              <div className="overflow-hidden rounded-2xl border border-navy/15 shadow-[0_40px_80px_-48px_rgba(15,23,43,0.6)]">
+                <Image
+                  src="/product/post-in-review.png"
+                  alt="The NegiFlow posts board. Two posts sit in a To review column, one open beside it showing the full LinkedIn draft written as Harbour Lane Bakery, with Reject and Approve buttons at the bottom."
+                  width={1280}
+                  height={900}
+                  priority
+                  sizes="(min-width: 1024px) 1024px, 100vw"
+                  className="h-auto w-full"
+                />
+              </div>
+              <figcaption className="mt-4 text-sm text-ink-3">
+                Example. Posts waiting to be read, and the one open for approval.
+              </figcaption>
+            </figure>
           </Container>
         </section>
 

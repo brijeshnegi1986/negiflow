@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { Container } from "@/components/ui/Container";
@@ -168,6 +169,23 @@ export default function AutomatedSocialPostsPage() {
                 </Reveal>
               ))}
             </ol>
+
+            {/* Step one, shown in the product rather than described. */}
+            <figure className="mt-16">
+              <div className="overflow-hidden rounded-2xl border border-navy/15 shadow-[0_40px_80px_-48px_rgba(15,23,43,0.6)]">
+                <Image
+                  src="/product/brand-voice.png"
+                  alt="Setting a brand up in NegiFlow: who is speaking, the name the posts are written as, the role, and a sentence describing the business, with a panel beside it showing who the posts are written for."
+                  width={1280}
+                  height={900}
+                  sizes="(min-width: 1024px) 1024px, 100vw"
+                  className="h-auto w-full"
+                />
+              </div>
+              <figcaption className="mt-4 text-sm text-ink-3">
+                Example. Setting up the brand the posts are written as.
+              </figcaption>
+            </figure>
           </Container>
         </section>
 
