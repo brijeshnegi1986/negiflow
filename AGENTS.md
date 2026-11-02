@@ -6,7 +6,7 @@ This repository contains the NegiFlow marketing website.
 
 NegiFlow makes AI products for small businesses. The AI does the busywork; the customer makes the calls.
 
-Its first product is **NegiFlow Clockwork**: it writes social posts in a business's own voice, waits for approval, then publishes them to LinkedIn, Facebook and Instagram.
+Its first product is **NegiFlow Automated Social Post**: it writes social posts in a business's own voice, waits for approval, then publishes them to LinkedIn, Facebook and Instagram.
 
 Custom automation work continues as a secondary line. It is not what the website leads with.
 
@@ -80,7 +80,7 @@ Do not turn the NegiFlow website into a personal portfolio.
 
 ## 4. Target Customers
 
-Clockwork is for **small businesses that have to post on social media and have no marketing team.** Typically:
+Automated Social Post is for **small businesses that have to post on social media and have no marketing team.** Typically:
 
 * Owner-operators and sole traders
 * Small service businesses: trades, clinics, cafés, studios, small agencies
@@ -99,7 +99,7 @@ Copy should explain AI concepts in plain business language, and must never assum
 
 The website should answer quickly:
 
-1. What does Clockwork do?
+1. What does Automated Social Post do?
 2. Who is it for?
 3. What does it cost, and is there a free plan?
 4. What happens automatically, and what stays with me?
@@ -107,7 +107,7 @@ The website should answer quickly:
 6. How do I start?
 7. Who is NegiFlow, and what do they stand for? Lower down the page, never in the hero.
 
-The name "Clockwork" always appears with a descriptor on first mention, in page titles and in metadata, for example "NegiFlow Clockwork — AI social posts for small businesses". A distinctive name cannot carry comprehension or search on its own.
+Product names are descriptive, never invented. NegiFlow is the brand and the product, and each product under it is named for what it automates. Write "NegiFlow Automated Social Post" on first mention, in page titles and in metadata, then "Automated Social Post" after that. Do not coin a brand name for a future product.
 
 Use one term per thing: brand (not profile), channel (not account), AI post (as the plans define it).
 
@@ -130,9 +130,9 @@ Prefer concrete explanations of what the automation actually does.
 
 ### The product catalogue
 
-One product: **NegiFlow Clockwork.**
+One product: **NegiFlow Automated Social Post.**
 
-Market only what has shipped. For Clockwork that currently means brands and brand voice, AI and manual post creation, a version per channel, tone and length options, claim and safety checks, review and approval, image upload with per-channel cropping, the calendar, automatic publishing on Facebook and Instagram, reminder publishing on LinkedIn, retries, connection-expiry warnings, multiple brands on paid plans, and bring-your-own AI key on paid plans.
+Market only what has shipped. For Automated Social Post that currently means brands and brand voice, AI and manual post creation, a version per channel, tone and length options, claim and safety checks, review and approval, image upload with per-channel cropping, the calendar, automatic publishing on Facebook and Instagram, reminder publishing on LinkedIn, retries, connection-expiry warnings, multiple brands on paid plans, and bring-your-own AI key on paid plans.
 
 Do not market any of the following, because they are not available: Threads, Pinterest, Google Business Profile, LinkedIn Company Pages, personal Facebook profiles, team members, or Team and Organisation plans.
 
@@ -144,7 +144,7 @@ Do not market any of the following, because they are not available: Threads, Pin
 | `beta` | Product page with a Beta badge; homepage tile optional | State who can use it and what is missing |
 | `announced` | A launch page or post only. Never in navigation, never as a homepage tile | Only once a launch window is committed. Describe the problem, not the features |
 
-There are no "coming soon" tiles without a committed launch window. This applies to unreleased channels inside Clockwork as much as to whole products.
+There are no "coming soon" tiles without a committed launch window. This applies to unreleased channels inside Automated Social Post as much as to whole products.
 
 Describing a product, feature, channel or plan that does not exist is the most serious content error possible in this repository.
 
@@ -168,7 +168,7 @@ That work includes practical business automation such as:
 
 These are examples, not a fixed service catalogue.
 
-The Content Engine service is retired. It sold the same capability as Clockwork at roughly eighteen times the price. `/services/ai-content-automation` redirects to the Clockwork page.
+The Content Engine service is retired. It sold the same capability as Automated Social Post at roughly eighteen times the price. `/services/ai-content-automation` redirects to the Automated Social Post page.
 
 Do not invent services, integrations, capabilities, client results, or guarantees.
 
@@ -275,7 +275,7 @@ When privacy requirements are unclear, flag them rather than making assumptions.
 
 Pricing is an important part of the NegiFlow website.
 
-**Clockwork prices are never typed into this repository.** The website reads plan data from the platform, so the site and the app cannot disagree. A hard-coded plan price is a bug, not a shortcut.
+**Automated Social Post prices are never typed into this repository.** The website reads plan data from the platform, so the site and the app cannot disagree. A hard-coded plan price is a bug, not a shortcut.
 
 Where pricing is displayed:
 
@@ -287,7 +287,7 @@ Where pricing is displayed:
 * Do not hide material recurring costs.
 * Do not describe a service as free when ongoing infrastructure or API costs exist.
 
-Custom automation is **scoped and quoted**. Do not publish setup fees or monthly plan prices for it. The old published agency plan names clashed with Clockwork plan names, which is how "Growth" came to mean two different prices. That must not happen again.
+Custom automation is **scoped and quoted**. Do not publish setup fees or monthly plan prices for it. The old published agency plan names clashed with Automated Social Post plan names, which is how "Growth" came to mean two different prices. That must not happen again.
 
 Pricing should be easy for a non-technical business owner to understand.
 
@@ -367,7 +367,7 @@ Rules:
 * "Book a Call" does not belong in the main navigation.
 * Log in must be visible on desktop, not hidden in the mobile menu and the footer.
 * Do not overload every section with calls to action. Some sections exist to build belief and carry no action at all.
-* Carry `?product=clockwork` and any UTM parameters through to the console, so attribution survives the move between domains.
+* Carry `?product=automated-social-posts` and any UTM parameters through to the console, so attribution survives the move between domains.
 
 Important conversion paths should be obvious and accessible.
 
@@ -392,7 +392,7 @@ The website and the platform share one design system, NDS (`@jeshapps/nds`). Web
 A neutral parent brand, with one accent per product.
 
 * Parent brand: near-black ink on white and cool greys. Ink is approximately `#0F172B`.
-* Clockwork accent: `#FF6900`, with `#CA3500` for orange text.
+* Automated Social Post accent: `#FF6900`, with `#CA3500` for orange text.
 * Orange is reserved for the main call to action. Nothing else uses it.
 * Links are black and underlined.
 * Dark bands are used sparingly: at most one per page.

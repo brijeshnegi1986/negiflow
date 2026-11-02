@@ -82,11 +82,11 @@ Write like a knowledgeable person explaining practical technology to a business 
 
 Prefer:
 
-> Tell Clockwork what you want to say. It writes a version for LinkedIn, Facebook and Instagram in your brand's voice, and nothing goes out until you approve it.
+> Tell NegiFlow what you want to say. It writes a version for LinkedIn, Facebook and Instagram in your brand's voice, and nothing goes out until you approve it.
 
 over vague AI marketing language.
 
-Always put approval before automation: "you approve it, then it runs like clockwork". Never "set and forget".
+Always put approval before automation: "you approve it, then it goes out on schedule". Never "set and forget".
 
 Be:
 
@@ -115,7 +115,7 @@ Avoid:
 
 Keep NegiFlow positioned as a **product company**: AI products for small businesses, where the AI does the busywork and the customer makes the calls.
 
-The first product is **NegiFlow Clockwork**. Custom automation is a secondary line, never the headline.
+The first product is **NegiFlow Automated Social Post**. Custom automation is a secondary line, never the headline.
 
 The site should communicate:
 
@@ -192,7 +192,7 @@ Pricing is part of NegiFlow's product communication.
 
 When changing pricing content:
 
-* Read Clockwork plan data from the platform. Never type a plan price into this repository.
+* Read Automated Social Post plan data from the platform. Never type a plan price into this repository.
 * Do not invent new prices.
 * Make recurring costs clear, and state that prices are in Australian dollars with no GST.
 * Lead with the free plan: no card, no end date.
