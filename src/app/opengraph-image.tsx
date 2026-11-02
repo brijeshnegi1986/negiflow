@@ -1,10 +1,10 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "NegiFlow — Stop doing work that AI can handle.";
+export const alt = "NegiFlow — One idea. A post for every channel. You approve it.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const STEPS = ["Customer enquiry", "AI understands", "Business rules", "Your tools", "Human approval", "Response sent"];
+const CHANNELS = ["LinkedIn", "Facebook", "Instagram"];
 
 export default function Image() {
   return new ImageResponse(
@@ -18,41 +18,61 @@ export default function Image() {
           justifyContent: "space-between",
           padding: 72,
           background: "#f8fafc",
-          color: "#1e2235",
+          color: "#0f172b",
           fontFamily: "sans-serif",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-          <div style={{ width: 14, height: 14, borderRadius: 7, background: "#d97706" }} />
+          <div style={{ width: 14, height: 14, borderRadius: 7, background: "#ff6900" }} />
           <div style={{ fontSize: 30, fontWeight: 700, letterSpacing: -0.5 }}>NegiFlow</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-          <div style={{ fontSize: 76, fontWeight: 700, lineHeight: 1.04, letterSpacing: -2.5, maxWidth: 900 }}>
-            Stop doing work that AI can handle.
+          <div
+            style={{
+              fontSize: 76,
+              fontWeight: 700,
+              lineHeight: 1.04,
+              letterSpacing: -2.5,
+              maxWidth: 940,
+            }}
+          >
+            One idea. A post for every channel. You approve it.
           </div>
-          <div style={{ fontSize: 30, color: "#334155", maxWidth: 900, lineHeight: 1.35 }}>
-            Practical AI agents and automated workflows, designed around your business and implemented for you.
+          <div style={{ fontSize: 30, color: "#45556c", maxWidth: 900, lineHeight: 1.35 }}>
+            AI writes your social posts in your business&rsquo;s own voice. Nothing goes out until
+            you say so.
           </div>
         </div>
-        <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
-          {STEPS.map((step, i) => (
-            <div key={step} style={{ display: "flex", alignItems: "center", gap: 10 }}>
-              <div
-                style={{
-                  display: "flex",
-                  padding: "10px 16px",
-                  borderRadius: 10,
-                  border: i === 1 ? "2px solid #1a6fd4" : "2px solid #e2e8f0",
-                  background: i === 1 ? "rgba(26,111,212,0.08)" : "#ffffff",
-                  fontSize: 20,
-                  fontWeight: 600,
-                }}
-              >
-                {step}
-              </div>
-              {i < STEPS.length - 1 && <div style={{ width: 14, height: 2, background: "#1a6fd4" }} />}
+        <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+          {CHANNELS.map((channel) => (
+            <div
+              key={channel}
+              style={{
+                display: "flex",
+                padding: "10px 18px",
+                borderRadius: 10,
+                border: "2px solid #e2e8f0",
+                background: "#ffffff",
+                fontSize: 22,
+                fontWeight: 600,
+              }}
+            >
+              {channel}
             </div>
           ))}
+          <div
+            style={{
+              display: "flex",
+              padding: "10px 18px",
+              borderRadius: 10,
+              background: "#ff6900",
+              color: "#0f172b",
+              fontSize: 22,
+              fontWeight: 700,
+            }}
+          >
+            Approved
+          </div>
         </div>
       </div>
     ),

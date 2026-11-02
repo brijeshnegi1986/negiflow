@@ -10,23 +10,68 @@ export default function PrivacyPage() {
     <LegalPageShell
       eyebrow="Legal"
       title="Privacy Policy"
-      lastUpdated="25 October 2026"
+      lastUpdated="2 November 2026"
     >
       <LegalSection title="The short version">
         <p>
           NegiFlow is an independent practice, not a large organisation with
-          a data-processing operation to match. This policy covers two
-          things: this website (negiflow.com), which collects the minimum
-          needed to respond to the people who get in touch, and the NegiFlow
-          app (console.negiflow.com), which clients connect to their Google
-          account so we can run their automations.
+          a data-processing operation to match. This policy covers this
+          website, negiflow.com: what it collects when you get in touch, and
+          what runs in your browser.
         </p>
         <p>
-          Google user data accessed through the app is used only to connect
-          your accounts and run the automations you&rsquo;ve set up. It is
-          protected with encryption and restricted access, is only sent to an
-          AI model provider to perform a step you&rsquo;ve set up, is never
-          sold, and is never used for advertising or to train AI models.
+          <strong>If you have a NegiFlow account, read the product&rsquo;s own
+          policy as well.</strong> Automated Social Post connects your social
+          channels and handles the posts you write in it, so what it collects,
+          how long it keeps it and how you remove it are set out where you
+          actually use it, at{" "}
+          <a
+            href="https://console.negiflow.com/privacy"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-action underline underline-offset-2"
+          >
+            console.negiflow.com/privacy
+          </a>
+          . Where the two overlap, that one governs the product.
+        </p>
+        <p>
+          Across both, the same rules hold: your content is used to do the
+          thing you asked for and nothing else. It is protected with
+          encryption and restricted access, is only sent to an AI provider to
+          carry out a step you set up, is never sold, is never used for
+          advertising, and is never used to train AI models.
+        </p>
+        <p>
+          The sections below about Google user data apply where an automation
+          we have built for you connects a Google account, such as Gmail or
+          Calendar, on your instruction.
+        </p>
+      </LegalSection>
+
+      <LegalSection title="Social channels in Automated Social Post">
+        <p>
+          Automated Social Post publishes to your own LinkedIn profile,
+          Facebook Pages and Instagram professional accounts. Connecting a
+          channel means authorising NegiFlow through that platform&rsquo;s own
+          consent screen, which tells you what access you are granting. We ask
+          for what is needed to write and publish posts on your behalf, and
+          nothing is published until you have approved it.
+        </p>
+        <p>
+          You can disconnect a channel at any time, from the Connectors screen
+          in the app or from the platform&rsquo;s own app settings. The detail
+          of what is stored against a connected channel, and how long it is
+          kept, is in the{" "}
+          <a
+            href="https://console.negiflow.com/privacy"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-action underline underline-offset-2"
+          >
+            product privacy policy
+          </a>
+          .
         </p>
       </LegalSection>
 
@@ -45,7 +90,7 @@ export default function PrivacyPage() {
         </p>
       </LegalSection>
 
-      <LegalSection title="Google user data in the NegiFlow app">
+      <LegalSection title="Google user data in a NegiFlow automation">
         <p>
           When you connect a Google account to the NegiFlow app, Google asks
           you to approve the permissions listed below. The app requests only

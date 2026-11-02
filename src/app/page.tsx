@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { Navigation } from "@/components/Navigation";
+import { HeroSequence } from "@/components/HeroSequence";
 import { Footer } from "@/components/Footer";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
@@ -143,22 +144,9 @@ export default function Home() {
                 carries the whole idea in a single frame: a draft, the claim
                 check that ran against the brand, and the approve button that
                 is the only way it goes anywhere. */}
-            <figure className="mt-14 lg:mt-16">
-              <div className="overflow-hidden rounded-2xl border border-navy/15 shadow-[0_40px_80px_-48px_rgba(15,23,43,0.6)]">
-                <Image
-                  src="/product/post-in-review.png"
-                  alt="The NegiFlow posts board. Two posts sit in a To review column, one open beside it showing the full LinkedIn draft written as Harbour Lane Bakery, with Reject and Approve buttons at the bottom."
-                  width={1280}
-                  height={900}
-                  priority
-                  sizes="(min-width: 1024px) 1024px, 100vw"
-                  className="h-auto w-full"
-                />
-              </div>
-              <figcaption className="mt-4 text-sm text-ink-3">
-                Example. Posts waiting to be read, and the one open for approval.
-              </figcaption>
-            </figure>
+            <div className="mt-14 lg:mt-16">
+              <HeroSequence />
+            </div>
           </Container>
         </section>
 
@@ -186,6 +174,22 @@ export default function Home() {
                 </Reveal>
               ))}
             </ol>
+            {/* The real thing, after the explanation of it. */}
+            <figure className="mt-16">
+              <div className="overflow-hidden rounded-2xl border border-navy/15 shadow-[0_40px_80px_-48px_rgba(15,23,43,0.6)]">
+                <Image
+                  src="/product/post-in-review.png"
+                  alt="The NegiFlow posts board. Two posts sit in a To review column, one open beside it showing the full LinkedIn draft written as Harbour Lane Bakery, with Reject and Approve buttons at the bottom."
+                  width={1280}
+                  height={900}
+                  sizes="(min-width: 1024px) 1024px, 100vw"
+                  className="h-auto w-full"
+                />
+              </div>
+              <figcaption className="mt-4 text-sm text-ink-3">
+                Example. Posts waiting to be read, and the one open for approval.
+              </figcaption>
+            </figure>
             <div className="mt-12">
               <Button href={`/${product.slug}`} variant="tertiary" icon={false}>
                 See the full tour
