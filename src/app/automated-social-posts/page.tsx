@@ -21,12 +21,12 @@ const STEPS = [
   {
     n: "1",
     title: "Tell it about your business",
-    body: "Who's speaking, who you want to reach, and what you post about. It uses that every time it writes, so the posts sound like you rather than like software.",
+    body: "Who's speaking, who you want to reach, and what you post about. It reads that every time it writes, so the posts come back sounding like you.",
   },
   {
     n: "2",
     title: "Give it an idea",
-    body: "Type a line, or pick one of the suggestions from your topics. You get a version written for each channel, at the length that channel suits.",
+    body: "Type a line, or pick one of the suggestions from your topics. You get a post for each channel, written to suit it.",
   },
   {
     n: "3",
@@ -38,19 +38,19 @@ const STEPS = [
 const CONTROL = [
   {
     title: "Nothing goes out until you approve it",
-    body: "Every post waits for you. There's no mode where it publishes on your behalf before you've read it.",
+    body: "Every post sits and waits for you to read it. Approving is the only thing that sends it anywhere.",
   },
   {
     title: "Claims get checked against your brand",
     body: "If an AI-written draft says something your brand details don't support, it's flagged before you can approve it.",
   },
   {
-    title: "AI writing is labelled as AI writing",
-    body: "Drafts are marked as written with AI, with a reminder to check them. It can get things wrong, and it says so.",
+    title: "Drafts tell you they were written by AI",
+    body: "Inside the app, an AI draft carries a line asking you to check it first, because it can get things wrong.",
   },
   {
     title: "Your content isn't training data",
-    body: "Neither NegiFlow nor its AI providers train models on what you write here.",
+    body: "Neither NegiFlow nor the AI providers behind it train models on what you write here.",
   },
 ];
 
@@ -224,8 +224,8 @@ export default function AutomatedSocialPostsPage() {
               intro={
                 <>
                   <p>
-                    A post that works on LinkedIn reads badly on Instagram. Each channel gets its own
-                    version, at a length that suits it, from the same idea.
+                    A post that works on LinkedIn reads badly on Instagram. One idea becomes a
+                    separate post for each channel, at a length that channel suits.
                   </p>
                   <p>
                     Images are cropped to what each channel expects, so nothing important gets cut
@@ -292,7 +292,7 @@ export default function AutomatedSocialPostsPage() {
               intro={
                 <p>
                   No card, and no end date. Paid plans add more brands, more channels and your own
-                  AI key. Prices are in Australian dollars.
+                  AI key. Prices are in Australian dollars, and there&rsquo;s no GST.
                 </p>
               }
               split
@@ -342,8 +342,8 @@ export default function AutomatedSocialPostsPage() {
                 Write your first post today.
               </h2>
               <p className="mt-5 text-pretty text-lg leading-relaxed text-ink-2">
-                Set your brand up, give it an idea, and see what it writes. You can decide whether to
-                publish it afterwards.
+                Set your brand up, give it an idea, and read what comes back. Whether it goes
+                anywhere is up to you.
               </p>
               <div className="mt-9">
                 <Button href={product.signUpUrl} size="lg">
