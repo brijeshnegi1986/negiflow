@@ -1,46 +1,77 @@
+/* Design tokens come from the shared design system (NDS), where the Base
+   brand is NegiFlow's theme — so this site and the app at
+   console.negiflow.com resolve the same values. Don't put token values
+   here: change them in Figma, rebuild and push `NDS/`, then move the
+   commit `@jeshapps/nds` is pinned to in package.json.
+
+   Imported into its own cascade layer, declared before Tailwind's, because
+   NDS's `--radius-sm/md/lg/xl` share names with Tailwind's theme
+   variables. Unlayered they would silently override Tailwind's `rounded-*`
+   scale; in the lowest layer Tailwind wins those four names and every
+   other NDS variable is untouched. */
+@import "@jeshapps/nds/css/base" layer(nds);
 @import "tailwindcss";
 
-/* Token values follow the NegiFlow Design System v1.0 (Figma) — slate
-   neutrals, 8px radius, Inter, cyan focus ring — with the NegiFlow brand
-   palette (#1A6FD4 blue, #1E2235 dark, #D97706 amber) standing in for the
-   design system's generic action blue. */
+/* The site's own token names stay as the API the components use
+   (`bg-paper`, `text-ink`, `bg-action`); only the values move to NDS.
+   `<html data-theme="light">` pins NDS to its light mode, because this is
+   a light site with a few deliberate dark bands rather than one that
+   follows the reader's OS setting. */
 :root {
-  --paper: #f7f8fa;
-  --paper-alt: #f1f5f9;
-  --surface: #ffffff;
-  --ink: #1e2235;
-  --ink-2: #334155;
-  --ink-3: #5b6477;
-  --ink-4: #94a3b8;
-  --line: #e2e8f0;
-  --line-strong: #cbd5e1;
-  --border-strong: #94a3b8;
-  --navy: #1e2235;
-  --navy-2: #272c44;
-  --brand-blue: #1a6fd4;
-  --brand-blue-hover: #1559b0;
-  --brand-blue-pressed: #124a93;
-  --brand-blue-ink: #14559f;
-  --brand-blue-tint: rgba(26, 111, 212, 0.08);
-  --brand-amber: #d97706;
-  /* Amber at #D97706 is under 4.5:1 on white — text uses this darker ink. */
-  --brand-amber-ink: #b45309;
-  --brand-amber-tint: rgba(217, 119, 6, 0.1);
-  /* Reserved for workflow-execution / success states only (diagram nodes,
-     connections, status ticks) — not a general brand accent. */
-  --brand-green: #16a34a;
-  --brand-green-ink: #15803d;
-  --brand-green-tint: rgba(22, 163, 74, 0.12);
-  /* Design-system button tokens (button/secondary/*, button/primary/disabled). */
-  --btn-secondary: #f1f5f9;
-  --btn-secondary-hover: #e2e8f0;
-  --btn-secondary-pressed: #cbd5e1;
-  --btn-disabled: #e2e8f0;
-  /* color/status/info — the design system's focus ring. */
-  --focus: #0891b2;
-  /* Fixed white foreground for elements on a solid brand-blue background
-     (primary buttons, active states) — deliberately NOT theme-tokenised. */
-  --on-brand: #ffffff;
+  --paper: var(--color-background-default);
+  --paper-alt: var(--color-background-subtle);
+  --surface: var(--color-surface-default);
+  --ink: var(--color-content-primary);
+  --ink-2: var(--color-content-secondary);
+  --ink-3: var(--color-content-muted);
+  --ink-4: var(--color-content-disabled);
+  /* `border-subtle` is ~1.1:1 on white so card edges vanish, and
+     `border-weak` reads as a heavy outline. Tint border-weak into the
+     surface for the hairline, matching the app's reasoning. */
+  --line: color-mix(
+    in oklab,
+    var(--color-border-weak) 25%,
+    var(--color-surface-default)
+  );
+  --line-strong: var(--color-border-subtle);
+  --edge-strong: var(--color-border-weak);
+  --navy: var(--color-background-inverse);
+  --navy-2: color-mix(
+    in oklab,
+    var(--color-background-inverse) 92%,
+    var(--color-content-inverse)
+  );
+  /* The one accent, reserved for calls to action. Orange-500 for fills;
+     `action-ink` is orange-700, the cut dark enough for text and focus
+     rings on a light surface. */
+  --action: var(--color-action-primary);
+  --action-hover: var(--color-action-primary-hover);
+  --action-pressed: var(--color-action-primary-pressed);
+  --action-ink: var(--brand-color-primary-strong);
+  --action-tint: color-mix(
+    in oklab,
+    var(--color-action-primary) 10%,
+    transparent
+  );
+  /* Near-black on orange, about 7:1 — NDS deliberately doesn't use white
+     here, which would fail AA on an orange-500 fill. */
+  --on-action: var(--color-content-on-primary);
+  /* Attention markers that are not calls to action. Orange is the CTA
+     colour now, so these use the warning status instead of a second brand
+     accent. The remaining usages still need reviewing one by one. */
+  --brand-amber: var(--color-status-warning);
+  --brand-amber-ink: var(--color-status-warning);
+  --brand-amber-tint: var(--color-status-warning-subtle);
+  /* Workflow-execution / success states only (diagram nodes, connections,
+     status ticks) — not a general brand accent. */
+  --brand-green: var(--color-status-success);
+  --brand-green-ink: var(--color-status-success);
+  --brand-green-tint: var(--color-status-success-subtle);
+  --btn-secondary: var(--color-background-subtle);
+  --btn-secondary-hover: var(--color-background-muted);
+  --btn-secondary-pressed: var(--color-border-subtle);
+  --btn-disabled: var(--color-action-disabled);
+  --focus: var(--color-border-focus);
 
   color-scheme: light;
 }
@@ -49,29 +80,87 @@
    handful of strategic dark surfaces (the "Why NegiFlow" panel, the custom
    agent card, the footer) rather than a page-wide dark mode. */
 .on-dark {
-  --paper: #1e2235;
-  --paper-alt: #232840;
-  --surface: #272c44;
-  --ink: #f8fafc;
-  --ink-2: #cbd5e1;
-  --ink-3: #9aa3b5;
-  --ink-4: #5b6477;
-  --line: rgba(255, 255, 255, 0.1);
-  --line-strong: rgba(255, 255, 255, 0.18);
-  --border-strong: rgba(255, 255, 255, 0.32);
-  --navy: #161a2a;
-  --navy-2: #272c44;
-  --brand-blue-ink: #7fb3f0;
-  --brand-blue-tint: rgba(26, 111, 212, 0.2);
-  --brand-amber-ink: #f59e0b;
-  --brand-amber-tint: rgba(217, 119, 6, 0.18);
-  --brand-green-ink: #4ade80;
-  --brand-green-tint: rgba(34, 197, 94, 0.16);
-  --btn-secondary: rgba(255, 255, 255, 0.08);
-  --btn-secondary-hover: rgba(255, 255, 255, 0.14);
-  --btn-secondary-pressed: rgba(255, 255, 255, 0.2);
-  --btn-disabled: rgba(255, 255, 255, 0.08);
-  --focus: #22d3ee;
+  --paper: var(--color-background-inverse);
+  --paper-alt: color-mix(
+    in oklab,
+    var(--color-background-inverse) 94%,
+    var(--color-content-inverse)
+  );
+  --surface: color-mix(
+    in oklab,
+    var(--color-background-inverse) 90%,
+    var(--color-content-inverse)
+  );
+  --ink: var(--color-content-inverse);
+  --ink-2: color-mix(
+    in oklab,
+    var(--color-content-inverse) 80%,
+    var(--color-background-inverse)
+  );
+  --ink-3: color-mix(
+    in oklab,
+    var(--color-content-inverse) 62%,
+    var(--color-background-inverse)
+  );
+  --ink-4: color-mix(
+    in oklab,
+    var(--color-content-inverse) 45%,
+    var(--color-background-inverse)
+  );
+  --line: color-mix(in srgb, var(--color-content-inverse) 10%, transparent);
+  --line-strong: color-mix(
+    in srgb,
+    var(--color-content-inverse) 18%,
+    transparent
+  );
+  --edge-strong: color-mix(
+    in srgb,
+    var(--color-content-inverse) 32%,
+    transparent
+  );
+  --navy: color-mix(in oklab, var(--color-background-inverse) 92%, black);
+  --navy-2: color-mix(
+    in oklab,
+    var(--color-background-inverse) 90%,
+    var(--color-content-inverse)
+  );
+  /* The lighter cuts NDS keeps for an orange that still reads on a dark
+     surface. `--on-action` is not redefined: dark text on an orange fill
+     is correct in both bands. */
+  --action: var(--brand-color-primary-dark);
+  --action-hover: var(--brand-color-primary-hover-dark);
+  --action-pressed: var(--brand-color-primary-pressed-dark);
+  --action-ink: var(--brand-color-primary-dark);
+  --action-tint: color-mix(
+    in oklab,
+    var(--brand-color-primary-dark) 20%,
+    transparent
+  );
+  --brand-amber-ink: var(--amber-400);
+  --brand-amber-tint: color-mix(in srgb, var(--amber-500) 18%, transparent);
+  --brand-green-ink: var(--green-400);
+  --brand-green-tint: color-mix(in srgb, var(--green-500) 16%, transparent);
+  --btn-secondary: color-mix(
+    in srgb,
+    var(--color-content-inverse) 8%,
+    transparent
+  );
+  --btn-secondary-hover: color-mix(
+    in srgb,
+    var(--color-content-inverse) 14%,
+    transparent
+  );
+  --btn-secondary-pressed: color-mix(
+    in srgb,
+    var(--color-content-inverse) 20%,
+    transparent
+  );
+  --btn-disabled: color-mix(
+    in srgb,
+    var(--color-content-inverse) 8%,
+    transparent
+  );
+  --focus: var(--brand-color-primary-dark);
 
   color-scheme: dark;
 }
@@ -86,14 +175,17 @@
   --color-ink-4: var(--ink-4);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
-  --color-border-strong: var(--border-strong);
+  /* Not `--color-border-strong`: NDS already defines that name, and a
+     theme key of the same name would silently override it. */
+  --color-edge-strong: var(--edge-strong);
   --color-navy: var(--navy);
   --color-navy-2: var(--navy-2);
-  --color-blue: var(--brand-blue);
-  --color-blue-hover: var(--brand-blue-hover);
-  --color-blue-pressed: var(--brand-blue-pressed);
-  --color-blue-ink: var(--brand-blue-ink);
-  --color-blue-tint: var(--brand-blue-tint);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-action-pressed: var(--action-pressed);
+  --color-action-ink: var(--action-ink);
+  --color-action-tint: var(--action-tint);
+  --color-on-action: var(--on-action);
   --color-amber: var(--brand-amber);
   --color-amber-ink: var(--brand-amber-ink);
   --color-amber-tint: var(--brand-amber-tint);
@@ -105,11 +197,12 @@
   --color-btn-secondary-pressed: var(--btn-secondary-pressed);
   --color-btn-disabled: var(--btn-disabled);
   --color-focus: var(--focus);
-  --color-on-brand: var(--on-brand);
 
-  --font-display: var(--font-inter);
-  --font-sans: var(--font-inter);
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Matches the app: Manrope headings, Public Sans body, Geist Mono for
+     prices, times and counts. */
+  --font-display: var(--font-manrope);
+  --font-sans: var(--font-public-sans);
+  --font-mono: var(--font-geist-mono);
 
   --container-page: 80rem;
 
@@ -157,13 +250,11 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-feature-settings: "cv11", "ss01";
-  font-optical-sizing: auto;
 }
 
 ::selection {
-  background: var(--brand-blue);
-  color: var(--on-brand);
+  background: var(--action);
+  color: var(--on-action);
 }
 
 /* Design-system focus state: a 2px color/status/info ring sitting 4px
@@ -250,7 +341,7 @@ html[data-cookie-consent="given"] #cookie-consent-banner {
 
 /* Custom chevron for native <select>s (appearance: none). */
 .select-chevron {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5.5 8L10 12.5L14.5 8' stroke='%235b6477' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5.5 8L10 12.5L14.5 8' stroke='%2345556c' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-position: right 0.75rem center;
   background-size: 1.25rem;
   background-repeat: no-repeat;

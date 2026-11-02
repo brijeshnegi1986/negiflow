@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Geist_Mono, Manrope, Public_Sans } from "next/font/google";
 import { CookieConsentProvider } from "@/components/cookie-consent/CookieConsentProvider";
 import { CookieConsentScript } from "@/components/cookie-consent/CookieConsentScript";
 import { CookieBanner } from "@/components/cookie-consent/CookieBanner";
@@ -8,13 +8,23 @@ import { ConditionalAnalytics } from "@/components/cookie-consent/ConditionalAna
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-// Inter — the NegiFlow Design System v1.0 typeface.
-const inter = Inter({
-  variable: "--font-inter",
+// The same three faces the app uses, so a screenshot of the product sits
+// in a marketing page without the type changing underneath it.
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
-  // Optical size axis: large headlines render with Inter Display's tighter
-  // spacing and finer details, body text with the text cut.
-  axes: ["opsz"],
+  display: "swap",
+});
+
+const publicSans = Public_Sans({
+  variable: "--font-public-sans",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
   display: "swap",
 });
 
@@ -73,7 +83,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f7f8fa",
+  // NDS background/default in light mode (slate-50).
+  themeColor: "#f8fafc",
 };
 
 export default function RootLayout({
@@ -84,13 +95,17 @@ export default function RootLayout({
   return (
     <html
       lang="en-AU"
-      className={`${inter.variable} scroll-pt-20`}
+      // NDS ships light and dark modes and follows the OS unless told
+      // otherwise. This is a light site with a few deliberate dark bands,
+      // so pin it rather than inherit a dark theme nobody designed.
+      data-theme="light"
+      className={`${manrope.variable} ${publicSans.variable} ${geistMono.variable} scroll-pt-20`}
       suppressHydrationWarning
     >
       <head>
         <CookieConsentScript />
       </head>
-      <body className="min-h-svh bg-paper text-ink antialiased selection:bg-blue selection:text-white">
+      <body className="min-h-svh bg-paper text-ink antialiased selection:bg-action selection:text-on-action">
         <CookieConsentProvider>
           {children}
           <CookieBanner />

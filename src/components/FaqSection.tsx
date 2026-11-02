@@ -26,7 +26,7 @@ export function FaqSection({
                 Something else on your mind? Email{" "}
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
-                  className="font-medium text-blue-ink underline decoration-blue/30 underline-offset-4 hover:decoration-blue"
+                  className="font-medium text-action-ink underline decoration-action/30 underline-offset-4 hover:decoration-action"
                 >
                   {CONTACT_EMAIL}
                 </a>
@@ -40,7 +40,7 @@ export function FaqSection({
           <div className="divide-y divide-line border-y border-line">
             {items.map((item) => (
               <details key={item.q} className="group">
-                <summary className="flex cursor-pointer items-center justify-between gap-6 py-5 text-left text-base font-semibold text-ink transition-colors hover:text-blue-ink sm:text-lg">
+                <summary className="flex cursor-pointer items-center justify-between gap-6 py-5 text-left text-base font-semibold text-ink transition-colors hover:text-action-ink sm:text-lg">
                   {item.q}
                   <ChevronDown
                     aria-hidden="true"

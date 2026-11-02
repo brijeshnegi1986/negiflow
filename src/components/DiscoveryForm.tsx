@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 type Status = "idle" | "submitting" | "success" | "error";
 
 const inputClasses =
-  "w-full rounded-lg border border-line-strong bg-surface px-3.5 py-2.5 text-[0.9375rem] leading-6 text-ink placeholder:text-ink-4 outline-none transition-colors duration-200 hover:border-border-strong focus:border-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
+  "w-full rounded-lg border border-line-strong bg-surface px-3.5 py-2.5 text-[0.9375rem] leading-6 text-ink placeholder:text-ink-4 outline-none transition-colors duration-200 hover:border-edge-strong focus:border-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
 
 const TURNSTILE_SITE_KEY =
   process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ??
@@ -261,7 +261,7 @@ export function DiscoveryForm() {
             className: cn(
               "w-full sm:w-auto",
               // Design-system "Loading" state keeps the primary fill.
-              submitting && "disabled:cursor-wait disabled:border-blue disabled:bg-blue disabled:text-on-brand",
+              submitting && "disabled:cursor-wait disabled:border-action disabled:bg-action disabled:text-on-action",
             ),
           })}
         >

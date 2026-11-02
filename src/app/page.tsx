@@ -88,7 +88,7 @@ export default function Home() {
     <>
       <a
         href="#main"
-        className="skip-link rounded-lg bg-blue px-5 py-2.5 text-sm font-semibold text-on-brand"
+        className="skip-link rounded-lg bg-action px-5 py-2.5 text-sm font-semibold text-on-action"
       >
         Skip to content
       </a>

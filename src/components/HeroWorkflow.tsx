@@ -20,7 +20,7 @@ function Chip({ children, tone }: { children: React.ReactNode; tone?: "blue" | "
       className={cn(
         "inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-xs leading-4 font-medium",
         !tone && "border-line bg-paper text-ink-2",
-        tone === "blue" && "border-blue/20 bg-blue-tint text-blue-ink",
+        tone === "blue" && "border-action/20 bg-action-tint text-action-ink",
         tone === "amber" && "border-amber/25 bg-amber-tint text-amber-ink",
         tone === "green" && "border-green/25 bg-green-tint text-green-ink",
       )}
@@ -98,7 +98,7 @@ const NODES: Node[] = [
 function StatusDot({ status }: { status: StepStatus }) {
   if (status === "done") {
     return (
-      <span className="flex size-4 items-center justify-center rounded-full bg-green text-on-brand">
+      <span className="flex size-4 items-center justify-center rounded-full bg-green text-on-action">
         <Check className="size-2.5" />
       </span>
     );
@@ -107,7 +107,7 @@ function StatusDot({ status }: { status: StepStatus }) {
     <span
       className={cn(
         "size-2 rounded-full",
-        status === "active" ? "animate-pulse-node bg-blue" : "bg-line-strong",
+        status === "active" ? "animate-pulse-node bg-action" : "bg-line-strong",
       )}
     />
   );
@@ -144,12 +144,12 @@ export function HeroWorkflow() {
               "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2 py-0.5 text-xs font-medium transition-colors duration-300",
               complete
                 ? "border-green/25 bg-green-tint text-green-ink"
-                : "border-blue/20 bg-blue-tint text-blue-ink",
+                : "border-action/20 bg-action-tint text-action-ink",
             )}
           >
             <span
               aria-hidden="true"
-              className={cn("size-1.5 rounded-full", complete ? "bg-green" : "animate-pulse-node bg-blue")}
+              className={cn("size-1.5 rounded-full", complete ? "bg-green" : "animate-pulse-node bg-action")}
             />
             {complete ? "Completed" : "Running"}
           </span>
@@ -168,7 +168,7 @@ export function HeroWorkflow() {
                   >
                     <span
                       className={cn(
-                        "absolute inset-x-0 top-0 bg-blue transition-[height] duration-700 ease-out",
+                        "absolute inset-x-0 top-0 bg-action transition-[height] duration-700 ease-out",
                         status === "done" ? "h-full" : "h-0",
                       )}
                     />
@@ -177,7 +177,7 @@ export function HeroWorkflow() {
                 <span
                   className={cn(
                     "relative z-10 flex size-10 shrink-0 items-center justify-center rounded-xl border transition-colors duration-500",
-                    status === "active" && "border-blue bg-blue-tint",
+                    status === "active" && "border-action bg-action-tint",
                     status === "done" && "border-line-strong bg-surface",
                     status === "waiting" && "border-line bg-paper",
                   )}
@@ -200,7 +200,7 @@ export function HeroWorkflow() {
                     <span
                       className={cn(
                         "hidden shrink-0 text-xs font-semibold sm:inline",
-                        node.tone === "ai" && "text-blue-ink",
+                        node.tone === "ai" && "text-action-ink",
                         node.tone === "human" && "text-amber-ink",
                       )}
                     >

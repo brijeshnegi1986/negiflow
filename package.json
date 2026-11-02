@@ -11,6 +11,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@jeshapps/nds": "https://codeload.github.com/brijeshnegi1986/nds/tar.gz/c274b6f8742fca1724120c41f7eadab8fec3b227",
     "@vercel/analytics": "^2.0.1",
     "clsx": "^2.1.1",
     "motion": "^13.1.1",

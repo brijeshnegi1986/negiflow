@@ -74,7 +74,7 @@ export default async function ServicePage({ params }: Props) {
 
   return (
     <>
-      <a href="#main" className="skip-link rounded-lg bg-blue px-5 py-2.5 text-sm font-semibold text-on-brand">
+      <a href="#main" className="skip-link rounded-lg bg-action px-5 py-2.5 text-sm font-semibold text-on-action">
         Skip to content
       </a>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structuredData)} />
@@ -128,7 +128,7 @@ export default async function ServicePage({ params }: Props) {
                 <ul className="mt-3 grid gap-2">
                   {automation.includes.map((line) => (
                     <li key={line} className="flex gap-2.5 text-sm leading-5 text-ink-2">
-                      <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-blue" />
+                      <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-action" />
                       {line}
                     </li>
                   ))}
@@ -182,7 +182,7 @@ export default async function ServicePage({ params }: Props) {
             <p className="mt-8 text-pretty text-base leading-relaxed text-ink-3">
               NegiFlow designs, configures, integrates and tests the workflow before launch, then monitors it
               and optimises it every month.{" "}
-              <Link href="/#how-it-works" className="font-medium text-blue-ink underline decoration-blue/30 underline-offset-4 hover:decoration-blue">
+              <Link href="/#how-it-works" className="font-medium text-action-ink underline decoration-action/30 underline-offset-4 hover:decoration-action">
                 See our process
               </Link>
               .

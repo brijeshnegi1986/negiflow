@@ -14,7 +14,7 @@ function PlanCard({ plan }: { plan: Plan }) {
       aria-labelledby={`plan-${plan.id}`}
       className={cn(
         "flex h-full flex-col overflow-hidden rounded-2xl border bg-surface",
-        plan.featured ? "border-blue shadow-[0_24px_48px_-28px_rgba(26,111,212,0.45)]" : "border-line",
+        plan.featured ? "border-action shadow-[0_24px_48px_-28px_rgba(26,111,212,0.45)]" : "border-line",
       )}
     >
       <div className="flex flex-1 flex-col p-6 sm:p-7">
@@ -28,7 +28,7 @@ function PlanCard({ plan }: { plan: Plan }) {
         </p>
 
         <div className="mt-6 flex items-center gap-2">
-          <span className="rounded bg-blue-tint px-1.5 text-xs leading-5 font-semibold text-blue-ink">
+          <span className="rounded bg-action-tint px-1.5 text-xs leading-5 font-semibold text-action-ink">
             Monthly
           </span>
         </div>
@@ -41,7 +41,7 @@ function PlanCard({ plan }: { plan: Plan }) {
         <ul className="mt-6 grid gap-2.5 border-t border-line pt-6">
           {plan.includes.map((line) => (
             <li key={line} className="flex gap-2.5 text-sm leading-5 text-ink-2">
-              <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-blue" />
+              <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-action" />
               {line}
             </li>
           ))}

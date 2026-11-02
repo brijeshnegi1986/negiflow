@@ -107,7 +107,7 @@ export default function PrivacyPage() {
             href="https://developers.google.com/terms/api-services-user-data-policy"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-blue underline underline-offset-2"
+            className="text-action underline underline-offset-2"
           >
             Google API Services User Data Policy
           </a>
@@ -125,7 +125,7 @@ export default function PrivacyPage() {
         <ul className="list-disc space-y-2 pl-5">
           <li>
             <strong>Anthropic (default).</strong> Content is processed through{" "}
-            <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener noreferrer" className="text-blue underline underline-offset-2">
+            <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener noreferrer" className="text-action underline underline-offset-2">
               Anthropic
             </a>
             &rsquo;s Claude API. Under Anthropic&rsquo;s commercial terms,
@@ -204,11 +204,11 @@ export default function PrivacyPage() {
           us to close your account, the stored tokens and associated account
           details are deleted. You can also revoke NegiFlow&rsquo;s access at
           any time from your{" "}
-          <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer" className="text-blue underline underline-offset-2">
+          <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer" className="text-action underline underline-offset-2">
             Google Account permissions page
           </a>
           . To request deletion of any data we hold, email{" "}
-          <a href="mailto:hello@negiflow.com" className="text-blue underline underline-offset-2">
+          <a href="mailto:hello@negiflow.com" className="text-action underline underline-offset-2">
             hello@negiflow.com
           </a>
           .
@@ -228,7 +228,7 @@ export default function PrivacyPage() {
             href="https://vercel.com/docs/analytics"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-blue underline underline-offset-2"
+            className="text-action underline underline-offset-2"
           >
             Vercel Analytics
           </a>{" "}
@@ -237,7 +237,7 @@ export default function PrivacyPage() {
           accept optional cookies. You can change your choice at any time.
         </p>
         <p>
-          <CookiePreferencesTrigger className="text-blue! underline underline-offset-2" />
+          <CookiePreferencesTrigger className="text-action! underline underline-offset-2" />
         </p>
       </LegalSection>
 
@@ -257,7 +257,7 @@ export default function PrivacyPage() {
           your information deleted at any point, email{" "}
           <a
             href="mailto:hello@negiflow.com"
-            className="text-blue underline underline-offset-2"
+            className="text-action underline underline-offset-2"
           >
             hello@negiflow.com
           </a>{" "}
@@ -289,7 +289,7 @@ export default function PrivacyPage() {
           it, or ask us to delete it, at any time. Reach out to{" "}
           <a
             href="mailto:hello@negiflow.com"
-            className="text-blue underline underline-offset-2"
+            className="text-action underline underline-offset-2"
           >
             hello@negiflow.com
           </a>{" "}
@@ -309,7 +309,7 @@ export default function PrivacyPage() {
           Questions about this policy can go to{" "}
           <a
             href="mailto:hello@negiflow.com"
-            className="text-blue underline underline-offset-2"
+            className="text-action underline underline-offset-2"
           >
             hello@negiflow.com
           </a>

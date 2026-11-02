@@ -20,7 +20,7 @@ export function SectionHeading({
 }) {
   const heading = (
     <div>
-      <p className="eyebrow text-blue-ink">{eyebrow}</p>
+      <p className="eyebrow text-action-ink">{eyebrow}</p>
       <h2
         id={id}
         className="mt-3 text-balance text-[2.25rem] leading-[1.05] font-semibold tracking-[-0.03em] text-ink sm:text-5xl lg:text-[3.5rem]"

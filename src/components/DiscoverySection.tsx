@@ -17,7 +17,7 @@ export function DiscoverySection() {
       <Container className="grid gap-12 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5">
           <Reveal>
-            <p className="eyebrow text-blue-ink">Workflow discovery</p>
+            <p className="eyebrow text-action-ink">Workflow discovery</p>
           </Reveal>
           <Reveal delay={0.05}>
             <h2
@@ -67,7 +67,7 @@ export function DiscoverySection() {
               <p className="text-sm text-ink-3">Prefer email?</p>
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className="group mt-1 inline-flex items-center gap-2 text-lg font-semibold text-ink transition-colors duration-200 hover:text-blue-ink"
+                className="group mt-1 inline-flex items-center gap-2 text-lg font-semibold text-ink transition-colors duration-200 hover:text-action-ink"
               >
                 {CONTACT_EMAIL}
                 <ArrowUpRight className="size-4 text-ink-3 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

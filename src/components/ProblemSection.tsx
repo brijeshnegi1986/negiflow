@@ -41,11 +41,11 @@ function FlowColumn({
     <div
       className={cn(
         "flex h-full flex-col rounded-2xl border p-5 sm:p-7",
-        after ? "border-blue/25 bg-surface shadow-[0_24px_48px_-32px_rgba(26,111,212,0.35)]" : "border-line bg-paper-alt/60",
+        after ? "border-action/25 bg-surface shadow-[0_24px_48px_-32px_rgba(26,111,212,0.35)]" : "border-line bg-paper-alt/60",
       )}
     >
       <div className="flex items-baseline justify-between gap-4">
-        <h3 className={cn("eyebrow", after ? "text-blue-ink" : "text-ink-3")}>{title}</h3>
+        <h3 className={cn("eyebrow", after ? "text-action-ink" : "text-ink-3")}>{title}</h3>
         <span className="text-xs text-ink-3">{caption}</span>
       </div>
 
@@ -57,7 +57,7 @@ function FlowColumn({
                 <span
                   className={cn(
                     "mt-3 size-2.5 shrink-0 rounded-full border-2",
-                    after ? "border-blue bg-surface" : "border-ink-4 bg-paper-alt",
+                    after ? "border-action bg-surface" : "border-ink-4 bg-paper-alt",
                     step.tone === "human" && "border-amber",
                     step.tone === "done" && "border-green bg-green",
                   )}
@@ -66,7 +66,7 @@ function FlowColumn({
                   <span
                     className={cn(
                       "w-px flex-1",
-                      after ? "bg-blue/40" : "border-l border-dashed border-ink-4",
+                      after ? "bg-action/40" : "border-l border-dashed border-ink-4",
                     )}
                   />
                 )}
@@ -75,13 +75,13 @@ function FlowColumn({
                 className={cn(
                   "mb-2 flex flex-1 items-center justify-between gap-3 rounded-lg border px-3.5 py-2.5",
                   after ? "border-line bg-surface" : "border-line/80 bg-surface/60",
-                  step.label === "NegiFlow" && "border-blue bg-blue text-on-brand",
+                  step.label === "NegiFlow" && "border-action bg-action text-on-action",
                 )}
               >
                 <span
                   className={cn(
                     "text-sm font-medium",
-                    step.label === "NegiFlow" ? "text-on-brand" : after ? "text-ink" : "text-ink-2",
+                    step.label === "NegiFlow" ? "text-on-action" : after ? "text-ink" : "text-ink-2",
                   )}
                 >
                   {step.label}
@@ -90,8 +90,8 @@ function FlowColumn({
                   <span
                     className={cn(
                       "shrink-0 text-xs font-semibold",
-                      step.label === "NegiFlow" ? "text-on-brand/80" : "text-ink-3",
-                      step.tone === "ai" && "text-blue-ink",
+                      step.label === "NegiFlow" ? "text-on-action/80" : "text-ink-3",
+                      step.tone === "ai" && "text-action-ink",
                       step.tone === "human" && "text-amber-ink",
                       step.tone === "done" && "text-green-ink",
                     )}

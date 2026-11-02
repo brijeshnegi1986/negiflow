@@ -36,7 +36,7 @@ const structuredData = {
 export default function ServicesPage() {
   return (
     <>
-      <a href="#main" className="skip-link rounded-lg bg-blue px-5 py-2.5 text-sm font-semibold text-on-brand">
+      <a href="#main" className="skip-link rounded-lg bg-action px-5 py-2.5 text-sm font-semibold text-on-action">
         Skip to content
       </a>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structuredData)} />
@@ -102,7 +102,7 @@ export default function ServicesPage() {
                         <p className="mt-3 flex-1 text-pretty text-[0.9375rem] leading-relaxed text-ink-2">{a.summary}</p>
                         <p className="mt-6 flex items-center justify-between gap-3 text-sm">
                           <span className="text-ink-3">{a.customBuild ? "Custom build" : a.planLabel}</span>
-                          <span className="inline-flex items-center gap-1 font-medium text-blue-ink">
+                          <span className="inline-flex items-center gap-1 font-medium text-action-ink">
                             Learn more
                             <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                           </span>
@@ -120,7 +120,7 @@ export default function ServicesPage() {
           <Container>
             <p className="text-pretty text-base leading-relaxed text-ink-3">
               Core automations run on one of three plans; see{" "}
-              <Link href="/#pricing" className="font-medium text-blue-ink underline decoration-blue/30 underline-offset-4 hover:decoration-blue">
+              <Link href="/#pricing" className="font-medium text-action-ink underline decoration-action/30 underline-offset-4 hover:decoration-action">
                 pricing
               </Link>
               . Custom builds are scoped and quoted after a discovery call. Not sure what fits? Describe the

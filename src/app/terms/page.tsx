@@ -69,7 +69,7 @@ export default function TermsPage() {
           Questions about these terms can go to{" "}
           <a
             href="mailto:hello@negiflow.com"
-            className="text-blue underline underline-offset-2"
+            className="text-action underline underline-offset-2"
           >
             hello@negiflow.com
           </a>

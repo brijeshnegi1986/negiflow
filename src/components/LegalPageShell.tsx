@@ -18,7 +18,7 @@ export function LegalPageShell({
     <>
       <a
         href="#legal-content"
-        className="skip-link rounded-lg bg-blue px-5 py-2.5 text-sm font-semibold text-on-brand"
+        className="skip-link rounded-lg bg-action px-5 py-2.5 text-sm font-semibold text-on-action"
       >
         Skip to content
       </a>
@@ -26,7 +26,7 @@ export function LegalPageShell({
       <main id="legal-content" className="pt-36 pb-24 lg:pt-40 lg:pb-32">
         <Container>
           <div className="mx-auto max-w-2xl">
-            <span className="eyebrow text-blue">{eyebrow}</span>
+            <span className="eyebrow text-action">{eyebrow}</span>
             <h1 className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">
               {title}
             </h1>

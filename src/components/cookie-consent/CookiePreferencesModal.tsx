@@ -28,7 +28,7 @@ function Switch({
       onClick={() => onChange(!checked)}
       className={cn(
         "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors duration-200",
-        checked ? "bg-blue" : "bg-line-strong",
+        checked ? "bg-action" : "bg-line-strong",
       )}
     >
       <span
@@ -197,21 +197,21 @@ export function CookiePreferencesModal() {
               <button
                 type="button"
                 onClick={rejectOptional}
-                className="min-h-11 rounded-lg px-5 py-2.5 text-[0.9375rem] font-medium text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] transition-shadow duration-300 hover:shadow-[inset_0_0_0_1px_var(--brand-blue)]"
+                className="min-h-11 rounded-lg px-5 py-2.5 text-[0.9375rem] font-medium text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] transition-shadow duration-300 hover:shadow-[inset_0_0_0_1px_var(--action)]"
               >
                 Reject optional
               </button>
               <button
                 type="button"
                 onClick={acceptAll}
-                className="min-h-11 rounded-lg px-5 py-2.5 text-[0.9375rem] font-medium text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] transition-shadow duration-300 hover:shadow-[inset_0_0_0_1px_var(--brand-blue)]"
+                className="min-h-11 rounded-lg px-5 py-2.5 text-[0.9375rem] font-medium text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] transition-shadow duration-300 hover:shadow-[inset_0_0_0_1px_var(--action)]"
               >
                 Accept all
               </button>
               <button
                 type="button"
                 onClick={() => savePreferences({ analytics: analyticsEnabled })}
-                className="min-h-11 rounded-lg bg-linear-to-r from-blue to-blue-ink px-5 py-2.5 text-[0.9375rem] font-semibold text-on-brand transition-[filter] duration-300 hover:brightness-90"
+                className="min-h-11 rounded-lg bg-action px-5 py-2.5 text-[0.9375rem] font-semibold text-on-action transition-colors hover:bg-action-hover"
               >
                 Save preferences
               </button>

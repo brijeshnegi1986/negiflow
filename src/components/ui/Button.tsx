@@ -12,11 +12,11 @@ export type ButtonSize = "sm" | "md" | "lg";
 // and distinct hover / pressed / disabled states.
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "border border-blue bg-blue text-on-brand hover:border-blue-hover hover:bg-blue-hover active:border-blue-pressed active:bg-blue-pressed disabled:border-transparent disabled:bg-btn-disabled disabled:text-ink-4",
+    "border border-action bg-action text-on-action hover:border-action-hover hover:bg-action-hover active:border-action-pressed active:bg-action-pressed disabled:border-transparent disabled:bg-btn-disabled disabled:text-ink-4",
   secondary:
-    "border border-line bg-btn-secondary text-ink-2 hover:border-border-strong hover:bg-btn-secondary-hover active:border-border-strong active:bg-btn-secondary-pressed disabled:border-line disabled:bg-btn-disabled disabled:text-ink-4",
+    "border border-line bg-btn-secondary text-ink-2 hover:border-edge-strong hover:bg-btn-secondary-hover active:border-edge-strong active:bg-btn-secondary-pressed disabled:border-line disabled:bg-btn-disabled disabled:text-ink-4",
   tertiary:
-    "border border-transparent text-blue-ink hover:text-blue-hover active:text-blue-pressed disabled:text-ink-4",
+    "border border-transparent text-action-ink hover:text-action-hover active:text-action-pressed disabled:text-ink-4",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {

@@ -33,7 +33,7 @@ function AutomationCard({ item }: { item: Automation }) {
       <p className="mt-2 flex-1 text-pretty text-[0.9375rem] leading-relaxed text-ink-2">{item.summary}</p>
       <p className="mt-6 flex items-center justify-between gap-3 text-sm">
         <span className="text-ink-3">{custom ? "Growth or Scale plan" : `${planName(item.plan)} plan and above`}</span>
-        <span className="inline-flex items-center gap-1 font-medium text-blue-ink">
+        <span className="inline-flex items-center gap-1 font-medium text-action-ink">
           Learn more
           <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
         </span>
@@ -83,7 +83,7 @@ export function AutomationsSection() {
           </ul>
           <p className="mt-5 text-sm text-ink-3">
             Custom builds are quoted after a discovery call.{" "}
-            <Link href="/services" className="font-medium text-blue-ink underline decoration-blue/30 underline-offset-4 hover:decoration-blue">
+            <Link href="/services" className="font-medium text-action-ink underline decoration-action/30 underline-offset-4 hover:decoration-action">
               See all solutions
             </Link>
           </p>

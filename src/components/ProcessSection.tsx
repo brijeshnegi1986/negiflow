@@ -46,7 +46,7 @@ const STAGES: Stage[] = [
 const TONE = {
   neutral: { tag: "border-line-strong bg-paper text-ink-2", badge: "bg-paper-alt text-ink" },
   amber: { tag: "border-amber/30 bg-amber-tint text-amber-ink", badge: "bg-amber-tint text-amber-ink" },
-  blue: { tag: "border-blue/25 bg-blue-tint text-blue-ink", badge: "bg-blue-tint text-blue-ink" },
+  blue: { tag: "border-action/25 bg-action-tint text-action-ink", badge: "bg-action-tint text-action-ink" },
 };
 
 export function ProcessSection() {
