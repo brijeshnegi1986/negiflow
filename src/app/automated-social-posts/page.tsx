@@ -42,7 +42,7 @@ const CONTROL = [
   },
   {
     title: "Claims get checked against your brand",
-    body: "If a draft says something your brand details don't support, it's flagged before you can approve it.",
+    body: "If an AI-written draft says something your brand details don't support, it's flagged before you can approve it.",
   },
   {
     title: "AI writing is labelled as AI writing",
@@ -66,8 +66,9 @@ const INCLUDED = [
 ];
 
 const NOT_YET = [
-  "LinkedIn Company Pages. Personal profiles only for now.",
-  "Personal Facebook profiles. Pages only.",
+  "LinkedIn Company Pages. Your own personal profile only for now.",
+  "Personal Facebook profiles. Facebook Pages only.",
+  "Images on LinkedIn. LinkedIn posts go out as text.",
   "Team members. One login per account at the moment.",
 ];
 
@@ -78,11 +79,11 @@ const FAQS = [
   },
   {
     q: "Which channels does it post to?",
-    a: "LinkedIn, Facebook and Instagram today. Each post is written for the channel it's going to.",
+    a: "Your own LinkedIn profile, Facebook Pages, and Instagram professional accounts. Each post is written for the channel it's going to. More channels are on the way.",
   },
   {
     q: "Will it post without me?",
-    a: "Not until you've approved the post. After that, what happens depends on the channel and how your account is set up: some publish at the scheduled time on their own, and for others we email you when it's time so you can publish it yourself.",
+    a: "Never before you've approved it. After that it depends on the channel and your account, and the app tells you which applies to each of yours: either it publishes at the time you picked, or we email you then so you can send it yourself.",
   },
   {
     q: "Is it obvious that a post was written by AI?",
@@ -237,11 +238,10 @@ export default function AutomatedSocialPostsPage() {
             <div className="mt-14 rounded-2xl border border-line bg-surface p-6 sm:p-8">
               <h3 className="text-lg font-semibold text-ink">When a scheduled post goes out</h3>
               <p className="mt-3 max-w-3xl text-pretty leading-relaxed text-ink-2">
-                Once you&rsquo;ve approved a post and put it on the calendar, what happens at that
-                time depends on the channel and how your account is connected. Some channels publish
-                on their own. For others we email you when it&rsquo;s time, and you publish it with
-                one click. The app tells you which applies to each of your channels, so there are no
-                surprises.
+                Once you&rsquo;ve approved a post and put it on the calendar, the app tells you
+                exactly what will happen to it on each of your channels: whether it publishes at
+                that time on its own, or whether we email you so you can send it yourself. It says
+                so per channel, before the time comes, so nothing about it is a surprise.
               </p>
             </div>
           </Container>
