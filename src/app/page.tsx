@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { Navigation } from "@/components/Navigation";
+import { ChannelRail } from "@/components/ChannelRail";
 import { Footer } from "@/components/Footer";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
@@ -170,6 +171,8 @@ export default function Home() {
               </div>
               <p className="mt-5 text-sm text-ink-3">Free plan. No card needed.</p>
             </Rise>
+
+            <ChannelRail className="mt-14" />
 
             {/* The real product, lifted off the page. */}
             <Rise as="figure" delay={0.3} y={28} className="relative mx-auto mt-16 max-w-5xl lg:mt-20">
