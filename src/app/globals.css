@@ -35,12 +35,11 @@
   );
   --line-strong: var(--color-border-subtle);
   --edge-strong: var(--color-border-weak);
-  --navy: var(--color-background-inverse);
-  --navy-2: color-mix(
-    in oklab,
-    var(--color-background-inverse) 92%,
-    var(--color-content-inverse)
-  );
+  /* The site is dark throughout, so these are raised bands on the page
+     rather than the inverse of it: a touch lighter than the background,
+     which is what separates a section without drawing a line. */
+  --navy: var(--color-background-subtle);
+  --navy-2: var(--color-surface-raised);
   /* The one accent, reserved for calls to action. Orange-500 for fills;
      `action-ink` is orange-700, the cut dark enough for text and focus
      rings on a light surface. */
@@ -67,7 +66,7 @@
   --btn-disabled: var(--color-action-disabled);
   --focus: var(--color-border-focus);
 
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 /* Scopes a subtree to the dark half of the token system — used for the
@@ -284,6 +283,36 @@ body {
 
 /* Frosted header bar — tied to the `surface` token via color-mix rather
    than a hardcoded rgba. */
+/* Glass: a lifted surface that lets the page's glow show through, for
+   cards and panels on the dark page. The inset highlight along the top
+   edge is what reads as gloss; without it the blur alone looks flat. */
+.glass {
+  background:
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, white 7%, transparent),
+      color-mix(in srgb, white 2%, transparent)
+    ),
+    color-mix(in srgb, var(--surface) 55%, transparent);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 10%, transparent),
+    0 24px 64px -32px rgb(0 0 0 / 0.8);
+}
+
+/* A hairline that fades along its length, for section edges that would
+   otherwise cut straight across a dark page. */
+.rule-fade {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in srgb, white 12%, transparent),
+    transparent
+  );
+}
+
 .header-glass {
   background: color-mix(in srgb, var(--surface) 85%, transparent);
   -webkit-backdrop-filter: blur(16px);

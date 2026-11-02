@@ -16,7 +16,7 @@ const product = productBySlug("automated-social-posts")!;
 export const metadata: Metadata = pageMetadata(
   "/automated-social-posts",
   "Automated Social Post: AI social posts for small businesses",
-  "NegiFlow writes your social posts for LinkedIn, Facebook and Instagram in your business's own voice. Nothing goes out until you approve it. Free plan, no card needed.",
+  "NegiFlow writes your social posts in your business's own voice, one version for every channel you connect. Nothing goes out until you approve it. Free plan, no card needed.",
 );
 
 const STEPS = [
@@ -124,8 +124,8 @@ export default function AutomatedSocialPostsPage() {
               Your social posts, in your voice. Out when you say so.
             </h1>
             <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-ink-2 sm:text-xl">
-              Tell NegiFlow what you want to say. It writes a version for LinkedIn, Facebook and
-              Instagram in your brand&rsquo;s voice, and nothing goes out until you&rsquo;ve approved it.
+              Tell NegiFlow what you want to say. It writes a version for every channel you&rsquo;ve
+              connected, in your brand&rsquo;s voice, and nothing goes out until you&rsquo;ve approved it.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Button href={product.signUpUrl} size="lg">
@@ -190,7 +190,7 @@ export default function AutomatedSocialPostsPage() {
         </section>
 
         {/* You stay in charge — the one dark band on the page */}
-        <section aria-labelledby="control-title" className="on-dark bg-navy py-20 text-ink lg:py-28">
+        <section aria-labelledby="control-title" className="bg-navy py-20 text-ink lg:py-28">
           <Container>
             <div className="max-w-3xl">
               <p className="eyebrow text-ink-3">You stay in charge</p>

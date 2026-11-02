@@ -31,9 +31,9 @@ const geistMono = Geist_Mono({
 const title = "NegiFlow — Automated social posts for small businesses";
 // Kept under ~160 characters so Google shows it without truncation.
 const description =
-  "NegiFlow writes your social posts for LinkedIn, Facebook and Instagram in your business's own voice. Nothing goes out until you approve it. Free plan, no card.";
+  "NegiFlow writes your social posts in your business's own voice, one version for every channel you connect. Nothing goes out until you approve it. Free plan, no card.";
 const socialDescription =
-  "AI writes your social posts in your business's own voice. You approve every one before it goes anywhere.";
+  "AI writes your social posts in your business's own voice, for every channel you connect. You approve every one before it goes anywhere.";
 
 // Canonical URLs and Open Graph urls are set per page: metadata merges
 // shallowly, so anything set here would be inherited by every route.
@@ -83,8 +83,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  // NDS background/default in light mode (slate-50).
-  themeColor: "#f8fafc",
+  // NDS background/default in dark mode (neutral-950).
+  themeColor: "#0a0a0a",
 };
 
 export default function RootLayout({
@@ -95,10 +95,9 @@ export default function RootLayout({
   return (
     <html
       lang="en-AU"
-      // NDS ships light and dark modes and follows the OS unless told
-      // otherwise. This is a light site with a few deliberate dark bands,
-      // so pin it rather than inherit a dark theme nobody designed.
-      data-theme="light"
+      // The site is dark throughout, so NDS is pinned to its dark mode
+      // rather than following the reader's OS.
+      data-theme="dark"
       className={`${manrope.variable} ${publicSans.variable} ${geistMono.variable} scroll-pt-20`}
       suppressHydrationWarning
     >

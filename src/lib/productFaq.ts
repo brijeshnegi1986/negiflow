@@ -7,7 +7,7 @@ export const PRODUCT_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Which channels does it post to?",
-    a: "Your own LinkedIn profile, Facebook Pages, and Instagram professional accounts. Each post is written for the channel it's going to. More channels are on the way.",
+    a: "Whichever ones you connect. Your own LinkedIn profile, Facebook Pages and Instagram professional accounts are available on every account, and further channels including Threads and Pinterest can be switched on for yours. Each post is written for the channel it's going to.",
   },
   {
     q: "Will it post without me?",

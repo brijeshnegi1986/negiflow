@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { Navigation } from "@/components/Navigation";
-import { HeroSequence } from "@/components/HeroSequence";
 import { Footer } from "@/components/Footer";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
+import { Rise } from "@/components/ui/Rise";
+import { Check } from "@/components/ui/icons";
 import { PRODUCT_FAQS } from "@/lib/productFaq";
 import { productBySlug } from "@/lib/products";
 import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -19,25 +20,40 @@ export const metadata: Metadata = {
 
 const product = productBySlug("automated-social-posts")!;
 
-/* The homepage spotlights the product and hands off to its page for the
- * detail, rather than repeating it section by section. A second product
- * gets its own spotlight here without the page needing a redesign. */
-
 const STEPS = [
   {
-    n: "1",
+    n: "01",
     title: "Set up your brand",
-    body: "Who's speaking, who you're talking to, and what you post about.",
+    body: "Who's speaking, who you're talking to, and what you post about. It reads that every time it writes.",
   },
   {
-    n: "2",
+    n: "02",
     title: "Give it an idea",
-    body: "A line is enough. You get a post for each channel, sized for that channel.",
+    body: "A line is enough. You get a post for every channel you've connected, written to suit each one.",
   },
   {
-    n: "3",
+    n: "03",
     title: "Approve and schedule",
-    body: "Change whatever you like, approve it, then pick when it goes out.",
+    body: "Change whatever you like, approve it, then post now or drop it on the calendar.",
+  },
+];
+
+const CONTROL = [
+  {
+    title: "Nothing goes out unapproved",
+    body: "Every post sits and waits for you to read it. Approving is the only thing that sends it anywhere.",
+  },
+  {
+    title: "Claims checked against your brand",
+    body: "If an AI draft says something your brand details don't support, it's flagged before you can approve it.",
+  },
+  {
+    title: "Drafts say they're AI-written",
+    body: "In the app, an AI draft carries a line asking you to check it first, because it can get things wrong.",
+  },
+  {
+    title: "Your content isn't training data",
+    body: "Neither NegiFlow nor the AI providers behind it train models on what you write here.",
   },
 ];
 
@@ -56,10 +72,7 @@ const structuredData = {
       "@id": `${SITE_URL}/#organization`,
       name: SITE_NAME,
       url: SITE_URL,
-      logo: {
-        "@type": "ImageObject",
-        url: `${SITE_URL}/brand/logo-mark-light.svg`,
-      },
+      logo: { "@type": "ImageObject", url: `${SITE_URL}/brand/logo-mark-light.svg` },
       email: CONTACT_EMAIL,
       contactPoint: {
         "@type": "ContactPoint",
@@ -113,49 +126,81 @@ export default function Home() {
       <main id="main">
         <div id="top" />
 
-        {/* Product spotlight */}
-        <section aria-labelledby="hero-title" className="pt-32 pb-16 sm:pt-40 lg:pt-44 lg:pb-24">
-          <Container>
-            <p className="eyebrow inline-flex items-center gap-2 text-ink-3">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-ink-4" />
-              {product.fullName}
-            </p>
-            <h1
-              id="hero-title"
-              className="mt-5 max-w-4xl text-balance text-[2.5rem] leading-[1.02] font-semibold tracking-[-0.04em] text-ink sm:text-6xl lg:text-[4rem]"
-            >
-              One idea. A post for every channel. You approve it.
-            </h1>
-            <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-ink-2 sm:text-xl">
-              NegiFlow writes your social posts for LinkedIn, Facebook and Instagram in your
-              business&rsquo;s own voice. Nothing publishes until you&rsquo;ve read it and said yes.
-            </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Button href={product.signUpUrl} size="lg">
-                Start free
-              </Button>
-              <Button href={`/${product.slug}`} variant="secondary" size="lg" icon={false}>
-                See how it works
-              </Button>
-            </div>
-            <p className="mt-4 text-sm text-ink-3">Free plan. No card needed.</p>
+        {/* Hero. Dark, so the product's own dark interface sits in the page
+            rather than on top of it, and so the one orange element on screen
+            is the thing to click. */}
+        <section
+          aria-labelledby="hero-title"
+          className="relative isolate overflow-hidden bg-navy pt-28 pb-20 text-ink sm:pt-36 lg:pt-40 lg:pb-28"
+        >
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+            <div className="absolute top-[-22rem] left-1/2 h-[46rem] w-[72rem] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,105,0,0.22),rgba(255,105,0,0)_68%)] blur-3xl" />
+            <div className="absolute inset-x-0 bottom-0 h-56 bg-[linear-gradient(to_bottom,transparent,rgba(248,250,252,0.06))]" />
+          </div>
 
-            {/* The product's own review screen, not a mock-up of one. It
-                carries the whole idea in a single frame: a draft, the claim
-                check that ran against the brand, and the approve button that
-                is the only way it goes anywhere. */}
-            <div className="mt-14 lg:mt-16">
-              <HeroSequence />
-            </div>
+          <Container>
+            <Rise className="mx-auto max-w-4xl text-center" y={20}>
+              <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium tracking-wide text-ink-2 backdrop-blur">
+                <span aria-hidden="true" className="size-1.5 rounded-full bg-action" />
+                {product.fullName}
+              </p>
+              <h1
+                id="hero-title"
+                className="mt-7 text-balance text-[2.75rem] leading-[0.98] font-semibold tracking-[-0.045em] sm:text-6xl lg:text-7xl"
+              >
+                One idea. A post for every channel. You approve it.
+              </h1>
+              <p className="mx-auto mt-7 max-w-2xl text-pretty text-lg leading-relaxed text-ink-2 sm:text-xl">
+                NegiFlow writes your social posts in your business&rsquo;s own voice, one version for
+                every channel you connect, and publishes nothing until you&rsquo;ve said yes.
+              </p>
+              <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                <Button href={product.signUpUrl} size="lg" icon={false} className="w-full sm:w-auto">
+                  Start free
+                </Button>
+                <Button
+                  href={`/${product.slug}`}
+                  variant="secondary"
+                  size="lg"
+                  icon={false}
+                  className="w-full border-white/20 bg-white/5 text-ink hover:border-white/30 hover:bg-white/10 sm:w-auto"
+                >
+                  See how it works
+                </Button>
+              </div>
+              <p className="mt-5 text-sm text-ink-3">Free plan. No card needed.</p>
+            </Rise>
+
+            {/* The real product, lifted off the page. */}
+            <Rise as="figure" delay={0.3} y={28} className="relative mx-auto mt-16 max-w-5xl lg:mt-20">
+              {/* A pool of brand light under the frame, so the dark
+                  interface lifts off a dark page instead of merging with it. */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-8 -top-6 bottom-8 -z-10 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,105,0,0.35),rgba(255,105,0,0)_70%)] blur-3xl"
+              />
+              <div className="overflow-hidden rounded-xl p-1 ring-1 shadow-[0_48px_140px_-24px_rgba(0,0,0,0.9)] ring-white/12 [background:linear-gradient(to_bottom,color-mix(in_srgb,white_14%,transparent),color-mix(in_srgb,white_3%,transparent))] sm:rounded-2xl">
+                <div className="overflow-hidden rounded-lg sm:rounded-xl">
+                <Image
+                  src="/product/post-in-review.png"
+                  alt="The NegiFlow posts board. Two posts sit in a To review column, one open beside it showing the full LinkedIn draft written as Harbour Lane Bakery, with Reject and Approve buttons at the bottom."
+                  width={2560}
+                  height={1800}
+                  priority
+                  sizes="(min-width: 1024px) 1024px, 100vw"
+                    className="h-auto w-full"
+                  />
+                </div>
+              </div>
+              <figcaption className="mt-5 text-center text-sm text-ink-3">
+                Example. Posts waiting to be read, and the one open for approval.
+              </figcaption>
+            </Rise>
           </Container>
         </section>
 
-        {/* Three steps, then hand off to the product page */}
-        <section
-          id="how-it-works"
-          aria-labelledby="steps-title"
-          className="scroll-mt-24 border-t border-line py-20 lg:py-28"
-        >
+        {/* How it works */}
+        <section id="how-it-works" aria-labelledby="steps-title" className="scroll-mt-24 py-24 lg:py-32">
           <Container>
             <SectionHeading
               id="steps-title"
@@ -163,69 +208,61 @@ export default function Home() {
               title="Set it up once, then it&rsquo;s a sentence and a read-through."
               split
             />
-            <ol className="mt-14 grid gap-10 sm:grid-cols-3 sm:gap-8">
+            <ol className="mt-16 grid gap-6 lg:grid-cols-3">
               {STEPS.map((step) => (
-                <Reveal key={step.n} y={8} as="li">
-                  <div className="flex size-9 items-center justify-center rounded-lg bg-paper-alt font-mono text-sm font-semibold text-ink tabular-nums">
-                    {step.n}
+                <Reveal key={step.n} as="li">
+                  <div className="glass h-full rounded-2xl border border-white/10 p-7 transition-colors duration-300 hover:border-white/20">
+                    <span className="font-mono text-sm font-semibold tracking-wider text-action-ink tabular-nums">
+                      {step.n}
+                    </span>
+                    <h3 className="mt-5 text-xl font-semibold text-ink">{step.title}</h3>
+                    <p className="mt-3 text-pretty leading-relaxed text-ink-2">{step.body}</p>
                   </div>
-                  <h3 className="mt-5 text-xl font-semibold text-ink">{step.title}</h3>
-                  <p className="mt-3 text-pretty leading-relaxed text-ink-2">{step.body}</p>
                 </Reveal>
               ))}
             </ol>
-            {/* The real thing, after the explanation of it. */}
-            <figure className="mt-16">
-              <div className="overflow-hidden rounded-2xl border border-navy/15 shadow-[0_40px_80px_-48px_rgba(15,23,43,0.6)]">
-                <Image
-                  src="/product/post-in-review.png"
-                  alt="The NegiFlow posts board. Two posts sit in a To review column, one open beside it showing the full LinkedIn draft written as Harbour Lane Bakery, with Reject and Approve buttons at the bottom."
-                  width={1280}
-                  height={900}
-                  sizes="(min-width: 1024px) 1024px, 100vw"
-                  className="h-auto w-full"
-                />
-              </div>
-              <figcaption className="mt-4 text-sm text-ink-3">
-                Example. Posts waiting to be read, and the one open for approval.
-              </figcaption>
-            </figure>
-            <div className="mt-12">
-              <Button href={`/${product.slug}`} variant="tertiary" icon={false}>
-                See the full tour
-              </Button>
-            </div>
           </Container>
         </section>
 
-        {/* The company's one idea, shown through the product */}
-        <section aria-labelledby="control-title" className="on-dark bg-navy py-20 text-ink lg:py-28">
+        {/* Staying in charge */}
+        <section
+          aria-labelledby="control-title"
+          className="border-y border-line bg-paper-alt/60 py-24 lg:py-32"
+        >
           <Container>
-            <div className="max-w-3xl">
-              <p className="eyebrow text-ink-3">You stay in charge</p>
-              <h2
-                id="control-title"
-                className="mt-3 text-balance text-[2.25rem] leading-[1.05] font-semibold tracking-[-0.03em] sm:text-5xl"
-              >
-                AI that asks before it acts.
-              </h2>
-              <p className="mt-6 text-pretty text-lg leading-relaxed text-ink-2">
-                Most AI tools sell you the version where you stop paying attention. This one waits.
-                Every post sits until you&rsquo;ve read it, claims it can&rsquo;t back up get
-                flagged before you can approve them, and nothing you write here trains anyone&rsquo;s
-                model.
-              </p>
-              <div className="mt-9">
-                <Button href={`/${product.slug}`} variant="secondary" icon={false}>
-                  How that works
-                </Button>
-              </div>
-            </div>
+            <SectionHeading
+              id="control-title"
+              eyebrow="You stay in charge"
+              title="AI that asks before it acts."
+              intro={
+                <p>
+                  Most AI tools sell you the version where you stop paying attention. This one waits
+                  for you, every time.
+                </p>
+              }
+              split
+            />
+            <dl className="mt-16 grid gap-x-12 gap-y-10 sm:grid-cols-2">
+              {CONTROL.map((item) => (
+                <Reveal key={item.title} as="div">
+                  <dt className="flex items-start gap-3 text-lg font-semibold text-ink">
+                    <span
+                      aria-hidden="true"
+                      className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-action/15 text-action-ink"
+                    >
+                      <Check className="size-3.5" />
+                    </span>
+                    {item.title}
+                  </dt>
+                  <dd className="mt-2.5 pl-8 text-pretty leading-relaxed text-ink-2">{item.body}</dd>
+                </Reveal>
+              ))}
+            </dl>
           </Container>
         </section>
 
-        {/* Pricing teaser. Figures live on the console, never typed here. */}
-        <section id="pricing" aria-labelledby="pricing-title" className="scroll-mt-24 py-20 lg:py-28">
+        {/* Pricing */}
+        <section id="pricing" aria-labelledby="pricing-title" className="scroll-mt-24 py-24 lg:py-32">
           <Container>
             <SectionHeading
               id="pricing-title"
@@ -233,14 +270,14 @@ export default function Home() {
               title="Start on the free plan."
               intro={
                 <p>
-                  No card, and no end date. Paid plans add more brands, more channels and your own
-                  AI key. Prices are in Australian dollars, and there&rsquo;s no GST.
+                  No card, and no end date. Paid plans add more brands, more channels and your own AI
+                  key. Prices are in Australian dollars, and there&rsquo;s no GST.
                 </p>
               }
               split
             />
             <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Button href={product.signUpUrl} size="lg">
+              <Button href={product.signUpUrl} size="lg" icon={false}>
                 Start free
               </Button>
               <Button href="https://console.negiflow.com/pricing" variant="secondary" size="lg">
@@ -254,7 +291,7 @@ export default function Home() {
         <section
           id="about"
           aria-labelledby="about-title"
-          className="scroll-mt-24 border-t border-line py-20 lg:py-28"
+          className="scroll-mt-24 border-t border-line py-24 lg:py-32"
         >
           <Container>
             <SectionHeading
@@ -269,7 +306,7 @@ export default function Home() {
               }
               split
             />
-            <ul className="mt-12 grid max-w-4xl gap-4 sm:grid-cols-2">
+            <ul className="mt-14 grid max-w-4xl gap-4 sm:grid-cols-2">
               {PRINCIPLES.map((line) => (
                 <li key={line} className="text-pretty leading-relaxed text-ink-2">
                   {line}
@@ -277,8 +314,8 @@ export default function Home() {
               ))}
             </ul>
             <p className="mt-10 max-w-2xl text-pretty leading-relaxed text-ink-2">
-              We also build custom automations for businesses with repetitive manual work, scoped
-              and quoted one at a time.{" "}
+              We also build custom automations for businesses with repetitive manual work, scoped and
+              quoted one at a time.{" "}
               <Link
                 href="/services"
                 className="text-ink underline decoration-action underline-offset-4 transition-colors hover:decoration-action-hover"
@@ -291,10 +328,10 @@ export default function Home() {
         </section>
 
         {/* FAQ */}
-        <section aria-labelledby="faq-title" className="border-t border-line py-20 lg:py-28">
+        <section aria-labelledby="faq-title" className="border-t border-line py-24 lg:py-32">
           <Container>
             <SectionHeading id="faq-title" eyebrow="Questions" title="Before you start." />
-            <div className="mt-12 max-w-3xl">
+            <div className="mt-14 max-w-3xl">
               {PRODUCT_FAQS.map((faq) => (
                 <details key={faq.q} className="group border-b border-line py-5">
                   <summary className="flex cursor-pointer items-center justify-between gap-6 text-lg font-semibold text-ink">
@@ -313,13 +350,19 @@ export default function Home() {
           </Container>
         </section>
 
-        {/* Final call to action */}
-        <section aria-labelledby="cta-title" className="border-t border-line py-20 lg:py-28">
+        {/* Closing action, bookending the dark hero */}
+        <section
+          aria-labelledby="cta-title"
+          className="relative isolate overflow-hidden bg-navy py-24 text-ink lg:py-32"
+        >
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+            <div className="absolute bottom-[-20rem] left-1/2 h-[34rem] w-[60rem] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,105,0,0.2),rgba(255,105,0,0)_68%)] blur-3xl" />
+          </div>
           <Container>
-            <div className="max-w-3xl">
+            <div className="mx-auto max-w-2xl text-center">
               <h2
                 id="cta-title"
-                className="text-balance text-[2.25rem] leading-[1.05] font-semibold tracking-[-0.03em] text-ink sm:text-5xl"
+                className="text-balance text-[2.25rem] leading-[1.03] font-semibold tracking-[-0.03em] sm:text-5xl"
               >
                 Write your first post today.
               </h2>
@@ -327,8 +370,8 @@ export default function Home() {
                 Set your brand up, give it an idea, and read what comes back. Whether it goes
                 anywhere is up to you.
               </p>
-              <div className="mt-9">
-                <Button href={product.signUpUrl} size="lg">
+              <div className="mt-10">
+                <Button href={product.signUpUrl} size="lg" icon={false}>
                   Start free
                 </Button>
               </div>
