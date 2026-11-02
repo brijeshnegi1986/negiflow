@@ -28,7 +28,7 @@ export function WhySection() {
         <div className="lg:col-span-5">
           <Reveal>
             <p className="eyebrow inline-flex items-center gap-2 text-ink-3">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-amber" />
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-ink-4" />
               Why NegiFlow
             </p>
           </Reveal>

@@ -45,7 +45,7 @@ export default function ServicesPage() {
         <section aria-labelledby="services-title" className="pt-32 pb-12 sm:pt-40">
           <Container>
             <p className="eyebrow inline-flex items-center gap-2 text-ink-3">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-amber" />
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-ink-4" />
               Solutions
             </p>
             <h1

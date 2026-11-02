@@ -56,12 +56,6 @@
   /* Near-black on orange, about 7:1 — NDS deliberately doesn't use white
      here, which would fail AA on an orange-500 fill. */
   --on-action: var(--color-content-on-primary);
-  /* Attention markers that are not calls to action. Orange is the CTA
-     colour now, so these use the warning status instead of a second brand
-     accent. The remaining usages still need reviewing one by one. */
-  --brand-amber: var(--color-status-warning);
-  --brand-amber-ink: var(--color-status-warning);
-  --brand-amber-tint: var(--color-status-warning-subtle);
   /* Workflow-execution / success states only (diagram nodes, connections,
      status ticks) — not a general brand accent. */
   --brand-green: var(--color-status-success);
@@ -136,8 +130,6 @@
     var(--brand-color-primary-dark) 20%,
     transparent
   );
-  --brand-amber-ink: var(--amber-400);
-  --brand-amber-tint: color-mix(in srgb, var(--amber-500) 18%, transparent);
   --brand-green-ink: var(--green-400);
   --brand-green-tint: color-mix(in srgb, var(--green-500) 16%, transparent);
   --btn-secondary: color-mix(
@@ -186,9 +178,6 @@
   --color-action-ink: var(--action-ink);
   --color-action-tint: var(--action-tint);
   --color-on-action: var(--on-action);
-  --color-amber: var(--brand-amber);
-  --color-amber-ink: var(--brand-amber-ink);
-  --color-amber-tint: var(--brand-amber-tint);
   --color-green: var(--brand-green);
   --color-green-ink: var(--brand-green-ink);
   --color-green-tint: var(--brand-green-tint);

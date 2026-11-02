@@ -7,7 +7,7 @@ type Stage = {
   n: string;
   title: string;
   cost: string;
-  tone: "neutral" | "amber" | "blue";
+  tone: "neutral" | "setup" | "ongoing";
   description: string;
   youDo: string;
 };
@@ -29,7 +29,7 @@ const STAGES: Stage[] = [
     n: "2",
     title: "We build it for you",
     cost: "One-time setup",
-    tone: "amber",
+    tone: "setup",
     description: "We design the workflow, connect it to your tools and test it on real scenarios.",
     youDo: "Approve the design and give us access to your tools.",
   },
@@ -37,7 +37,7 @@ const STAGES: Stage[] = [
     n: "3",
     title: "We keep it running",
     cost: "Monthly plan",
-    tone: "blue",
+    tone: "ongoing",
     description: "It goes live, and we monitor, support and improve it every month.",
     youDo: "Approve anything the workflow flags for a person.",
   },
@@ -45,8 +45,10 @@ const STAGES: Stage[] = [
 
 const TONE = {
   neutral: { tag: "border-line-strong bg-paper text-ink-2", badge: "bg-paper-alt text-ink" },
-  amber: { tag: "border-amber/30 bg-amber-tint text-amber-ink", badge: "bg-amber-tint text-amber-ink" },
-  blue: { tag: "border-action/25 bg-action-tint text-action-ink", badge: "bg-action-tint text-action-ink" },
+  // The one-time stage is told apart by weight rather than a second
+  // accent colour: the cost line beside it already says which is which.
+  setup: { tag: "border-ink-4 bg-paper-alt text-ink", badge: "bg-paper-alt text-ink" },
+  ongoing: { tag: "border-action/25 bg-action-tint text-action-ink", badge: "bg-action-tint text-action-ink" },
 };
 
 export function ProcessSection() {

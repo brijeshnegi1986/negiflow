@@ -50,7 +50,7 @@ function PlanCard({ plan }: { plan: Plan }) {
 
       <div className="border-t border-dashed border-line-strong bg-paper px-6 py-5 sm:px-7">
         <div className="flex items-center justify-between gap-3">
-          <span className="rounded bg-amber-tint px-1.5 text-xs leading-5 font-semibold text-amber-ink">
+          <span className="rounded bg-paper-alt px-1.5 text-xs leading-5 font-semibold text-ink-2">
             One-time implementation
           </span>
         </div>

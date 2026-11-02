@@ -9,7 +9,7 @@ export function Hero() {
     <section aria-labelledby="hero-title" className="relative pt-32 pb-16 sm:pt-40 lg:pt-44 lg:pb-24">
       <Container>
         <p className="eyebrow inline-flex items-center gap-2 text-ink-3">
-          <span aria-hidden="true" className="size-1.5 rounded-full bg-amber" />
+          <span aria-hidden="true" className="size-1.5 rounded-full bg-ink-4" />
           Australian AI automation agency
         </p>
 

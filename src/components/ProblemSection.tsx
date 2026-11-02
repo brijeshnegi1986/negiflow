@@ -58,7 +58,7 @@ function FlowColumn({
                   className={cn(
                     "mt-3 size-2.5 shrink-0 rounded-full border-2",
                     after ? "border-action bg-surface" : "border-ink-4 bg-paper-alt",
-                    step.tone === "human" && "border-amber",
+                    step.tone === "human" && "border-ink",
                     step.tone === "done" && "border-green bg-green",
                   )}
                 />
@@ -92,7 +92,7 @@ function FlowColumn({
                       "shrink-0 text-xs font-semibold",
                       step.label === "NegiFlow" ? "text-on-action/80" : "text-ink-3",
                       step.tone === "ai" && "text-action-ink",
-                      step.tone === "human" && "text-amber-ink",
+                      step.tone === "human" && "text-ink",
                       step.tone === "done" && "text-green-ink",
                     )}
                   >

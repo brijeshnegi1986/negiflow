@@ -14,14 +14,16 @@ type Node = {
   detail: React.ReactNode;
 };
 
-function Chip({ children, tone }: { children: React.ReactNode; tone?: "blue" | "amber" | "green" }) {
+function Chip({ children, tone }: { children: React.ReactNode; tone?: "blue" | "human" | "green" }) {
   return (
     <span
       className={cn(
         "inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-xs leading-4 font-medium",
         !tone && "border-line bg-paper text-ink-2",
         tone === "blue" && "border-action/20 bg-action-tint text-action-ink",
-        tone === "amber" && "border-amber/25 bg-amber-tint text-amber-ink",
+        // A person's step reads as the solid one rather than a second
+        // accent colour: stronger edge and full-strength ink.
+        tone === "human" && "border-edge-strong bg-surface text-ink",
         tone === "green" && "border-green/25 bg-green-tint text-green-ink",
       )}
     >
@@ -84,7 +86,7 @@ const NODES: Node[] = [
     tone: "human",
     label: "Your approval, when required",
     icon: "person",
-    detail: <Chip tone="amber">Waits for a person on anything unusual</Chip>,
+    detail: <Chip tone="human">Waits for a person on anything unusual</Chip>,
   },
   {
     id: "response",
@@ -201,7 +203,7 @@ export function HeroWorkflow() {
                       className={cn(
                         "hidden shrink-0 text-xs font-semibold sm:inline",
                         node.tone === "ai" && "text-action-ink",
-                        node.tone === "human" && "text-amber-ink",
+                        node.tone === "human" && "text-ink",
                       )}
                     >
                       {node.tag}
