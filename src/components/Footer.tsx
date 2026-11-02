@@ -1,10 +1,14 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Container } from "./ui/Container";
 import { Logomark } from "./ui/Logomark";
 import { Button } from "./ui/Button";
 import { CookiePreferencesTrigger } from "./cookie-consent/CookiePreferencesTrigger";
-import { APP_LOGIN_URL, BOOKING_URL, CONTACT_EMAIL } from "@/lib/site";
+import { APP_LOGIN_URL, CONTACT_EMAIL } from "@/lib/site";
 import { CATEGORIES, getService, serviceInfo } from "@/lib/services";
+import { productBySlug } from "@/lib/products";
+
+const PRODUCT = productBySlug("automated-social-posts")!;
 
 // The footer can't list all 17 solutions, so it links each category plus
 // the most-searched ones; /services lists everything.
@@ -31,13 +35,13 @@ export function Footer() {
       <Container className="py-14 lg:py-16">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-4">
-            <Logomark variant="light" className="h-8 w-auto" />
+            <Logomark variant="on-dark" className="h-8 w-auto" />
             <p className="mt-5 max-w-sm text-pretty text-lg font-semibold leading-snug">
               Practical AI automation, built and run for you.
             </p>
             <div className="mt-6">
-              <Button href={BOOKING_URL} size="md">
-                Book a Call
+              <Button href={PRODUCT.signUpUrl} size="md" icon={false}>
+                Start free
               </Button>
             </div>
           </div>
@@ -122,6 +126,22 @@ export function Footer() {
           </nav>
         </div>
       </Container>
+
+      {/* The lockup at full width, closing the page. Hidden from assistive
+          technology: the footer has already named the company twice, so
+          this is a flourish rather than something to read again. It is
+          clipped by the footer's edge and fades into it, so it reads as
+          part of the page rather than a banner sitting on top of one. */}
+      <div aria-hidden="true" className="relative mt-4 overflow-hidden">
+        <Image
+          src="/brand/logo-on-dark.svg"
+          alt=""
+          width={898}
+          height={175}
+          unoptimized
+          className="w-full translate-y-[12%] scale-[1.04] opacity-[0.14] select-none mask-[linear-gradient(to_bottom,black_55%,transparent)]"
+        />
+      </div>
     </footer>
   );
 }
