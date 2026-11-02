@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Navigation } from "@/components/Navigation";
 import { ChannelRail } from "@/components/ChannelRail";
+import { AudienceStack } from "@/components/AudienceStack";
 import { Footer } from "@/components/Footer";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
@@ -285,31 +286,7 @@ export default function Home() {
               }
               split
             />
-            <ul className="mt-16 grid gap-6 md:grid-cols-2">
-              {AUDIENCES.map((audience, i) => (
-                <Rise key={audience.who} as="li" delay={i * 0.06}>
-                  <div className="glass h-full rounded-2xl border border-white/10 p-7 transition-colors duration-300 hover:border-white/20 lg:p-8">
-                    <h3 className="text-xl font-semibold text-ink">{audience.who}</h3>
-                    <p className="mt-2 text-pretty leading-relaxed text-ink-2">{audience.line}</p>
-                    <ul className="mt-6 space-y-3">
-                      {audience.points.map((point) => (
-                        <li key={point} className="flex items-start gap-3">
-                          <span
-                            aria-hidden="true"
-                            className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-action/15 text-action-ink"
-                          >
-                            <Check className="size-3.5" />
-                          </span>
-                          <span className="text-pretty text-sm leading-relaxed text-ink-2">
-                            {point}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </Rise>
-              ))}
-            </ul>
+            <AudienceStack audiences={AUDIENCES} />
           </Container>
         </section>
 

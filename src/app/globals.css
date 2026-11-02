@@ -301,6 +301,23 @@ body {
     0 24px 64px -32px rgb(0 0 0 / 0.8);
 }
 
+/* The same gloss over an opaque fill, for cards that sit on top of other
+   cards. `.glass` lets whatever is behind it read through, which is right
+   over the page and wrong over a stack: the card underneath shows through
+   the one covering it. */
+.glass-solid {
+  background:
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, white 7%, transparent),
+      color-mix(in srgb, white 2%, transparent)
+    ),
+    var(--surface);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 10%, transparent),
+    0 32px 80px -40px rgb(0 0 0 / 0.9);
+}
+
 /* A hairline that fades along its length, for section edges that would
    otherwise cut straight across a dark page. */
 .rule-fade {
