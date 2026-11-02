@@ -58,6 +58,14 @@ export function Navigation() {
         </div>
 
         <div className="flex items-center gap-2">
+          {/* Existing customers had no way back in from a desktop header:
+              the log-in link only appeared in the mobile menu and footer. */}
+          <a
+            href={APP_LOGIN_URL}
+            className="hidden rounded-lg px-3 py-2 text-sm font-medium text-ink-2 transition-colors duration-200 hover:bg-paper-alt hover:text-ink lg:inline-flex"
+          >
+            Log in
+          </a>
           <Button href={BOOKING_URL} size="sm" className="hidden sm:inline-flex">
             Book a Call
           </Button>
@@ -105,7 +113,7 @@ export function Navigation() {
                   Describe My Workflow
                 </Button>
                 <Button href={APP_LOGIN_URL} variant="tertiary" className="w-full">
-                  Client log in
+                  Log in
                 </Button>
               </div>
             </Container>

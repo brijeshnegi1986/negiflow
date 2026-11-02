@@ -93,7 +93,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="rounded text-sm text-ink-2 transition-colors hover:text-ink"
                 >
-                  Client log in
+                  Log in
                 </a>
               </li>
               <li>
