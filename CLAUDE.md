@@ -4,6 +4,8 @@ This is the NegiFlow marketing website.
 
 Read `AGENTS.md` before making changes and follow the project requirements defined there.
 
+The agreed positioning, information architecture and roadmap are in `docs/strategy/2026-11-02-product-led-website-strategy.md`. Read it before any work touching positioning, navigation, the homepage, pricing or the brand.
+
 Also follow the workspace-level instructions in:
 
 ```text
@@ -80,9 +82,11 @@ Write like a knowledgeable person explaining practical technology to a business 
 
 Prefer:
 
-> We automate the repetitive work around your business so your team can focus on the work that actually needs people.
+> Tell Clockwork what you want to say. It writes a version for LinkedIn, Facebook and Instagram in your brand's voice, and nothing goes out until you approve it.
 
 over vague AI marketing language.
+
+Always put approval before automation: "you approve it, then it runs like clockwork". Never "set and forget".
 
 Be:
 
@@ -102,12 +106,16 @@ Avoid:
 * Overly polished corporate language
 * Fake urgency
 * Unsupported ROI claims
+* "Set and forget", or anything implying the AI acts unsupervised
+* Numbers you cannot prove: time saved, customer counts, posts published, ROI
 
 ---
 
 ## 4. Positioning
 
-Keep NegiFlow positioned as an **AI implementation and automation partner**.
+Keep NegiFlow positioned as a **product company**: AI products for small businesses, where the AI does the busywork and the customer makes the calls.
+
+The first product is **NegiFlow Clockwork**. Custom automation is a secondary line, never the headline.
 
 The site should communicate:
 
@@ -117,13 +125,16 @@ When adding a feature or section, ask:
 
 * What business problem does this solve?
 * Who would use it?
-* What does the automation actually do?
-* What happens automatically?
-* Where does a human remain involved?
-* What does the client need to provide?
-* What does the client get?
+* What does the product actually do?
+* What happens automatically, and on which channel?
+* Where does the customer stay in control?
+* What does the customer need to provide?
+* What do they get?
+* Has this actually shipped?
 
 If the answer is unclear, improve the explanation rather than adding more marketing language.
+
+If the last answer is no, do not build the section. The product status rules are in `AGENTS.md` section 6.
 
 ---
 
@@ -147,9 +158,9 @@ Follow the AI model rules in the workspace-level `CLAUDE.md`.
 
 For UI work:
 
-* Reuse existing components.
-* Preserve the established NegiFlow visual language.
-* Use the existing brand colors unless the task explicitly changes them.
+* Reuse existing components, and prefer NDS components over new local ones.
+* Follow the brand direction in `AGENTS.md` section 15: a neutral ink parent brand, with orange reserved for the main call to action.
+* Do not reintroduce the retired blue palette.
 * Check desktop and mobile behavior.
 * Consider accessibility.
 * Consider loading, empty, error, and success states where applicable.
@@ -181,10 +192,11 @@ Pricing is part of NegiFlow's product communication.
 
 When changing pricing content:
 
-* Use the pricing already defined by the project/business requirements.
+* Read Clockwork plan data from the platform. Never type a plan price into this repository.
 * Do not invent new prices.
-* Make recurring costs clear.
-* Distinguish implementation fees from recurring service costs.
+* Make recurring costs clear, and state that prices are in Australian dollars with no GST.
+* Lead with the free plan: no card, no end date.
+* Keep custom automation as "scoped and quoted", with no published fees.
 * Distinguish NegiFlow charges from third-party usage costs where relevant.
 
 If the requested pricing conflicts with existing business requirements, flag the conflict before changing it.

@@ -4,9 +4,15 @@
 
 This repository contains the NegiFlow marketing website.
 
-NegiFlow is an AI implementation and automation business that helps businesses identify, design, and implement practical AI agents and automated workflows around the way their business actually works.
+NegiFlow makes AI products for small businesses. The AI does the busywork; the customer makes the calls.
 
-The website should communicate that NegiFlow is a **practical AI implementation partner**, not a generic AI tools catalogue or an AI hype website.
+Its first product is **NegiFlow Clockwork**: it writes social posts in a business's own voice, waits for approval, then publishes them to LinkedIn, Facebook and Instagram.
+
+Custom automation work continues as a secondary line. It is not what the website leads with.
+
+The website should communicate that NegiFlow is a **product company with a point of view**, not an automation agency, a generic AI tools catalogue or an AI hype website.
+
+The agreed positioning, information architecture, visual direction and roadmap are in `docs/strategy/2026-11-02-product-led-website-strategy.md`. Decisions D1–D6 in section 13 of that document are settled. Do not reopen them unless asked.
 
 ---
 
@@ -28,29 +34,32 @@ The website should communicate that NegiFlow is a **practical AI implementation 
 
 The core positioning is:
 
-> NegiFlow helps businesses identify, design and implement practical AI agents and automated workflows around the way their business actually works.
+> NegiFlow makes AI products for small businesses. The AI does the busywork; you make the calls.
+
+The brand's central idea is **AI that asks before it acts**. Every product inherits it.
 
 The brand should communicate:
 
-* Practical AI implementation
-* Business automation
-* AI agents
-* Workflow automation
-* Integration with existing business processes
-* Reduced repetitive manual work
+* Useful AI products, not AI experiments
+* Approval before action: nothing goes out until the customer says so
+* Work that sounds like the customer, not like a robot
+* Plain speech about what the software can and cannot do
+* An Australian business, priced in AUD
 * Clear business value
-* Human oversight where appropriate
-* Implementation rather than AI experimentation for its own sake
 
 The website should reinforce the principle:
 
 > Not AI for the sake of AI.
+
+Do not lead with automation-agency positioning. Custom automation is a secondary line (section 6).
 
 Do not position NegiFlow as a generic chatbot company.
 
 Do not make the website feel like an AI model marketplace.
 
 Do not imply that every business needs AI.
+
+Do not write "set and forget", or any phrasing that suggests the AI acts without approval. It contradicts both the product and the brand.
 
 ---
 
@@ -71,18 +80,18 @@ Do not turn the NegiFlow website into a personal portfolio.
 
 ## 4. Target Customers
 
-NegiFlow may serve:
+Clockwork is for **small businesses that have to post on social media and have no marketing team.** Typically:
 
-* Startups
-* Growing businesses
-* Mid-sized businesses
-* Non-technical businesses
-* Businesses with repetitive manual workflows
-* Businesses that want practical AI implementation without building an AI team internally
+* Owner-operators and sole traders
+* Small service businesses: trades, clinics, cafés, studios, small agencies
+* Businesses where the owner writes the posts themselves, usually at night
+* Businesses already paying someone to post, who want more control over it
 
-Do not assume that all customers have the same technical maturity.
+The custom automation line serves larger businesses with repetitive manual workflows.
 
-Copy should explain complex AI concepts in plain business language.
+Do not assume customers are technical. Most are not.
+
+Copy should explain AI concepts in plain business language, and must never assume the reader knows what a prompt, a model or a token is.
 
 ---
 
@@ -90,13 +99,17 @@ Copy should explain complex AI concepts in plain business language.
 
 The website should answer quickly:
 
-1. What is NegiFlow?
+1. What does Clockwork do?
 2. Who is it for?
-3. What business problems can it solve?
-4. What can NegiFlow implement?
-5. How does the engagement work?
-6. What does it cost?
-7. How can a potential client get started?
+3. What does it cost, and is there a free plan?
+4. What happens automatically, and what stays with me?
+5. Which channels does it support?
+6. How do I start?
+7. Who is NegiFlow, and what do they stand for? Lower down the page, never in the hero.
+
+The name "Clockwork" always appears with a descriptor on first mention, in page titles and in metadata, for example "NegiFlow Clockwork — AI social posts for small businesses". A distinctive name cannot carry comprehension or search on its own.
+
+Use one term per thing: brand (not profile), channel (not account), AI post (as the plans define it).
 
 Prioritize clarity over cleverness.
 
@@ -113,12 +126,35 @@ Prefer concrete explanations of what the automation actually does.
 
 ---
 
-## 6. Services
+## 6. Products & Services
 
-Potential NegiFlow services include practical business automation such as:
+### The product catalogue
+
+One product: **NegiFlow Clockwork.**
+
+Market only what has shipped. For Clockwork that currently means brands and brand voice, AI and manual post creation, a version per channel, tone and length options, claim and safety checks, review and approval, image upload with per-channel cropping, the calendar, automatic publishing on Facebook and Instagram, reminder publishing on LinkedIn, retries, connection-expiry warnings, multiple brands on paid plans, and bring-your-own AI key on paid plans.
+
+Do not market any of the following, because they are not available: Threads, Pinterest, Google Business Profile, LinkedIn Company Pages, personal Facebook profiles, team members, or Team and Organisation plans.
+
+### Product status rules
+
+| Status | Where it may appear | Rules |
+| --- | --- | --- |
+| `available` | Navigation, homepage tile, full product page, sitemap | Only shipped features, as described in the product's own docs |
+| `beta` | Product page with a Beta badge; homepage tile optional | State who can use it and what is missing |
+| `announced` | A launch page or post only. Never in navigation, never as a homepage tile | Only once a launch window is committed. Describe the problem, not the features |
+
+There are no "coming soon" tiles without a committed launch window. This applies to unreleased channels inside Clockwork as much as to whole products.
+
+Describing a product, feature, channel or plan that does not exist is the most serious content error possible in this repository.
+
+### Custom automation (secondary line)
+
+Custom automation continues, reachable from the footer and the About page, never from the header. The existing service pages stay for their search value.
+
+That work includes practical business automation such as:
 
 * AI content workflows
-* Social content automation
 * Invoice workflows
 * Lead management
 * Customer feedback processing
@@ -131,6 +167,8 @@ Potential NegiFlow services include practical business automation such as:
 * AI-assisted operational processes
 
 These are examples, not a fixed service catalogue.
+
+The Content Engine service is retired. It sold the same capability as Clockwork at roughly eighteen times the price. `/services/ai-content-automation` redirects to the Clockwork page.
 
 Do not invent services, integrations, capabilities, client results, or guarantees.
 
@@ -237,14 +275,19 @@ When privacy requirements are unclear, flag them rather than making assumptions.
 
 Pricing is an important part of the NegiFlow website.
 
+**Clockwork prices are never typed into this repository.** The website reads plan data from the platform, so the site and the app cannot disagree. A hard-coded plan price is a bug, not a shortcut.
+
 Where pricing is displayed:
 
 * Keep it clear and easy to understand.
-* Distinguish implementation/setup costs from recurring subscription or automation costs where applicable.
+* Lead with the free plan: no card, no end date.
+* State the currency. Prices are in Australian dollars, and no GST applies.
 * Distinguish NegiFlow fees from third-party AI/API/infrastructure costs when relevant.
 * Do not invent prices.
 * Do not hide material recurring costs.
 * Do not describe a service as free when ongoing infrastructure or API costs exist.
+
+Custom automation is **scoped and quoted**. Do not publish setup fees or monthly plan prices for it. The old published agency plan names clashed with Clockwork plan names, which is how "Growth" came to mean two different prices. That must not happen again.
 
 Pricing should be easy for a non-technical business owner to understand.
 
@@ -309,17 +352,22 @@ Humanization must not change factual claims.
 
 ## 14. Conversion & UX
 
-The website should make it easy for a potential client to understand the next step.
+Every screen has one main action. On product pages that action is **Start free**.
 
-Use clear calls to action such as appropriate:
+| Context | Call to action |
+| --- | --- |
+| The main action, everywhere | **Start free** |
+| Secondary | See how it works / See plans |
+| Existing users | Log in |
+| Custom automation pages only | Talk to us |
 
-* Get started
-* Book a consultation
-* See how it works
-* Explore automation
-* Talk to NegiFlow
+Rules:
 
-Do not overload every section with calls to action.
+* One name per action. Never mix "Start free" and "Get started" on the same site.
+* "Book a Call" does not belong in the main navigation.
+* Log in must be visible on desktop, not hidden in the mobile menu and the footer.
+* Do not overload every section with calls to action. Some sections exist to build belief and carry no action at all.
+* Carry `?product=clockwork` and any UTM parameters through to the console, so attribution survives the move between domains.
 
 Important conversion paths should be obvious and accessible.
 
@@ -335,17 +383,36 @@ Forms should:
 
 ## 15. Design Direction
 
-NegiFlow should look like a credible modern technology/automation business without becoming a generic AI website.
+The direction is **calm precision**. The premium feel comes from restraint: generous white space, large confident type, one idea per screen, the real product as the imagery, and almost no decoration.
 
-Use the existing NegiFlow visual identity.
+The website and the platform share one design system, NDS (`@jeshapps/nds`). Website-only needs, such as display type sizes and marketing section blocks, belong in NDS as a marketing layer, not as one-off CSS in this repository.
 
-Primary brand references:
+### Colour
 
-* Primary: `#1A6FD4`
-* Dark: `#1E2235`
-* Accent: `#D97706`
+A neutral parent brand, with one accent per product.
 
-Do not arbitrarily change the brand palette.
+* Parent brand: near-black ink on white and cool greys. Ink is approximately `#0F172B`.
+* Clockwork accent: `#FF6900`, with `#CA3500` for orange text.
+* Orange is reserved for the main call to action. Nothing else uses it.
+* Links are black and underlined.
+* Dark bands are used sparingly: at most one per page.
+* Status colours come from NDS and always carry words, never colour alone.
+
+The former palette (`#1A6FD4`, `#1E2235`, `#D97706`) is retired. Do not reintroduce it.
+
+Do not arbitrarily change the brand palette, and do not reach for the purple-and-cyan palette that most AI products use.
+
+### Typography
+
+Match the app, so screenshots and pages feel like one product.
+
+* Headings: Manrope
+* Body: Public Sans, 16px minimum on phones
+* Prices, times and counts: Geist Mono, tabular figures
+
+Inter is retired.
+
+### Feel
 
 The design should feel:
 
@@ -366,7 +433,24 @@ Avoid excessive:
 * Decorative animations
 * Stock AI imagery
 
-The interface should communicate the business value of automation rather than simply showing that the website is technically sophisticated.
+### Imagery
+
+* Show the product's own interface, in a clean frame. No fake laptops or device mock-ups.
+* Sample posts use clearly fictional businesses and are labelled "Example".
+* Channel logos follow LinkedIn's and Meta's brand guidelines.
+* No stock photos of people at laptops, no robots, no neural networks, no glowing gradients.
+* Real customer posts and real people only with permission, and only if genuinely real.
+
+### Motion
+
+Motion is used only where it explains something: an idea becoming posts, a draft becoming approved, approved becoming scheduled.
+
+* Animate `transform` and `opacity` only. No layout shift.
+* Every animated moment has a still final state, shown immediately under reduced motion.
+* No entrance animations on every section, no scroll-jacking, no parallax, no animated gradients, no autoplaying video with sound.
+* Demos loop at most twice, then rest on the final frame, with a visible pause and replay control.
+
+The interface should communicate what the product does, rather than showing that the website is technically sophisticated.
 
 ---
 
