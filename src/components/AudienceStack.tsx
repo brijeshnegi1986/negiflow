@@ -77,6 +77,11 @@ function StickyCard({ audience, index }: { audience: Audience; index: number }) 
   // makes it translucent, and a translucent card in a stack shows the one
   // underneath straight through it.
   const scrim = useTransform(scrollYProgress, [0, 1], [0, 0.55]);
+  // Brand light pools under whichever card is in front and drains away as
+  // the next one covers it, so the eye is told which card is current
+  // without anything moving.
+  const glow = useTransform(scrollYProgress, [0, 0.65], [1, 0]);
+  const edge = useTransform(scrollYProgress, [0, 0.5], [0.85, 0]);
 
   return (
     <li
@@ -92,7 +97,19 @@ function StickyCard({ audience, index }: { audience: Audience; index: number }) 
       }}
     >
       <motion.div className="relative" style={{ scale, transformOrigin: "center top" }}>
+        {/* Behind the card, so it reads as light coming off it. */}
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-6 -bottom-6 -z-10 h-40 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,105,0,0.45),rgba(255,105,0,0)_70%)] blur-3xl"
+          style={{ opacity: glow }}
+        />
         <Card audience={audience} />
+        {/* A lit top edge on the current card, fading as it is covered. */}
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-10 top-0 h-px rounded-full bg-[linear-gradient(to_right,transparent,rgba(255,105,0,0.9),transparent)]"
+          style={{ opacity: edge }}
+        />
         <motion.div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 rounded-3xl bg-black"

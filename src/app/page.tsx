@@ -13,7 +13,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Rise } from "@/components/ui/Rise";
 import { Check } from "@/components/ui/icons";
 import { AUTOMATIONS } from "@/lib/offerings";
-import { servicePath } from "@/lib/services";
+import { CATEGORIES, serviceInfo, servicePath, servicesInCategory } from "@/lib/services";
 import { FAQS } from "@/lib/faq";
 import { productBySlug } from "@/lib/products";
 import { BOOKING_URL, CONTACT_EMAIL, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -29,13 +29,18 @@ const product = productBySlug("automated-social-posts")!;
  * Automated Social Post is one product inside it and gets a spotlight
  * here plus its own page, rather than taking over the front door. */
 
-// The stack reads from the real automation data, so the cards can't drift
-// from what each solution page says.
-const AUTOMATION_CARDS = AUTOMATIONS.map((a) => ({
-  who: a.name,
-  line: a.summary,
-  points: a.includes.slice(0, 3),
-  href: servicePath(a.id),
+/* The three kinds of work, read from the service catalogue so the cards
+ * and the solution pages cannot drift apart. Showing categories rather
+ * than the six core automations is what puts the chatbots and the agents
+ * on the homepage: the receptionist answers calls, so voice is in here
+ * too, under AI agents. */
+const CATEGORY_CARDS = CATEGORIES.map((c) => ({
+  who: c.label,
+  line: c.description,
+  points: servicesInCategory(c.id)
+    .slice(0, 4)
+    .map((s) => serviceInfo(s).name),
+  href: `/services#${c.id}`,
 }));
 
 const STAGES = [
@@ -217,7 +222,7 @@ export default function Home() {
               }
               split
             />
-            <AudienceStack audiences={AUTOMATION_CARDS} />
+            <AudienceStack audiences={CATEGORY_CARDS} />
             <div className="mt-12">
               <Button href="/services" variant="tertiary" icon={false}>
                 See all solutions
