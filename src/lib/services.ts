@@ -723,7 +723,7 @@ export function serviceInfo(service: ServiceContent): SolutionInfo {
       includes: service.includes,
       suitableFor: service.suitableFor,
       icon: service.icon,
-      cta: "Discuss Your Build",
+      cta: "Discuss your build",
       planLabel: CUSTOM_BUILD_LABEL,
       customBuild: true,
     };

@@ -114,7 +114,7 @@ export default async function ServicePage({ params }: Props) {
                     {automation.cta}
                   </InterestButton>
                   <Button href="/#pricing" variant="secondary" size="lg">
-                    See Pricing
+                    See pricing
                   </Button>
                 </div>
               </div>

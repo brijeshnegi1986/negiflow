@@ -31,7 +31,7 @@ export const AUTOMATIONS: Automation[] = [
       "Workflow triggers",
       "Monitoring",
     ],
-    cta: "Get Started",
+    cta: "Get started",
     icon: "envelope",
   },
   {
@@ -49,7 +49,7 @@ export const AUTOMATIONS: Automation[] = [
       "Exception handling",
       "Monitoring",
     ],
-    cta: "Get Started",
+    cta: "Get started",
     icon: "calendar",
   },
   {
@@ -65,7 +65,7 @@ export const AUTOMATIONS: Automation[] = [
       "Follow-up workflows",
       "Monitoring",
     ],
-    cta: "Get Started",
+    cta: "Get started",
     icon: "extract",
   },
   {
@@ -81,7 +81,7 @@ export const AUTOMATIONS: Automation[] = [
       "Scheduling and distribution",
       "Monitoring",
     ],
-    cta: "Get Started",
+    cta: "Get started",
     icon: "layout",
   },
   {
@@ -97,7 +97,7 @@ export const AUTOMATIONS: Automation[] = [
       "Reporting",
       "Summaries",
     ],
-    cta: "Get Started",
+    cta: "Get started",
     icon: "chart",
   },
   {
@@ -115,7 +115,7 @@ export const AUTOMATIONS: Automation[] = [
       "Monitoring",
       "Ongoing optimisation",
     ],
-    cta: "Discuss Your Workflow",
+    cta: "Discuss your workflow",
     icon: "bulb",
   },
 ];
@@ -150,7 +150,7 @@ export const PLANS: Plan[] = [
       "Monthly optimisation",
       "Email support",
     ],
-    cta: "Get Started",
+    cta: "Get started",
   },
   {
     id: "growth",
@@ -169,7 +169,7 @@ export const PLANS: Plan[] = [
       "Monthly optimisation",
       "Priority support",
     ],
-    cta: "Get Started",
+    cta: "Get started",
     featured: true,
   },
   {

@@ -36,10 +36,10 @@ export function DiscoverySection() {
           <Reveal delay={0.14}>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button href="#discovery-form" size="lg">
-                Describe My Workflow
+                Describe my workflow
               </Button>
               <Button href={BOOKING_URL} variant="secondary" size="lg">
-                Book a Discovery Call
+                Book a discovery call
               </Button>
             </div>
           </Reveal>
