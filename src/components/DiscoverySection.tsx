@@ -3,7 +3,7 @@ import { Reveal } from "./ui/Reveal";
 import { Button } from "./ui/Button";
 import { DiscoveryForm } from "./DiscoveryForm";
 import { ArrowUpRight } from "./ui/icons";
-import { BOOKING_URL, CONTACT_EMAIL, HAS_BOOKING_URL } from "@/lib/site";
+import { BOOKING_URL, CONTACT_EMAIL } from "@/lib/site";
 
 const NEXT_STEPS = [
   { title: "You describe the work", body: "How it runs today, in plain language. No technical detail needed." },
@@ -38,11 +38,9 @@ export function DiscoverySection() {
               <Button href="#discovery-form" size="lg">
                 Describe My Workflow
               </Button>
-              {HAS_BOOKING_URL && (
-                <Button href={BOOKING_URL} variant="secondary" size="lg">
-                  Book a Discovery Call
-                </Button>
-              )}
+              <Button href={BOOKING_URL} variant="secondary" size="lg">
+                Book a Discovery Call
+              </Button>
             </div>
           </Reveal>
 

@@ -6,12 +6,11 @@ export const APP_LOGIN_URL = "https://console.negiflow.com/login";
 export const DISCOVERY_HREF = "/#discovery";
 export const DISCOVERY_FORM_HREF = "/#discovery-form";
 
-// A scheduling link (Cal.com, Calendly, Google appointment page…) set via
-// NEXT_PUBLIC_BOOKING_URL. Until one is configured, "Book a call" falls back
-// to the discovery form so the CTA never dead-ends.
-const configuredBookingUrl = process.env.NEXT_PUBLIC_BOOKING_URL?.trim();
-export const HAS_BOOKING_URL = Boolean(configuredBookingUrl);
-export const BOOKING_URL = configuredBookingUrl || DISCOVERY_HREF;
+// The public scheduling page. Neither secret nor environment-specific, so it
+// belongs here with the other public endpoints rather than in an env var,
+// where a missing NEXT_PUBLIC_ value would drop the CTA out of the client
+// components only and leave the site inconsistent.
+export const BOOKING_URL = "https://cal.com/negiflow/discovery";
 
 // Automation is the business and leads the header. Automated Social Post
 // is one product inside it, so it sits in the nav after the work itself.
