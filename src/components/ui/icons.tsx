@@ -235,6 +235,20 @@ export function Play(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+export function Pause(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      {...props}
+    >
+      <path d="M4.5 3.5H7V12.5H4.5V3.5ZM9 3.5H11.5V12.5H9V3.5Z" fill="currentColor" />
+    </svg>
+  );
+}
+
 export function RotateCcw(props: SVGProps<SVGSVGElement>) {
   return (
     <svg

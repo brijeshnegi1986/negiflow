@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { Navigation } from "@/components/Navigation";
+import { ProductVideo } from "@/components/ProductVideo";
 import { HeroWorkflow } from "@/components/HeroWorkflow";
 import { AudienceStack } from "@/components/AudienceStack";
 import { DiscoverySection } from "@/components/DiscoverySection";
@@ -285,18 +285,11 @@ export default function Home() {
               <Rise as="figure" delay={0.1} className="lg:col-span-7">
                 <div className="overflow-hidden rounded-2xl p-1 ring-1 shadow-[0_40px_100px_-32px_rgba(0,0,0,0.9)] ring-white/12 [background:linear-gradient(to_bottom,color-mix(in_srgb,white_14%,transparent),color-mix(in_srgb,white_3%,transparent))]">
                   <div className="overflow-hidden rounded-xl">
-                    <Image
-                      src="/product/post-in-review.png"
-                      alt="The NegiFlow posts board, with one post open for approval and Reject and Approve buttons at the bottom."
-                      width={2560}
-                      height={1800}
-                      sizes="(min-width: 1024px) 720px, 100vw"
-                      className="h-auto w-full"
-                    />
+                    <ProductVideo label="A short clip of NegiFlow: writing a post, adding an image, scheduling it and seeing it on the calendar." />
                   </div>
                 </div>
                 <figcaption className="mt-4 text-sm text-ink-3">
-                  Example. A post waiting for approval.
+                  Example. From an idea to a post on the calendar.
                 </figcaption>
               </Rise>
             </div>
