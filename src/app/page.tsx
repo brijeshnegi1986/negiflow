@@ -161,13 +161,9 @@ export default function Home() {
 
           <Container>
             <Rise className="mx-auto max-w-4xl text-center" y={20}>
-              <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium tracking-wide text-ink-2 backdrop-blur">
-                <span aria-hidden="true" className="size-1.5 rounded-full bg-action" />
-                Australian AI automation
-              </p>
               <h1
                 id="hero-title"
-                className="mt-7 text-balance text-[2.75rem] leading-[0.98] font-semibold tracking-[-0.045em] text-ink sm:text-6xl lg:text-7xl"
+                className="text-balance text-[2.75rem] leading-[0.98] font-semibold tracking-[-0.045em] text-ink sm:text-6xl lg:text-7xl"
               >
                 Stop doing work that AI can handle.
               </h1>
