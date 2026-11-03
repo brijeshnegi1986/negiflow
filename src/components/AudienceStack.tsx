@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import { motion, useScroll, useTransform } from "motion/react";
 import { Check } from "./ui/icons";
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
@@ -9,6 +10,8 @@ export type Audience = {
   who: string;
   line: string;
   points: string[];
+  /** When set, the card's heading links to the page with the full detail. */
+  href?: string;
 };
 
 /* The cards pile up rather than scrolling past: each one sticks a little
@@ -29,7 +32,18 @@ const TOP_STEP_REM = 1.5;
 function Card({ audience }: { audience: Audience }) {
   return (
     <div className="glass-solid flex h-full min-h-[18rem] flex-col rounded-3xl border border-white/10 p-7 lg:p-10">
-      <h3 className="text-2xl font-semibold text-ink lg:text-3xl">{audience.who}</h3>
+      <h3 className="text-2xl font-semibold text-ink lg:text-3xl">
+        {audience.href ? (
+          <Link
+            href={audience.href}
+            className="underline decoration-action/40 underline-offset-[6px] transition-colors hover:decoration-action"
+          >
+            {audience.who}
+          </Link>
+        ) : (
+          audience.who
+        )}
+      </h3>
       <p className="mt-3 max-w-xl text-pretty text-lg leading-relaxed text-ink-2">
         {audience.line}
       </p>

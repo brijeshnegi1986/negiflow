@@ -7,7 +7,7 @@ import { Container } from "./ui/Container";
 import { Logomark } from "./ui/Logomark";
 import { Button } from "./ui/Button";
 import { Close, Menu } from "./ui/icons";
-import { APP_LOGIN_URL, NAV_LINKS } from "@/lib/site";
+import { APP_LOGIN_URL, BOOKING_URL, NAV_LINKS } from "@/lib/site";
 import { productBySlug } from "@/lib/products";
 import { cn } from "@/lib/utils";
 
@@ -69,8 +69,8 @@ export function Navigation() {
           >
             Log in
           </a>
-          <Button href={PRODUCT.signUpUrl} size="sm" className="hidden sm:inline-flex" icon={false}>
-            Start free
+          <Button href={BOOKING_URL} size="sm" className="hidden sm:inline-flex" icon={false}>
+            Book a call
           </Button>
           <button
             type="button"
@@ -109,11 +109,17 @@ export function Navigation() {
                 ))}
               </nav>
               <div className="flex flex-col gap-3 pt-6 pb-4" onClick={() => setOpen(false)}>
-                <Button href={PRODUCT.signUpUrl} size="lg" className="w-full" icon={false}>
-                  Start free
+                <Button href={BOOKING_URL} size="lg" className="w-full" icon={false}>
+                  Book a call
                 </Button>
-                <Button href="/services" variant="secondary" size="lg" className="w-full" icon={false}>
-                  Custom automation
+                <Button
+                  href={PRODUCT.signUpUrl}
+                  variant="secondary"
+                  size="lg"
+                  className="w-full"
+                  icon={false}
+                >
+                  Try Automated Social Post
                 </Button>
                 <Button href={APP_LOGIN_URL} variant="tertiary" className="w-full">
                   Log in

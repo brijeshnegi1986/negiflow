@@ -4,13 +4,11 @@
 
 This repository contains the NegiFlow marketing website.
 
-NegiFlow makes AI products for small businesses. The AI does the busywork; the customer makes the calls.
+NegiFlow designs and implements practical AI agents and automated workflows around the way a business already runs. That automation work is the business, and it leads the website.
 
-Its first product is **NegiFlow Automated Social Post**: it writes social posts in a business's own voice, waits for approval, then publishes them to LinkedIn, Facebook and Instagram.
+Alongside it, NegiFlow builds its own products. The first is **NegiFlow Automated Social Post**: it writes social posts in a business's own voice, waits for approval, then publishes them to the channels the customer has connected. It is one product inside the automation business, not the front door.
 
-Custom automation work continues as a secondary line. It is not what the website leads with.
-
-The website should communicate that NegiFlow is a **product company with a point of view**, not an automation agency, a generic AI tools catalogue or an AI hype website.
+The website should communicate that NegiFlow is a **practical AI implementation partner that also builds its own products**, not a generic AI tools catalogue or an AI hype website.
 
 The agreed positioning, information architecture, visual direction and roadmap are in `docs/strategy/2026-11-02-product-led-website-strategy.md`. Decisions D1–D6 in section 13 of that document are settled. Do not reopen them unless asked.
 
@@ -34,7 +32,7 @@ The agreed positioning, information architecture, visual direction and roadmap a
 
 The core positioning is:
 
-> NegiFlow makes AI products for small businesses. The AI does the busywork; you make the calls.
+> NegiFlow helps businesses identify, design and implement practical AI agents and automated workflows around the way their business actually works, and builds its own AI products alongside that work.
 
 The brand's central idea is **AI that asks before it acts**. Every product inherits it.
 
@@ -51,7 +49,7 @@ The website should reinforce the principle:
 
 > Not AI for the sake of AI.
 
-Do not lead with automation-agency positioning. Custom automation is a secondary line (section 6).
+Lead with the automation work. Automated Social Post is a product within it and gets a spotlight on the homepage plus its own page; it does not take over the front door.
 
 Do not position NegiFlow as a generic chatbot company.
 

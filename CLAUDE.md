@@ -113,9 +113,9 @@ Avoid:
 
 ## 4. Positioning
 
-Keep NegiFlow positioned as a **product company**: AI products for small businesses, where the AI does the busywork and the customer makes the calls.
+Keep NegiFlow positioned as a **practical AI implementation partner that also builds its own products**.
 
-The first product is **NegiFlow Automated Social Post**. Custom automation is a secondary line, never the headline.
+The automation work leads: it is the business and the homepage. **NegiFlow Automated Social Post** is one product inside it, with a spotlight on the homepage and its own page.
 
 The site should communicate:
 

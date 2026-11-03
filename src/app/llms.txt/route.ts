@@ -24,37 +24,37 @@ function body() {
 
   return `# ${SITE_NAME}
 
-> ${SITE_NAME} is an Australian company making AI products for small businesses. The AI does the busywork and the customer approves what matters. Its first product is NegiFlow Automated Social Post.
+> ${SITE_NAME} is an Australian AI automation business. We design, build and monitor practical automations, AI agents and chatbots for small and growing businesses, and we build our own AI products. The workflows connect to the tools a business already uses, and important decisions stay with its team.
 
-NegiFlow Automated Social Post writes social posts in a business's own voice, one version per channel, and publishes them once the customer has approved them. It supports the customer's own LinkedIn profile, Facebook Pages and Instagram professional accounts. Nothing publishes without approval, AI drafts are labelled as such in the app, claims the brand details don't support are flagged before approval, and neither NegiFlow nor its AI providers train models on customer content. There is a free plan that needs no credit card. Prices are in Australian dollars with no GST.
-
-NegiFlow also builds custom automations as a secondary line of work, scoped and quoted one job at a time after a discovery call. It serves Australia first, and English-speaking clients elsewhere.
+NegiFlow does the technical work (workflow analysis, design, integrations, testing and ongoing monitoring), so clients get done-for-you automation rather than a DIY tool. Automation work is scoped and quoted after a discovery call. It serves Australia first, and English-speaking clients elsewhere.
 
 ## Products
 
-- [NegiFlow Automated Social Post](${SITE_URL}/automated-social-posts): AI social posts for LinkedIn, Facebook and Instagram, written in your business's voice and published only after you approve them. Free plan available.
+NegiFlow also builds its own products, which a business runs itself rather than having built for them.
 
-## Custom automation
+- [NegiFlow Automated Social Post](${SITE_URL}/automated-social-posts): writes social posts in a business's own voice, one version for every channel connected, and publishes them only once the customer has approved them. Supports the customer's own LinkedIn profile, Facebook Pages and Instagram professional accounts, with further channels including Threads and Pinterest available. Nothing publishes without approval, AI drafts are labelled as such in the app, claims the brand details don't support are flagged before approval, and neither NegiFlow nor its AI providers train models on customer content. Free plan with no credit card. Prices in Australian dollars, no GST. Current plans: https://console.negiflow.com/pricing
+
+## Solutions
 
 ${services}
 
 ## Pricing
 
-Automated Social Post has a free plan that needs no card, and paid plans adding more brands, more channels and the option to use your own AI provider key. Current plan names and prices are published at https://console.negiflow.com/pricing. Custom automation work is scoped and quoted after a discovery call rather than sold at a list price.
+Automation work is scoped and quoted after a discovery call rather than sold at a list price: the cost depends on the tools a business already runs and how the work moves through them. Automated Social Post is priced separately as a product, with a free plan that needs no card and paid plans adding more brands, more channels and the option to use your own AI provider key. Current plan names and prices are published at https://console.negiflow.com/pricing.
 
-## Product FAQ
-
-${productFaqs}
-
-## Custom automation FAQ
+## Automation FAQ
 
 ${faqs}
 
+## Automated Social Post FAQ
+
+${productFaqs}
+
 ## Key pages
 
-- [Home](${SITE_URL}/): what the product does, how it works, pricing and the company
+- [Home](${SITE_URL}/): what we automate, how the work goes, the product and the company
+- [All solutions](${SITE_URL}/services): every automation, AI agent and chatbot, and the discovery form
 - [Automated Social Post](${SITE_URL}/automated-social-posts): the product in full
-- [Custom automation](${SITE_URL}/services): the secondary line of work, and the discovery form
 - [Privacy policy](${SITE_URL}/privacy)
 - [Terms](${SITE_URL}/terms)
 

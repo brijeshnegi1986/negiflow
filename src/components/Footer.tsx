@@ -4,11 +4,8 @@ import { Container } from "./ui/Container";
 import { Logomark } from "./ui/Logomark";
 import { Button } from "./ui/Button";
 import { CookiePreferencesTrigger } from "./cookie-consent/CookiePreferencesTrigger";
-import { APP_LOGIN_URL, CONTACT_EMAIL } from "@/lib/site";
+import { APP_LOGIN_URL, BOOKING_URL, CONTACT_EMAIL } from "@/lib/site";
 import { CATEGORIES, getService, serviceInfo } from "@/lib/services";
-import { productBySlug } from "@/lib/products";
-
-const PRODUCT = productBySlug("automated-social-posts")!;
 
 // The footer can't list all 17 solutions, so it links each category plus
 // the most-searched ones; /services lists everything.
@@ -40,8 +37,8 @@ export function Footer() {
               Practical AI automation, built and run for you.
             </p>
             <div className="mt-6">
-              <Button href={PRODUCT.signUpUrl} size="md" icon={false}>
-                Start free
+              <Button href={BOOKING_URL} size="md" icon={false}>
+                Book a call
               </Button>
             </div>
           </div>

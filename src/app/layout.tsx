@@ -28,12 +28,12 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
-const title = "NegiFlow — Automated social posts for small businesses";
+const title = "AI Automation for Australian Businesses — NegiFlow";
 // Kept under ~160 characters so Google shows it without truncation.
 const description =
-  "NegiFlow writes your social posts in your business's own voice, one version for every channel you connect. Nothing goes out until you approve it. Free plan, no card.";
+  "NegiFlow designs and implements practical AI agents and automated workflows around the way your business already runs, and builds AI products for small businesses.";
 const socialDescription =
-  "AI writes your social posts in your business's own voice, for every channel you connect. You approve every one before it goes anywhere.";
+  "Practical AI agents and automated workflows, designed around your business and implemented for you.";
 
 // Canonical URLs and Open Graph urls are set per page: metadata merges
 // shallowly, so anything set here would be inherited by every route.
@@ -46,14 +46,14 @@ export const metadata: Metadata = {
   description,
   applicationName: SITE_NAME,
   keywords: [
-    "AI social media posts",
-    "social media post generator",
+    "AI automation agency",
+    "AI automation for businesses",
+    "AI implementation",
+    "business process automation",
+    "AI agents for business",
+    "workflow automation",
+    "AI automation Australia",
     "automated social media posting",
-    "AI social media scheduler",
-    "social media for small business",
-    "LinkedIn Facebook Instagram scheduler",
-    "AI content for small business",
-    "social media automation Australia",
   ],
   robots: {
     index: true,
