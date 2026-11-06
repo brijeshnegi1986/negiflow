@@ -84,7 +84,7 @@ export function NavigationBar({ menu }: { menu: MenuCategory[] }) {
             Log in
           </a>
           <Button href={BOOKING_URL} size="sm" className="hidden sm:inline-flex" icon={false}>
-            Book a call
+            Free automation check
           </Button>
           <button
             type="button"
@@ -140,7 +140,7 @@ export function NavigationBar({ menu }: { menu: MenuCategory[] }) {
               </nav>
               <div className="flex flex-col gap-3 pt-6 pb-4" onClick={() => setOpen(false)}>
                 <Button href={BOOKING_URL} size="lg" className="w-full" icon={false}>
-                  Book a call
+                  Book a free automation check
                 </Button>
                 <Button
                   href={PRODUCT.signUpUrl}

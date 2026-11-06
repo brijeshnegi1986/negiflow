@@ -12,6 +12,9 @@ export const DISCOVERY_FORM_HREF = "/#discovery-form";
 // components only and leave the site inconsistent.
 export const BOOKING_URL = "https://cal.com/negiflow/discovery";
 
+/** Social profiles shown in the footer. Empty until the URLs are added. */
+export const SOCIAL_LINKS: { label: string; href: string }[] = [];
+
 // The one published price for custom automation work. Every mention on the
 // site reads from here. No named plans or tiers for custom work (AGENTS.md).
 export const CUSTOM_PRICING = {

@@ -1,4 +1,5 @@
 import { FAQS } from "@/lib/faq";
+import { GUIDES } from "@/lib/guides";
 import { PRODUCT_FAQS } from "@/lib/productFaq";
 import { CATEGORIES, INDUSTRIES, STATUS_META, industryPath, productPath, productsInCategory } from "@/lib/catalogue";
 import { CONTACT_EMAIL, CUSTOM_PRICING, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -21,6 +22,8 @@ function body() {
   const industries = INDUSTRIES.map(
     (i) => `- [${i.name}](${SITE_URL}${industryPath(i)}): ${i.summary}`,
   ).join("\n");
+
+  const guides = GUIDES.map((g) => `- [${g.title}](${SITE_URL}/guides/${g.slug}): ${g.summary}`).join("\n");
 
   const faqs = FAQS.map((f) => `- ${f.q} ${f.a}`).join("\n");
   const productFaqs = PRODUCT_FAQS.map((f) => `- ${f.q} ${f.a}`).join("\n");
@@ -69,6 +72,7 @@ ${productFaqs}
 - [Custom AI agents](${SITE_URL}/custom-ai-agents): custom AI agents and workflows designed and built for a business
 - [Automated Social Post](${SITE_URL}/automated-social-posts): the product in full
 - [About](${SITE_URL}/about): who runs NegiFlow and how we work
+${guides}
 - [Privacy policy](${SITE_URL}/privacy)
 - [Terms](${SITE_URL}/terms)
 

@@ -130,7 +130,7 @@ export default async function ProductPage({ params }: Props) {
                     {status.cta}
                   </Button>
                   <Button href={BOOKING_URL} variant="secondary" size="lg" icon={false}>
-                    Book a discovery call
+                    Book a free automation check
                   </Button>
                 </div>
               </div>

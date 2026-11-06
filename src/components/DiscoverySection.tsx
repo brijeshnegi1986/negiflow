@@ -11,7 +11,7 @@ const INTEREST_OPTIONS = PRODUCTS.map((p) => p.name);
 const NEXT_STEPS = [
   { title: "You describe the work", body: "How it runs today, in plain language. No technical detail needed." },
   { title: "We map where automation fits", body: "We look at which steps AI and automation can take on, and which should stay with your team." },
-  { title: "We reply personally", body: "With a practical suggestion, and a call if it's worth talking through." },
+  { title: "We reply within 1 business day", body: "Personally, with a practical suggestion and a free 30-minute automation check if it's worth talking through." },
 ];
 
 export function DiscoverySection() {
@@ -42,7 +42,7 @@ export function DiscoverySection() {
                 Describe my workflow
               </Button>
               <Button href={BOOKING_URL} variant="secondary" size="lg">
-                Book a discovery call
+                Book a free automation check
               </Button>
             </div>
           </Reveal>

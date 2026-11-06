@@ -210,7 +210,7 @@ export default function Home() {
                   icon={false}
                   className="w-full border-ink/20 bg-ink/5 text-ink hover:border-ink/30 hover:bg-ink/10 sm:w-auto"
                 >
-                  Book a discovery call
+                  Book a free automation check
                 </Button>
               </div>
             </Rise>
@@ -521,7 +521,7 @@ export default function Home() {
                 Tell us what you need
               </Button>
               <Button href={BOOKING_URL} variant="secondary" size="lg" icon={false}>
-                Book a discovery call
+                Book a free automation check
               </Button>
             </div>
           </Container>

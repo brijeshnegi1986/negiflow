@@ -12,6 +12,7 @@ import {
   productPath,
 } from "@/lib/catalogue";
 import { LISTED_PRODUCTS } from "@/lib/products";
+import { GUIDES } from "@/lib/guides";
 
 // Solution and industry pages come from lib/catalogue. lastModified mirrors each legal page's "Last updated" date — keep them in
 // sync. The homepage omits it: a guessed date is worse than none to Google.
@@ -42,6 +43,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     { url: `${SITE_URL}${CUSTOM_AGENTS_PATH}`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/about`, changeFrequency: "yearly", priority: 0.6 },
+    { url: `${SITE_URL}/guides`, changeFrequency: "weekly", priority: 0.7 },
+    ...GUIDES.map((g) => ({
+      url: `${SITE_URL}/guides/${g.slug}`,
+      lastModified: g.published,
+      changeFrequency: "yearly" as const,
+      priority: 0.6,
+    })),
     {
       url: `${SITE_URL}/privacy`,
       lastModified: "2026-11-02",

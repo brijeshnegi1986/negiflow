@@ -4,7 +4,7 @@ import { Container } from "./ui/Container";
 import { Logomark } from "./ui/Logomark";
 import { Button } from "./ui/Button";
 import { CookiePreferencesTrigger } from "./cookie-consent/CookiePreferencesTrigger";
-import { APP_LOGIN_URL, BOOKING_URL, CONTACT_EMAIL } from "@/lib/site";
+import { APP_LOGIN_URL, BOOKING_URL, CONTACT_EMAIL, SOCIAL_LINKS } from "@/lib/site";
 import {
   CATEGORIES,
   CUSTOM_AGENTS_PATH,
@@ -19,6 +19,7 @@ const COMPANY = [
   { label: "Automated Social Post", href: "/automated-social-posts" },
   { label: "How it works", href: "/#how-it-works" },
   { label: "About", href: "/about" },
+  { label: "Guides", href: "/guides" },
   { label: "Contact", href: "/#discovery" },
 ];
 
@@ -44,7 +45,7 @@ export function Footer() {
             </p>
             <div className="mt-6">
               <Button href={BOOKING_URL} size="md" icon={false}>
-                Book a call
+                Book a free automation check
               </Button>
             </div>
           </div>
@@ -121,6 +122,13 @@ export function Footer() {
                   Log in
                 </a>
               </li>
+              {SOCIAL_LINKS.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                    {link.label}
+                  </a>
+                </li>
+              ))}
               <li>
                 <a
                   href="https://jeshnegi.com"
