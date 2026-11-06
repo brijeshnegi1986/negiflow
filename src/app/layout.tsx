@@ -7,6 +7,7 @@ import { CookiePreferencesModal } from "@/components/cookie-consent/CookiePrefer
 import { ConditionalAnalytics } from "@/components/cookie-consent/ConditionalAnalytics";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
+import { HashScroll } from "@/components/HashScroll";
 import "./globals.css";
 
 // The same three faces the app uses, so a screenshot of the product sits
@@ -98,7 +99,10 @@ export default function RootLayout({
       // Dark by default. The header switch (ThemeToggle) can change it to
       // light, and THEME_INIT_SCRIPT applies a saved choice before paint.
       data-theme="dark"
-      className={`${manrope.variable} ${publicSans.variable} ${geistMono.variable} scroll-pt-20`}
+      // Lets Next.js switch smooth scrolling off during page changes, so
+      // links to another page's section land in the right place.
+      data-scroll-behavior="smooth"
+      className={`${manrope.variable} ${publicSans.variable} ${geistMono.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -107,6 +111,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-svh bg-paper text-ink antialiased selection:bg-action selection:text-on-action">
         <CookieConsentProvider>
+          <HashScroll />
           {children}
           <CookieBanner />
           <CookiePreferencesModal />
