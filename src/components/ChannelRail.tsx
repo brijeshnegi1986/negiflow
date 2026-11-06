@@ -49,8 +49,8 @@ export function ChannelRail({ className }: { className?: string }) {
               className={cn(
                 "glass relative flex size-12 items-center justify-center rounded-2xl border transition-colors duration-300 sm:size-14",
                 channel.live
-                  ? "border-white/12 hover:border-white/25"
-                  : "border-white/8 grayscale",
+                  ? "border-ink/12 hover:border-ink/25"
+                  : "border-ink/8 grayscale",
               )}
               style={{ opacity: channel.live ? 1 : 0.45 }}
             >

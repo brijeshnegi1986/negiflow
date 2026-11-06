@@ -68,7 +68,7 @@ export function MegaMenu({ label, menu }: { label: string; menu: MenuCategory[] 
       {open && active && (
         <div
           id={panelId}
-          className="absolute inset-x-0 top-full max-h-[calc(100svh-5rem)] overflow-y-auto border-y border-line bg-surface shadow-[0_32px_64px_-32px_rgba(0,0,0,0.7)]"
+          className="absolute inset-x-0 top-full max-h-[calc(100svh-5rem)] overflow-y-auto border-y border-line bg-surface shadow-[0_32px_64px_-32px_var(--shadow-deep)]"
         >
           <Container className="grid grid-cols-12 gap-8 py-8">
             <nav aria-label="Solution groups" className="col-span-3 flex flex-col">

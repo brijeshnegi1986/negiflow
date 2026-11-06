@@ -37,7 +37,7 @@ function Card({ audience }: { audience: Audience }) {
   return (
     <div
       className={cn(
-        "glass-solid flex h-full min-h-[18rem] flex-col rounded-3xl border border-white/10 p-7 lg:p-10",
+        "glass-solid flex h-full min-h-[18rem] flex-col rounded-3xl border border-ink/10 p-7 lg:p-10",
         visual && "gap-8 lg:grid lg:grid-cols-2 lg:items-center lg:gap-10",
       )}
     >

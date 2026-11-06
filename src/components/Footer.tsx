@@ -38,7 +38,7 @@ export function Footer() {
       <Container className="py-14 lg:py-16">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-12 lg:col-span-4">
-            <Logomark variant="on-dark" className="h-8 w-auto" />
+            <Logomark variant="auto" className="h-8 w-auto" />
             <p className="mt-5 max-w-sm text-pretty text-lg font-semibold leading-snug">
               Practical AI automation, built and run for you.
             </p>
@@ -154,14 +154,17 @@ export function Footer() {
           clipped by the footer's edge and fades into it, so it reads as
           part of the page rather than a banner sitting on top of one. */}
       <div aria-hidden="true" className="relative mt-4 overflow-hidden">
-        <Image
-          src="/brand/logo-on-dark.svg"
-          alt=""
-          width={898}
-          height={175}
-          unoptimized
-          className="w-full translate-y-[12%] scale-[1.04] opacity-[0.14] select-none mask-[linear-gradient(to_bottom,black_55%,transparent)]"
-        />
+        {(["on-dark", "on-light"] as const).map((cut) => (
+          <Image
+            key={cut}
+            src={`/brand/logo-${cut}.svg`}
+            alt=""
+            width={898}
+            height={175}
+            unoptimized
+            className={`${cut === "on-dark" ? "theme-dark-only" : "theme-light-only"} w-full translate-y-[12%] scale-[1.04] opacity-[0.14] select-none mask-[linear-gradient(to_bottom,black_55%,transparent)]`}
+          />
+        ))}
       </div>
     </footer>
   );

@@ -104,7 +104,7 @@ const structuredData = {
       "@id": `${SITE_URL}/#organization`,
       name: SITE_NAME,
       url: SITE_URL,
-      logo: { "@type": "ImageObject", url: `${SITE_URL}/brand/logo-on-dark.svg` },
+      logo: { "@type": "ImageObject", url: `${SITE_URL}/brand/logo-on-light.svg` },
       email: CONTACT_EMAIL,
       contactPoint: {
         "@type": "ContactPoint",
@@ -208,7 +208,7 @@ export default function Home() {
                   variant="secondary"
                   size="lg"
                   icon={false}
-                  className="w-full border-white/20 bg-white/5 text-ink hover:border-white/30 hover:bg-white/10 sm:w-auto"
+                  className="w-full border-ink/20 bg-ink/5 text-ink hover:border-ink/30 hover:bg-ink/10 sm:w-auto"
                 >
                   Book a discovery call
                 </Button>
@@ -218,7 +218,7 @@ export default function Home() {
             {/* The intro film, looping. To roll back to the animated workflow,
                 see the hero-workflow-before-video git tag. */}
             <Rise as="figure" delay={0.3} y={28} className="relative mx-auto w-full max-w-5xl lg:col-span-7">
-              <div className="overflow-hidden rounded-3xl p-1.5 ring-1 shadow-[0_48px_120px_-36px_rgba(0,0,0,0.95)] ring-white/12 [background:linear-gradient(to_bottom,color-mix(in_srgb,white_14%,transparent),color-mix(in_srgb,white_3%,transparent))]">
+              <div className="overflow-hidden rounded-3xl p-1.5 ring-1 shadow-[0_48px_120px_-36px_var(--shadow-deep)] ring-ink/12 [background:linear-gradient(to_bottom,color-mix(in_srgb,var(--ink)_14%,transparent),color-mix(in_srgb,var(--ink)_3%,transparent))]">
                 <div className="overflow-hidden rounded-[1.125rem] bg-black">
                   <ProductVideo
                     label="A 35-second intro to NegiFlow: the enquiries and bookings that pile up, the automations, AI agents and AI bots we build, Automated Social Post, and how we learn your process, build the workflow and keep it running."
@@ -281,12 +281,12 @@ export default function Home() {
             <ol className="mt-16 grid gap-6 lg:grid-cols-3">
               {STAGES.map((stage, i) => (
                 <Rise key={stage.n} as="li" delay={i * 0.06}>
-                  <div className="glass h-full rounded-2xl border border-white/10 p-7 transition-colors duration-300 hover:border-white/20">
+                  <div className="glass h-full rounded-2xl border border-ink/10 p-7 transition-colors duration-300 hover:border-ink/20">
                     <div className="flex items-baseline justify-between gap-4">
                       <span className="font-mono text-sm font-semibold tracking-wider text-action-ink tabular-nums">
                         {stage.n}
                       </span>
-                      <span className="rounded-full border border-white/10 px-2.5 py-0.5 text-xs font-medium text-ink-3">
+                      <span className="rounded-full border border-ink/10 px-2.5 py-0.5 text-xs font-medium text-ink-3">
                         {stage.cost}
                       </span>
                     </div>
@@ -294,7 +294,7 @@ export default function Home() {
                     <p className="mt-3 text-pretty leading-relaxed text-ink-2">
                       {stage.description}
                     </p>
-                    <p className="mt-5 border-t border-white/10 pt-4 text-sm text-ink-3">
+                    <p className="mt-5 border-t border-ink/10 pt-4 text-sm text-ink-3">
                       <span className="font-medium text-ink-2">You do:</span> {stage.youDo}
                     </p>
                   </div>
@@ -436,7 +436,7 @@ export default function Home() {
               </Rise>
 
               <Rise as="figure" delay={0.1} className="lg:col-span-7">
-                <div className="overflow-hidden rounded-2xl p-1 ring-1 shadow-[0_40px_100px_-32px_rgba(0,0,0,0.9)] ring-white/12 [background:linear-gradient(to_bottom,color-mix(in_srgb,white_14%,transparent),color-mix(in_srgb,white_3%,transparent))]">
+                <div className="overflow-hidden rounded-2xl p-1 ring-1 shadow-[0_40px_100px_-32px_var(--shadow-deep)] ring-ink/12 [background:linear-gradient(to_bottom,color-mix(in_srgb,var(--ink)_14%,transparent),color-mix(in_srgb,var(--ink)_3%,transparent))]">
                   <div className="overflow-hidden rounded-xl">
                     <ProductVideo label="A short clip of NegiFlow: writing a post, adding an image, scheduling it and seeing it on the calendar." />
                   </div>
