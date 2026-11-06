@@ -29,7 +29,7 @@ import {
 } from "@/lib/catalogue";
 import { FAQS } from "@/lib/faq";
 import { productBySlug } from "@/lib/products";
-import { BOOKING_URL, CONTACT_EMAIL, CUSTOM_PRICING, SITE_NAME, SITE_URL } from "@/lib/site";
+import { BOOKING_URL, CONTACT_EMAIL, CUSTOM_PRICING, SITE_NAME, SITE_URL, SOCIAL_LINKS } from "@/lib/site";
 import { jsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -105,6 +105,7 @@ const structuredData = {
       name: SITE_NAME,
       url: SITE_URL,
       logo: { "@type": "ImageObject", url: `${SITE_URL}/brand/logo-on-light.svg` },
+      sameAs: SOCIAL_LINKS.map((l) => l.href),
       email: CONTACT_EMAIL,
       contactPoint: {
         "@type": "ContactPoint",
