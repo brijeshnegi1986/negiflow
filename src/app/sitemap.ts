@@ -1,9 +1,19 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
-import { SERVICES } from "@/lib/services";
+import {
+  CATEGORIES,
+  CUSTOM_AGENTS_PATH,
+  INDUSTRIES,
+  INDUSTRIES_PATH,
+  PAGED_PRODUCTS,
+  SOLUTIONS_PATH,
+  categoryPath,
+  industryPath,
+  productPath,
+} from "@/lib/catalogue";
 import { LISTED_PRODUCTS } from "@/lib/products";
 
-// Service pages come from lib/services.ts. lastModified mirrors each legal page's "Last updated" date — keep them in
+// Solution and industry pages come from lib/catalogue. lastModified mirrors each legal page's "Last updated" date — keep them in
 // sync. The homepage omits it: a guessed date is worse than none to Google.
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -13,12 +23,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.9,
     })),
-    { url: `${SITE_URL}/services`, changeFrequency: "monthly", priority: 0.9 },
-    ...SERVICES.map((s) => ({
-      url: `${SITE_URL}/services/${s.slug}`,
+    { url: `${SITE_URL}${SOLUTIONS_PATH}`, changeFrequency: "monthly", priority: 0.9 },
+    ...CATEGORIES.map((c) => ({
+      url: `${SITE_URL}${categoryPath(c.id)}`,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
+    ...PAGED_PRODUCTS.map((p) => ({
+      url: `${SITE_URL}${productPath(p)}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+    { url: `${SITE_URL}${INDUSTRIES_PATH}`, changeFrequency: "monthly", priority: 0.8 },
+    ...INDUSTRIES.map((i) => ({
+      url: `${SITE_URL}${industryPath(i)}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    { url: `${SITE_URL}${CUSTOM_AGENTS_PATH}`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/about`, changeFrequency: "yearly", priority: 0.6 },
     {
       url: `${SITE_URL}/privacy`,
       lastModified: "2026-11-02",

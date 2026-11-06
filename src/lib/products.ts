@@ -8,9 +8,9 @@ import { APP_LOGIN_URL } from "./site";
  * Product names are descriptive, never invented: NegiFlow is the brand, and
  * each product is named for what it automates. See AGENTS.md section 6. */
 
-/** Where a product may appear. The rules are in AGENTS.md section 6:
- * `announced` never reaches the navigation or a homepage tile, and nothing
- * is listed without a committed launch window. */
+/** Where a self-serve product's own pages may appear: `announced` never
+ * reaches the navigation or a homepage tile. The automation catalogue's
+ * statuses are separate (lib/catalogue, AGENTS.md section 6). */
 export type ProductStatus = "available" | "beta" | "announced";
 
 export type Product = {

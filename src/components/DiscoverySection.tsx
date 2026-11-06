@@ -4,6 +4,9 @@ import { Button } from "./ui/Button";
 import { DiscoveryForm } from "./DiscoveryForm";
 import { ArrowUpRight } from "./ui/icons";
 import { BOOKING_URL, CONTACT_EMAIL } from "@/lib/site";
+import { PRODUCTS } from "@/lib/catalogue";
+
+const INTEREST_OPTIONS = PRODUCTS.map((p) => p.name);
 
 const NEXT_STEPS = [
   { title: "You describe the work", body: "How it runs today, in plain language. No technical detail needed." },
@@ -24,7 +27,7 @@ export function DiscoverySection() {
               id="discovery-title"
               className="mt-4 text-balance text-[2.25rem] leading-[1.05] font-semibold tracking-[-0.03em] text-ink sm:text-5xl lg:text-[3.5rem]"
             >
-              Have a process that&rsquo;s eating up your team&rsquo;s time?
+              Have a process that&rsquo;s eating up your time?
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
@@ -76,7 +79,7 @@ export function DiscoverySection() {
 
         <div className="lg:col-span-7">
           <Reveal delay={0.1} y={16}>
-            <DiscoveryForm />
+            <DiscoveryForm interestOptions={INTEREST_OPTIONS} />
           </Reveal>
         </div>
       </Container>

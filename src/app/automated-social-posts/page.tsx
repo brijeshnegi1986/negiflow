@@ -281,7 +281,7 @@ export default function AutomatedSocialPostsPage() {
         </section>
 
         {/* Pricing */}
-        <section aria-labelledby="pricing-title" className="border-t border-line py-20 lg:py-28">
+        <section id="pricing" aria-labelledby="pricing-title" className="scroll-mt-24 border-t border-line py-20 lg:py-28">
           <Container>
             <SectionHeading
               id="pricing-title"

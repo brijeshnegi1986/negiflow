@@ -1,10 +1,11 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, type ReactNode } from "react";
 import Link from "next/link";
-import { motion, useScroll, useTransform } from "motion/react";
+import { motion, useScroll, useTransform, type MotionStyle } from "motion/react";
 import { Check } from "./ui/icons";
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
+import { cn } from "@/lib/utils";
 
 export type Audience = {
   who: string;
@@ -12,6 +13,8 @@ export type Audience = {
   points: string[];
   /** When set, the card's heading links to the page with the full detail. */
   href?: string;
+  /** A product visual (an explainer animation), shown beside the text on wide screens. */
+  visual?: ReactNode;
 };
 
 /* The cards pile up rather than scrolling past: each one sticks a little
@@ -30,36 +33,45 @@ const TOP_BASE_REM = 7;
 const TOP_STEP_REM = 1.5;
 
 function Card({ audience }: { audience: Audience }) {
+  const { visual } = audience;
   return (
-    <div className="glass-solid flex h-full min-h-[18rem] flex-col rounded-3xl border border-white/10 p-7 lg:p-10">
-      <h3 className="text-2xl font-semibold text-ink lg:text-3xl">
-        {audience.href ? (
-          <Link
-            href={audience.href}
-            className="underline decoration-action/40 underline-offset-[6px] transition-colors hover:decoration-action"
-          >
-            {audience.who}
-          </Link>
-        ) : (
-          audience.who
-        )}
-      </h3>
-      <p className="mt-3 max-w-xl text-pretty text-lg leading-relaxed text-ink-2">
-        {audience.line}
-      </p>
-      <ul className="mt-7 space-y-3.5">
-        {audience.points.map((point) => (
-          <li key={point} className="flex items-start gap-3">
-            <span
-              aria-hidden="true"
-              className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-action/15 text-action-ink"
+    <div
+      className={cn(
+        "glass-solid flex h-full min-h-[18rem] flex-col rounded-3xl border border-white/10 p-7 lg:p-10",
+        visual && "gap-8 lg:grid lg:grid-cols-2 lg:items-center lg:gap-10",
+      )}
+    >
+      <div>
+        <h3 className="text-2xl font-semibold text-ink lg:text-3xl">
+          {audience.href ? (
+            <Link
+              href={audience.href}
+              className="underline decoration-action/40 underline-offset-[6px] transition-colors hover:decoration-action"
             >
-              <Check className="size-3.5" />
-            </span>
-            <span className="text-pretty leading-relaxed text-ink-2">{point}</span>
-          </li>
-        ))}
-      </ul>
+              {audience.who}
+            </Link>
+          ) : (
+            audience.who
+          )}
+        </h3>
+        <p className="mt-3 max-w-xl text-pretty text-lg leading-relaxed text-ink-2">
+          {audience.line}
+        </p>
+        <ul className="mt-7 space-y-3.5">
+          {audience.points.map((point) => (
+            <li key={point} className="flex items-start gap-3">
+              <span
+                aria-hidden="true"
+                className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-action/15 text-action-ink"
+              >
+                <Check className="size-3.5" />
+              </span>
+              <span className="text-pretty leading-relaxed text-ink-2">{point}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {visual}
     </div>
   );
 }
@@ -86,7 +98,9 @@ function StickyCard({ audience, index }: { audience: Audience; index: number }) 
   return (
     <li
       ref={ref}
-      className="sticky"
+      // Phones scroll the cards normally: a card taller than the screen
+      // would be covered by the next one before it could be read.
+      className="lg:sticky"
       style={{
         top: `${TOP_BASE_REM + index * TOP_STEP_REM}rem`,
         // Each card must paint over the one before it. Without this the
@@ -96,7 +110,7 @@ function StickyCard({ audience, index }: { audience: Audience; index: number }) 
         zIndex: index + 1,
       }}
     >
-      <motion.div className="relative" style={{ scale, transformOrigin: "center top" }}>
+      <motion.div className="relative origin-top lg:scale-(--stack-scale)" style={{ "--stack-scale": scale } as MotionStyle}>
         {/* Behind the card, so it reads as light coming off it. */}
         <motion.div
           aria-hidden="true"
@@ -112,8 +126,8 @@ function StickyCard({ audience, index }: { audience: Audience; index: number }) 
         />
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-3xl bg-black"
-          style={{ opacity: scrim }}
+          className="pointer-events-none absolute inset-0 rounded-3xl bg-black opacity-0 lg:opacity-(--stack-scrim)"
+          style={{ "--stack-scrim": scrim } as MotionStyle}
         />
       </motion.div>
     </li>
