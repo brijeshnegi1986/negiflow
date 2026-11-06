@@ -3,6 +3,10 @@
 import { CUSTOM_PRICING } from "./site";
 export const FAQS: { q: string; a: string }[] = [
   {
+    q: "What happens on the free automation check?",
+    a: "A 30-minute video call. You walk us through how the work runs today, and we point out what's worth automating, what isn't, and roughly what it would cost. There's no obligation.",
+  },
+  {
     q: "Do I need to be technical?",
     a: "No. If you can log into Gmail, you can work with us. We handle the technical side.",
   },

@@ -66,7 +66,24 @@
   --btn-disabled: var(--color-action-disabled);
   --focus: var(--color-border-focus);
 
+  /* Heavy drop shadows for floating panels. Softened in light mode. */
+  --shadow-deep: rgb(0 0 0 / 0.9);
+
   color-scheme: dark;
+}
+
+/* Light mode, chosen with the header switch (ThemeToggle). NDS swaps every
+   token on `data-theme`; only what the site sets itself changes here. */
+[data-theme="light"] {
+  --shadow-deep: rgb(30 34 53 / 0.2);
+
+  color-scheme: light;
+}
+
+/* Show an element in one theme only, e.g. the logo cut for each. */
+[data-theme="light"] .theme-dark-only,
+:root:not([data-theme="light"]) .theme-light-only {
+  display: none !important;
 }
 
 /* Scopes a subtree to the dark half of the token system — used for the
@@ -290,15 +307,15 @@ body {
   background:
     linear-gradient(
       to bottom,
-      color-mix(in srgb, white 7%, transparent),
-      color-mix(in srgb, white 2%, transparent)
+      color-mix(in srgb, var(--ink) 7%, transparent),
+      color-mix(in srgb, var(--ink) 2%, transparent)
     ),
     color-mix(in srgb, var(--surface) 55%, transparent);
   -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
   box-shadow:
-    inset 0 1px 0 color-mix(in srgb, white 10%, transparent),
-    0 24px 64px -32px rgb(0 0 0 / 0.8);
+    inset 0 1px 0 color-mix(in srgb, var(--ink) 10%, transparent),
+    0 24px 64px -32px var(--shadow-deep);
 }
 
 /* The same gloss over an opaque fill, for cards that sit on top of other
@@ -309,13 +326,13 @@ body {
   background:
     linear-gradient(
       to bottom,
-      color-mix(in srgb, white 7%, transparent),
-      color-mix(in srgb, white 2%, transparent)
+      color-mix(in srgb, var(--ink) 7%, transparent),
+      color-mix(in srgb, var(--ink) 2%, transparent)
     ),
     var(--surface);
   box-shadow:
-    inset 0 1px 0 color-mix(in srgb, white 10%, transparent),
-    0 32px 80px -40px rgb(0 0 0 / 0.9);
+    inset 0 1px 0 color-mix(in srgb, var(--ink) 10%, transparent),
+    0 32px 80px -40px var(--shadow-deep);
 }
 
 /* A hairline that fades along its length, for section edges that would
@@ -325,7 +342,7 @@ body {
   background: linear-gradient(
     to right,
     transparent,
-    color-mix(in srgb, white 12%, transparent),
+    color-mix(in srgb, var(--ink) 12%, transparent),
     transparent
   );
 }

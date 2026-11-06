@@ -87,7 +87,7 @@ export function DiscoveryForm({ interestOptions }: { interestOptions: string[] }
         <p className="mt-5 text-xl font-semibold text-ink">Thanks. We&rsquo;ve got your workflow.</p>
         <p className="mt-2 max-w-sm text-pretty text-[0.9375rem] leading-relaxed text-ink-2">
           We&rsquo;ll read through how it works today and reply personally with
-          where automation could fit, usually within a couple of business days.
+          where automation could fit, within 1 business day.
         </p>
       </div>
     );
@@ -231,7 +231,7 @@ export function DiscoveryForm({ interestOptions }: { interestOptions: string[] }
         </button>
         <p id="discovery-form-note" aria-live="polite" className="text-xs leading-5 text-ink-3 sm:max-w-56">
           {turnstileToken || submitting
-            ? "No obligation. We’ll only use your details to reply to this enquiry."
+            ? "No obligation. We reply within 1 business day, and only use your details to reply to this enquiry."
             : "Running a quick security check before you can send…"}
         </p>
       </div>

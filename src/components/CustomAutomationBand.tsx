@@ -22,7 +22,7 @@ export function CustomAutomationBand() {
             See custom AI agents
           </Button>
           <Button href={BOOKING_URL} variant="secondary" size="lg" icon={false}>
-            Book a discovery call
+            Book a free automation check
           </Button>
         </div>
       </Container>

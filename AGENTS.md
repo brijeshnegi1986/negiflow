@@ -392,6 +392,16 @@ A neutral parent brand, with one accent per product.
 * Dark bands are used sparingly: at most one per page.
 * Status colours come from NDS and always carry words, never colour alone.
 
+### Light and dark mode
+
+The site is dark by default, with a light mode the visitor can switch to from the header (`ThemeToggle`). Both come from NDS on `data-theme`, so:
+
+* Use the site tokens (`ink`, `paper`, `surface`, `line`, `action`), never `white`, `black` or hex values, for anything that sits on the page. `ink/10` is the theme-safe version of `white/10`.
+* Use `var(--shadow-deep)` for heavy drop shadows; it softens in light mode.
+* Use `Logomark variant="auto"` anywhere the logo sits on the page background.
+* `.on-dark` bands stay dark in both modes.
+* Check every UI change in both modes.
+
 The former palette (`#1A6FD4`, `#1E2235`, `#D97706`) is retired. Do not reintroduce it.
 
 Do not arbitrarily change the brand palette, and do not reach for the purple-and-cyan palette that most AI products use.

@@ -59,7 +59,7 @@ export function DemoFrame({
   const { ref, done, control } = timeline;
   return (
     <figure ref={ref} aria-label={summary}>
-      <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_32px_80px_-32px_rgba(0,0,0,0.9)]">
+      <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_32px_80px_-32px_var(--shadow-deep)]">
         <div className="flex items-center justify-between gap-3 border-b border-line bg-paper px-4 py-2.5">
           <div aria-hidden="true" className="flex min-w-0 items-center gap-2">
             <span className="truncate text-xs font-medium text-ink-2">{title}</span>

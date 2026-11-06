@@ -95,7 +95,7 @@ export default function ServicesPage() {
                 Describe your workflow
               </Button>
               <Button href={BOOKING_URL} variant="secondary" size="lg" icon={false}>
-                Book a discovery call
+                Book a free automation check
               </Button>
             </div>
           </Container>

@@ -27,10 +27,20 @@ export function Logomark({
   preload = false,
 }: {
   className?: string;
-  variant?: LogoVariant;
+  /** `auto` follows the light/dark switch: the white cut in dark mode, the
+      dark cut in light mode. */
+  variant?: LogoVariant | "auto";
   /** Preload only where the logo is above the fold (the header), not the footer. */
   preload?: boolean;
 }) {
+  if (variant === "auto") {
+    return (
+      <>
+        <Logomark variant="on-dark" preload={preload} className={cn("theme-dark-only", className)} />
+        <Logomark variant="on-light" preload={preload} className={cn("theme-light-only", className)} />
+      </>
+    );
+  }
   return (
     <Image
       src={ASSETS[variant]}

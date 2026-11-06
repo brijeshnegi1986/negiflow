@@ -4,7 +4,7 @@ import { Container } from "./ui/Container";
 import { Logomark } from "./ui/Logomark";
 import { Button } from "./ui/Button";
 import { CookiePreferencesTrigger } from "./cookie-consent/CookiePreferencesTrigger";
-import { APP_LOGIN_URL, BOOKING_URL, CONTACT_EMAIL } from "@/lib/site";
+import { APP_LOGIN_URL, BOOKING_URL, CONTACT_EMAIL, SOCIAL_LINKS } from "@/lib/site";
 import {
   CATEGORIES,
   CUSTOM_AGENTS_PATH,
@@ -19,6 +19,7 @@ const COMPANY = [
   { label: "Automated Social Post", href: "/automated-social-posts" },
   { label: "How it works", href: "/#how-it-works" },
   { label: "About", href: "/about" },
+  { label: "Guides", href: "/guides" },
   { label: "Contact", href: "/#discovery" },
 ];
 
@@ -38,13 +39,13 @@ export function Footer() {
       <Container className="py-14 lg:py-16">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-12 lg:col-span-4">
-            <Logomark variant="on-dark" className="h-8 w-auto" />
+            <Logomark variant="auto" className="h-8 w-auto" />
             <p className="mt-5 max-w-sm text-pretty text-lg font-semibold leading-snug">
               Practical AI automation, built and run for you.
             </p>
             <div className="mt-6">
               <Button href={BOOKING_URL} size="md" icon={false}>
-                Book a call
+                Book a free automation check
               </Button>
             </div>
           </div>
@@ -121,6 +122,13 @@ export function Footer() {
                   Log in
                 </a>
               </li>
+              {SOCIAL_LINKS.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                    {link.label}
+                  </a>
+                </li>
+              ))}
               <li>
                 <a
                   href="https://jeshnegi.com"
@@ -154,14 +162,17 @@ export function Footer() {
           clipped by the footer's edge and fades into it, so it reads as
           part of the page rather than a banner sitting on top of one. */}
       <div aria-hidden="true" className="relative mt-4 overflow-hidden">
-        <Image
-          src="/brand/logo-on-dark.svg"
-          alt=""
-          width={898}
-          height={175}
-          unoptimized
-          className="w-full translate-y-[12%] scale-[1.04] opacity-[0.14] select-none mask-[linear-gradient(to_bottom,black_55%,transparent)]"
-        />
+        {(["on-dark", "on-light"] as const).map((cut) => (
+          <Image
+            key={cut}
+            src={`/brand/logo-${cut}.svg`}
+            alt=""
+            width={898}
+            height={175}
+            unoptimized
+            className={`${cut === "on-dark" ? "theme-dark-only" : "theme-light-only"} w-full translate-y-[12%] scale-[1.04] opacity-[0.14] select-none mask-[linear-gradient(to_bottom,black_55%,transparent)]`}
+          />
+        ))}
       </div>
     </footer>
   );

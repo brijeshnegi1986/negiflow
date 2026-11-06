@@ -7,6 +7,7 @@ import { Container } from "./ui/Container";
 import { Logomark } from "./ui/Logomark";
 import { Button } from "./ui/Button";
 import { Close, Menu } from "./ui/icons";
+import { ThemeToggle } from "./ThemeToggle";
 import { MegaMenu } from "./MegaMenu";
 import { APP_LOGIN_URL, BOOKING_URL, NAV_LINKS } from "@/lib/site";
 import { productBySlug } from "@/lib/products";
@@ -53,7 +54,7 @@ export function NavigationBar({ menu }: { menu: MenuCategory[] }) {
       <Container className="flex h-16 items-center justify-between lg:h-18">
         <div className="flex items-center gap-x-10">
           <Link href="/#top" className="shrink-0 rounded-lg" onClick={() => setOpen(false)}>
-            <Logomark preload variant="on-dark" className="h-7 w-auto sm:h-8" />
+            <Logomark preload variant="auto" className="h-7 w-auto sm:h-8" />
           </Link>
           <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
             {NAV_LINKS.map((link) =>
@@ -73,6 +74,7 @@ export function NavigationBar({ menu }: { menu: MenuCategory[] }) {
         </div>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           {/* Existing customers had no way back in from a desktop header:
               the log-in link only appeared in the mobile menu and footer. */}
           <a
@@ -82,7 +84,7 @@ export function NavigationBar({ menu }: { menu: MenuCategory[] }) {
             Log in
           </a>
           <Button href={BOOKING_URL} size="sm" className="hidden sm:inline-flex" icon={false}>
-            Book a call
+            Free automation check
           </Button>
           <button
             type="button"
@@ -138,7 +140,7 @@ export function NavigationBar({ menu }: { menu: MenuCategory[] }) {
               </nav>
               <div className="flex flex-col gap-3 pt-6 pb-4" onClick={() => setOpen(false)}>
                 <Button href={BOOKING_URL} size="lg" className="w-full" icon={false}>
-                  Book a call
+                  Book a free automation check
                 </Button>
                 <Button
                   href={PRODUCT.signUpUrl}

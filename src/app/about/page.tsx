@@ -85,7 +85,7 @@ export default function AboutPage() {
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button href={BOOKING_URL} size="lg" icon={false}>
-                Book a discovery call
+                Book a free automation check
               </Button>
               <Button href={SOLUTIONS_PATH} variant="secondary" size="lg" icon={false}>
                 See what we automate
