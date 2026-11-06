@@ -4,6 +4,8 @@ Strategy and discovery for negiflow.com. Nothing here has been built. It's a rec
 
 Date: 2 November 2026
 Status: Approved. The six decisions in section 13 were settled on 2 November 2026. NegiFlow is the brand and the product; the automation products under it are named for what they automate, and the first is Automated Social Post.
+Update, 6 November 2026: the market is no longer limited to Australia. NegiFlow stays based in Australia and priced in AUD, but the site now speaks to small businesses anywhere. Where this document says to target Australian businesses, read it as small businesses in Australia and overseas.
+Update, 6 November 2026: the site now shows NegiFlow's full automation catalogue (six categories) under an Automations menu, with a status on every product: available, custom build or in development. This replaces the "only what has shipped, no coming-soon listings" rule and the "custom automation never in the header" rule below. The current rules are in `AGENTS.md` section 6.
 Scope: negiflow.com (this repo). The Automated Social Post app at console.negiflow.com (repo `negiflow-platform`) is referenced where the website depends on it.
 
 ---
@@ -633,7 +635,7 @@ The website's job ends at **Try**. The app's onboarding (the setup checklist and
   - Practical guides for small businesses ("what to post on LinkedIn as a physio").
   - Keep the custom automation pages for their existing rankings.
 - **Use the product on yourself.** Run NegiFlow's own social channels through Automated Social Post (the brand set up today) and say so. It's the most believable proof you have.
-- **Paid ads:** once the Automated Social Post pages are live. Start with Meta and LinkedIn, targeting Australian small business owners, and send traffic to `/automated-social-posts`, never the homepage.
+- **Paid ads:** once the Automated Social Post pages are live. Start with Meta and LinkedIn, targeting small business owners in Australia and other English-speaking markets, and send traffic to `/automated-social-posts`, never the homepage.
 - **Structured data:** a SoftwareApplication with Offer entries from the plan data; FAQPage on the FAQ.
 
 ### Communicate value
@@ -647,7 +649,7 @@ The website's job ends at **Try**. The app's onboarding (the setup checklist and
 - You approve everything.
 - Claim checks and AI labelling.
 - No training on your content; data handling explained.
-- Australian business, AUD pricing, no GST.
+- Based in Australia, AUD pricing, no GST, working with businesses anywhere.
 - Free plan with no card.
 - An honest list of limits.
 

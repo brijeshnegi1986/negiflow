@@ -1,58 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { Check } from "./ui/icons";
 import { buttonStyles } from "./ui/Button";
 import { TurnstileWidget, type TurnstileHandle } from "./TurnstileWidget";
+import { Field, TURNSTILE_SITE_KEY, inputClasses } from "./ui/form-fields";
 import { FREQUENCY_OPTIONS, TEAM_SIZE_OPTIONS, DISCOVERY_FIELDS } from "@/lib/discovery";
-import { INTEREST_OPTIONS } from "@/lib/services";
-import { INTEREST_EVENT } from "@/lib/interest";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
-const inputClasses =
-  "w-full rounded-lg border border-line-strong bg-surface px-3.5 py-2.5 text-[0.9375rem] leading-6 text-ink placeholder:text-ink-4 outline-none transition-colors duration-200 hover:border-edge-strong focus:border-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
-
-const TURNSTILE_SITE_KEY =
-  process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ??
-  process.env.CLOUDFLARE_TURNSTILE_SITE_KEY ??
-  "0x4AAAAAAFAyESJf8uKYt5K6";
-
 const MAX_LENGTH = Object.fromEntries(DISCOVERY_FIELDS.map((f) => [f.name, f.maxLength]));
-
-function Field({
-  id,
-  label,
-  hint,
-  optional,
-  children,
-  className,
-}: {
-  id: string;
-  label: string;
-  hint?: string;
-  optional?: boolean;
-  children: ReactNode;
-  className?: string;
-}) {
-  return (
-    <div className={cn("flex flex-col gap-1.5", className)}>
-      <label htmlFor={id} className="text-sm leading-5 font-medium text-ink">
-        {label}
-        {optional && <span className="font-normal text-ink-3"> (optional)</span>}
-      </label>
-      {hint && (
-        <p id={`${id}-hint`} className="-mt-0.5 text-xs leading-5 text-ink-3">
-          {hint}
-        </p>
-      )}
-      {children}
-    </div>
-  );
-}
 
 function Select({ id, options, placeholder, value, onChange, required }: {
   id: string;
@@ -84,22 +44,11 @@ function Select({ id, options, placeholder, value, onChange, required }: {
   );
 }
 
-export function DiscoveryForm() {
+export function DiscoveryForm({ interestOptions }: { interestOptions: string[] }) {
   const [status, setStatus] = useState<Status>("idle");
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const [interest, setInterest] = useState("");
   const turnstileRef = useRef<TurnstileHandle>(null);
-
-  // "Get Started" buttons elsewhere on the page announce what they were
-  // attached to, so the form arrives pre-filled with that context.
-  useEffect(() => {
-    function onInterest(event: Event) {
-      const detail = (event as CustomEvent<string>).detail;
-      if (INTEREST_OPTIONS.includes(detail)) setInterest(detail);
-    }
-    window.addEventListener(INTEREST_EVENT, onInterest);
-    return () => window.removeEventListener(INTEREST_EVENT, onInterest);
-  }, []);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -217,7 +166,7 @@ export function DiscoveryForm() {
         <Field id="interest" label="Interested in" optional className="sm:col-span-2">
           <Select
             id="interest"
-            options={INTEREST_OPTIONS}
+            options={interestOptions}
             placeholder="Not sure yet. Recommend something."
             value={interest}
             onChange={setInterest}

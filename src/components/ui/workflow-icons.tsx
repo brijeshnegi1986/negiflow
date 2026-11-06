@@ -32,6 +32,7 @@ export type NodeIconId =
   | "jira"
   | "intercom"
   | "calendar"
+  | "schedule"
   | "layout";
 
 // Official brand marks (via simple-icons, MIT-licensed) for tools that are named
@@ -100,6 +101,13 @@ export function NodeIcon({
         <svg viewBox="0 0 24 24" className={cls} {...common}>
           <rect x="3" y="3" width="18" height="18" rx="3" />
           <path d="M7.5 10v6.5M7.5 7.2v.1M12 16.5v-4a2.3 2.3 0 0 1 4.5 0v4M12 12.5v4" />
+        </svg>
+      );
+    case "schedule":
+      return (
+        <svg viewBox="0 0 24 24" className={cls} {...common}>
+          <rect x="3.5" y="5" width="17" height="15" rx="2" />
+          <path d="M3.5 9.5h17M8 3.5v3M16 3.5v3M8 13.5h2M14 13.5h2M8 16.5h2" />
         </svg>
       );
     case "search":

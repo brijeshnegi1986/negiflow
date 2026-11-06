@@ -28,7 +28,7 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
-const title = "AI Automation for Australian Businesses — NegiFlow";
+const title = "AI Automation for Small Businesses — NegiFlow";
 // Kept under ~160 characters so Google shows it without truncation.
 const description =
   "NegiFlow designs and implements practical AI agents and automated workflows around the way your business already runs, and builds AI products for small businesses.";
@@ -52,7 +52,6 @@ export const metadata: Metadata = {
     "business process automation",
     "AI agents for business",
     "workflow automation",
-    "AI automation Australia",
     "automated social media posting",
   ],
   robots: {

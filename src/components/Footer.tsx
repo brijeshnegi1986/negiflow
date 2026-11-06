@@ -5,19 +5,25 @@ import { Logomark } from "./ui/Logomark";
 import { Button } from "./ui/Button";
 import { CookiePreferencesTrigger } from "./cookie-consent/CookiePreferencesTrigger";
 import { APP_LOGIN_URL, BOOKING_URL, CONTACT_EMAIL } from "@/lib/site";
-import { CATEGORIES, getService, serviceInfo } from "@/lib/services";
+import {
+  CATEGORIES,
+  CUSTOM_AGENTS_PATH,
+  INDUSTRIES,
+  INDUSTRIES_PATH,
+  SOLUTIONS_PATH,
+  categoryPath,
+  industryPath,
+} from "@/lib/catalogue";
 
-// The footer can't list all 17 solutions, so it links each category plus
-// the most-searched ones; /services lists everything.
-const FEATURED = ["ai-receptionist", "ai-email-automation", "invoice-automation", "whatsapp-chatbot"];
-
-const LINKS = [
-  { label: "All solutions", href: "/services" },
-  { label: "Pricing", href: "/#pricing" },
-  { label: "How It Works", href: "/#how-it-works" },
-  { label: "About", href: "/#about" },
+const COMPANY = [
+  { label: "Automated Social Post", href: "/automated-social-posts" },
+  { label: "How it works", href: "/#how-it-works" },
+  { label: "About", href: "/about" },
   { label: "Contact", href: "/#discovery" },
 ];
+
+const linkClass = "rounded text-sm text-ink-2 transition-colors hover:text-ink";
+const allLinkClass = "rounded text-sm font-medium text-ink transition-colors hover:text-action-ink";
 
 const LEGAL = [
   { label: "Privacy", href: "/privacy" },
@@ -31,7 +37,7 @@ export function Footer() {
     <footer className="bg-navy text-ink">
       <Container className="py-14 lg:py-16">
         <div className="grid gap-10 md:grid-cols-12">
-          <div className="md:col-span-4">
+          <div className="md:col-span-12 lg:col-span-4">
             <Logomark variant="on-dark" className="h-8 w-auto" />
             <p className="mt-5 max-w-sm text-pretty text-lg font-semibold leading-snug">
               Practical AI automation, built and run for you.
@@ -43,35 +49,53 @@ export function Footer() {
             </div>
           </div>
 
-          <nav aria-label="Solutions" className="md:col-span-3">
+          <nav aria-label="Solutions" className="md:col-span-3 lg:col-span-2">
             <p className="eyebrow text-ink-3">Solutions</p>
             <ul className="mt-4 flex flex-col gap-3">
               {CATEGORIES.map((c) => (
                 <li key={c.id}>
-                  <Link href={`/services#${c.id}`} className="rounded text-sm text-ink-2 transition-colors hover:text-ink">
+                  <Link href={categoryPath(c.id)} className={linkClass}>
                     {c.label}
                   </Link>
                 </li>
               ))}
-              {FEATURED.map((slug) => {
-                const service = getService(slug)!;
-                return (
-                  <li key={slug}>
-                    <Link href={`/services/${slug}`} className="rounded text-sm text-ink-2 transition-colors hover:text-ink">
-                      {serviceInfo(service).name}
-                    </Link>
-                  </li>
-                );
-              })}
+              <li>
+                <Link href={CUSTOM_AGENTS_PATH} className={linkClass}>
+                  Custom AI agents
+                </Link>
+              </li>
+              <li>
+                <Link href={SOLUTIONS_PATH} className={allLinkClass}>
+                  All solutions
+                </Link>
+              </li>
             </ul>
           </nav>
 
-          <nav aria-label="Footer" className="md:col-span-2">
+          <nav aria-label="Industries" className="md:col-span-3 lg:col-span-2">
+            <p className="eyebrow text-ink-3">Industries</p>
+            <ul className="mt-4 flex flex-col gap-3">
+              {INDUSTRIES.map((i) => (
+                <li key={i.slug}>
+                  <Link href={industryPath(i)} className={linkClass}>
+                    {i.name}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link href={INDUSTRIES_PATH} className={allLinkClass}>
+                  All industries
+                </Link>
+              </li>
+            </ul>
+          </nav>
+
+          <nav aria-label="Company" className="md:col-span-3 lg:col-span-2">
             <p className="eyebrow text-ink-3">NegiFlow</p>
             <ul className="mt-4 flex flex-col gap-3">
-              {LINKS.map((link) => (
+              {COMPANY.map((link) => (
                 <li key={link.label}>
-                  <Link href={link.href} className="rounded text-sm text-ink-2 transition-colors hover:text-ink">
+                  <Link href={link.href} className={linkClass}>
                     {link.label}
                   </Link>
                 </li>
@@ -79,7 +103,7 @@ export function Footer() {
             </ul>
           </nav>
 
-          <div className="md:col-span-3">
+          <div className="md:col-span-3 lg:col-span-2">
             <p className="eyebrow text-ink-3">Get in touch</p>
             <ul className="mt-4 flex flex-col gap-3">
               <li>

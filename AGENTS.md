@@ -42,7 +42,7 @@ The brand should communicate:
 * Approval before action: nothing goes out until the customer says so
 * Work that sounds like the customer, not like a robot
 * Plain speech about what the software can and cannot do
-* An Australian business, priced in AUD
+* Based in Australia and priced in AUD, working with businesses anywhere
 * Clear business value
 
 The website should reinforce the principle:
@@ -57,7 +57,9 @@ Do not make the website feel like an AI model marketplace.
 
 Do not imply that every business needs AI.
 
-Do not write "set and forget", or any phrasing that suggests the AI acts without approval. It contradicts both the product and the brand.
+Do not limit the audience to Australia. Being based in Australia and pricing in AUD are facts to state plainly, but titles, metadata, structured data and copy should speak to small businesses anywhere, not "Australian businesses".
+
+"Autopilot" framing is allowed in headlines and marketing copy, for example the homepage hero "Your business, on autopilot." It describes routine work running automatically. Where a specific workflow includes a human approval step, the detailed copy for it (product pages, workflow steps, FAQs) must still say so accurately.
 
 ---
 
@@ -126,49 +128,41 @@ Prefer concrete explanations of what the automation actually does.
 
 ## 6. Products & Services
 
-### The product catalogue
+### The automation catalogue
 
-One product: **NegiFlow Automated Social Post.**
+The website shows NegiFlow's full automation catalogue: six categories (Marketing Automation, Sales Automation, Customer Management, Business Operations, AI Business Assistants, Industry-Specific Solutions), each with its products. The data lives in `src/lib/catalogue/` and drives the Automations menu, `/automations`, the category and product pages, the enquiry form, the sitemap and `llms.txt`.
+
+Showing the whole catalogue is deliberate: it presents the full NegiFlow vision. It must never imply that an unfinished product is ready to use.
+
+### Product status rules
+
+Every catalogue product has exactly one status.
+
+| Status | Meaning | Primary CTA | Rules |
+| --- | --- | --- | --- |
+| `available` | Fully built and ready to use | Get started | Only for a shipped product with its own live page. Describe only shipped features, as in the product's own docs |
+| `custom-build` | NegiFlow designs, builds and runs it for the customer | Enquire (enquiry form) | Write "NegiFlow builds...". Never imply an off-the-shelf product, a sign-up or a trial. Pricing is the published "from" price (see the Pricing section), with the exact figure quoted after a discovery call |
+| `in-development` | Planned for the NegiFlow platform | Register interest | Label it clearly. Never describe it as usable, and give no launch date unless one is committed |
+
+The status badge appears on every product card and page. Change a product's status only when its real development state changes.
+
+Today, Social Media Automation (the product **NegiFlow Automated Social Post**) is the only `available` product. Everything else is `custom-build`.
+
+### Automated Social Post
 
 Market only what has shipped. For Automated Social Post that currently means brands and brand voice, AI and manual post creation, a version per channel, tone and length options, claim and safety checks, review and approval, image upload with per-channel cropping, the calendar, automatic publishing on Facebook and Instagram, reminder publishing on LinkedIn, retries, connection-expiry warnings, multiple brands on paid plans, and bring-your-own AI key on paid plans.
 
 Do not market any of the following, because they are not available: Threads, Pinterest, Google Business Profile, LinkedIn Company Pages, personal Facebook profiles, team members, or Team and Organisation plans.
 
-### Product status rules
+Describing a product, feature, channel or plan as available when it isn't is the most serious content error possible in this repository.
 
-| Status | Where it may appear | Rules |
-| --- | --- | --- |
-| `available` | Navigation, homepage tile, full product page, sitemap | Only shipped features, as described in the product's own docs |
-| `beta` | Product page with a Beta badge; homepage tile optional | State who can use it and what is missing |
-| `announced` | A launch page or post only. Never in navigation, never as a homepage tile | Only once a launch window is committed. Describe the problem, not the features |
+### Custom automation services
 
-There are no "coming soon" tiles without a committed launch window. This applies to unreleased channels inside Automated Social Post as much as to whole products.
+`/services` is the custom automation page, for work beyond the catalogue. It positions NegiFlow as an implementation partner that finds where AI fits, then designs, builds and runs custom AI agents and workflows. It is linked from the Automations menu, the footer and the catalogue pages.
 
-Describing a product, feature, channel or plan that does not exist is the most serious content error possible in this repository.
+The old `/services/<slug>` solution pages now redirect permanently to the catalogue products that replaced them (`src/lib/catalogue/legacy-redirects.ts`). `/services/ai-content-automation` redirects to the Automated Social Post page.
 
-### Custom automation (secondary line)
-
-Custom automation continues, reachable from the footer and the About page, never from the header. The existing service pages stay for their search value.
-
-That work includes practical business automation such as:
-
-* AI content workflows
-* Invoice workflows
-* Lead management
-* Customer feedback processing
-* Review aggregation
-* Real-estate workflows
-* Booking workflows
-* AI agents
-* Business process automation
-* Internal knowledge workflows
-* AI-assisted operational processes
-
-These are examples, not a fixed service catalogue.
-
-The Content Engine service is retired. It sold the same capability as Automated Social Post at roughly eighteen times the price. `/services/ai-content-automation` redirects to the Automated Social Post page.
-
-Do not invent services, integrations, capabilities, client results, or guarantees.
+Do not invent services, integrations, capabilities, client results, or guarantees. Product pages may name only tools from the `INTEGRATIONS` list in `src/lib/catalogue/types.ts`, as examples confirmed during discovery.
 
 ---
 
@@ -285,7 +279,9 @@ Where pricing is displayed:
 * Do not hide material recurring costs.
 * Do not describe a service as free when ongoing infrastructure or API costs exist.
 
-Custom automation is **scoped and quoted**. Do not publish setup fees or monthly plan prices for it. The old published agency plan names clashed with Automated Social Post plan names, which is how "Growth" came to mean two different prices. That must not happen again.
+Custom automation shows one "from" price: **from $299 a month, plus setup from $750** (AUD, no GST). It lives in `CUSTOM_PRICING` in `src/lib/site.ts`; never type it anywhere else. Always label it as custom automation pricing and say beside it that Automated Social Post has its own plans, so the two are never confused. The exact price is quoted after a discovery call. Do not publish named plans or tiers for custom work: the old agency plan names clashed with Automated Social Post plan names, which is how "Growth" came to mean two different prices. That must not happen again.
+
+Custom automation plans are month to month with no lock-in contract, and can be cancelled at any time.
 
 Pricing should be easy for a non-technical business owner to understand.
 

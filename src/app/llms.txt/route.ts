@@ -1,32 +1,35 @@
 import { FAQS } from "@/lib/faq";
 import { PRODUCT_FAQS } from "@/lib/productFaq";
-import { CATEGORIES, serviceInfo, servicesInCategory } from "@/lib/services";
-import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from "@/lib/site";
+import { CATEGORIES, INDUSTRIES, STATUS_META, industryPath, productPath, productsInCategory } from "@/lib/catalogue";
+import { CONTACT_EMAIL, CUSTOM_PRICING, SITE_NAME, SITE_URL } from "@/lib/site";
 
 // /llms.txt (llmstxt.org): a plain-Markdown summary of the site for AI
 // search and answer engines, so they can describe and cite NegiFlow
 // accurately. Built from the same data as the pages themselves
-// (lib/services.ts, lib/offerings.ts, lib/faq.ts), so it can't drift out
+// (lib/catalogue, lib/faq.ts), so it can't drift out
 // of date. Generated once at build time.
 export const dynamic = "force-static";
 
 function body() {
-  const services = CATEGORIES.map((c) => {
-    const items = servicesInCategory(c.id).map((s) => {
-      const a = serviceInfo(s);
-      return `- [${a.name}: ${s.metaTitle}](${SITE_URL}/services/${s.slug}): ${s.metaDescription} Pricing: ${a.planLabel}.`;
-    });
+  const automations = CATEGORIES.map((c) => {
+    const items = productsInCategory(c.id).map(
+      (p) => `- [${p.name}](${SITE_URL}${productPath(p)}): ${p.summary} Status: ${STATUS_META[p.status].label}.`,
+    );
     return `### ${c.label}\n\n${c.description}\n\n${items.join("\n")}`;
   }).join("\n\n");
+
+  const industries = INDUSTRIES.map(
+    (i) => `- [${i.name}](${SITE_URL}${industryPath(i)}): ${i.summary}`,
+  ).join("\n");
 
   const faqs = FAQS.map((f) => `- ${f.q} ${f.a}`).join("\n");
   const productFaqs = PRODUCT_FAQS.map((f) => `- ${f.q} ${f.a}`).join("\n");
 
   return `# ${SITE_NAME}
 
-> ${SITE_NAME} is an Australian AI automation business. We design, build and monitor practical automations, AI agents and chatbots for small and growing businesses, and we build our own AI products. The workflows connect to the tools a business already uses, and important decisions stay with its team.
+> ${SITE_NAME} is an AI automation business based in Australia. We design, build and monitor practical automations, AI agents and chatbots for small and growing businesses, and we build our own AI products. The workflows connect to the tools a business already uses, and important decisions stay with its team.
 
-NegiFlow does the technical work (workflow analysis, design, integrations, testing and ongoing monitoring), so clients get done-for-you automation rather than a DIY tool. Automation work is scoped and quoted after a discovery call. It serves Australia first, and English-speaking clients elsewhere.
+NegiFlow does the technical work (workflow analysis, design, integrations, testing and ongoing monitoring), so clients get done-for-you automation rather than a DIY tool. Automation work is scoped and quoted after a discovery call. It works with English-speaking businesses in Australia and overseas.
 
 ## Products
 
@@ -36,11 +39,19 @@ NegiFlow also builds its own products, which a business runs itself rather than 
 
 ## Solutions
 
-${services}
+Each solution has a status. Available: ready to use today. Custom build: NegiFlow builds it around the business, quoted after a discovery call. In development: being built for the NegiFlow platform, not available yet.
+
+${automations}
+
+## Industries
+
+The same solutions, explained with examples from each kind of business.
+
+${industries}
 
 ## Pricing
 
-Automation work is scoped and quoted after a discovery call rather than sold at a list price: the cost depends on the tools a business already runs and how the work moves through them. Automated Social Post is priced separately as a product, with a free plan that needs no card and paid plans adding more brands, more channels and the option to use your own AI provider key. Current plan names and prices are published at https://console.negiflow.com/pricing.
+${CUSTOM_PRICING.summary} The exact price depends on the tools a business already runs and how the work moves through them, and is quoted after a discovery call. Plans are month to month with no lock-in contract. Automated Social Post is priced separately as a product, with a free plan that needs no card and paid plans adding more brands, more channels and the option to use your own AI provider key. Current plan names and prices are published at https://console.negiflow.com/pricing.
 
 ## Automation FAQ
 
@@ -53,8 +64,11 @@ ${productFaqs}
 ## Key pages
 
 - [Home](${SITE_URL}/): what we automate, how the work goes, the product and the company
-- [All solutions](${SITE_URL}/services): every automation, AI agent and chatbot, and the discovery form
+- [All solutions](${SITE_URL}/solutions): every solution, by kind of work, with its status
+- [Industries](${SITE_URL}/industries): solutions explained for trades, clinics, real estate, ecommerce and agencies
+- [Custom AI agents](${SITE_URL}/custom-ai-agents): custom AI agents and workflows designed and built for a business
 - [Automated Social Post](${SITE_URL}/automated-social-posts): the product in full
+- [About](${SITE_URL}/about): who runs NegiFlow and how we work
 - [Privacy policy](${SITE_URL}/privacy)
 - [Terms](${SITE_URL}/terms)
 

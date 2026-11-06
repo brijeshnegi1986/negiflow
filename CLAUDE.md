@@ -86,7 +86,7 @@ Prefer:
 
 over vague AI marketing language.
 
-Always put approval before automation: "you approve it, then it goes out on schedule". Never "set and forget".
+"Autopilot" framing is fine in headlines and marketing copy. When describing how a specific workflow works, be accurate about where a person approves: "you approve it, then it goes out on schedule".
 
 Be:
 
@@ -106,7 +106,7 @@ Avoid:
 * Overly polished corporate language
 * Fake urgency
 * Unsupported ROI claims
-* "Set and forget", or anything implying the AI acts unsupervised
+* Claiming a specific workflow runs without approval when it actually includes an approval step
 * Numbers you cannot prove: time saved, customer counts, posts published, ROI
 
 ---
@@ -130,11 +130,11 @@ When adding a feature or section, ask:
 * Where does the customer stay in control?
 * What does the customer need to provide?
 * What do they get?
-* Has this actually shipped?
+* What is its status: available, custom build or in development?
 
 If the answer is unclear, improve the explanation rather than adding more marketing language.
 
-If the last answer is no, do not build the section. The product status rules are in `AGENTS.md` section 6.
+Only an available product may be described as ready to use. A custom build is something NegiFlow builds for the customer, and an in-development product is not usable yet. The status rules are in `AGENTS.md` section 6.
 
 ---
 
@@ -196,7 +196,7 @@ When changing pricing content:
 * Do not invent new prices.
 * Make recurring costs clear, and state that prices are in Australian dollars with no GST.
 * Lead with the free plan: no card, no end date.
-* Keep custom automation as "scoped and quoted", with no published fees.
+* Custom automation shows only the "from" price in `CUSTOM_PRICING` (src/lib/site.ts): from $299 a month plus setup from $750, with the exact price quoted after a discovery call. No named plans or tiers. Plans are month to month, no lock-in.
 * Distinguish NegiFlow charges from third-party usage costs where relevant.
 
 If the requested pricing conflicts with existing business requirements, flag the conflict before changing it.
