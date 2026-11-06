@@ -88,6 +88,40 @@ describe("ProductVideo", () => {
     expect(play).toHaveBeenCalledTimes(1);
   });
 
+  it("has no sound toggle unless asked for one", () => {
+    stubMedia(false);
+    render(<ProductVideo label="A clip" />);
+    expect(screen.queryByRole("button", { name: "Turn sound on" })).not.toBeInTheDocument();
+  });
+
+  it("plays once when told to, and lets people turn the sound on and off", () => {
+    stubMedia(false);
+    const { container } = render(
+      <ProductVideo label="Intro" src="/video/intro.mp4" poster="/video/end.webp" plays={1} sound />,
+    );
+    const video = container.querySelector("video")!;
+    expect(video.getAttribute("src")).toBe("/video/intro.mp4");
+    expect(video.getAttribute("poster")).toBe("/video/end.webp");
+    act(() => onScreen(true));
+    fireEvent.click(screen.getByRole("button", { name: "Turn sound on" }));
+    expect(video.muted).toBe(false);
+    fireEvent.click(screen.getByRole("button", { name: "Turn sound off" }));
+    expect(video.muted).toBe(true);
+    finish(video);
+    expect(play).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole("button", { name: "Replay video" })).toBeInTheDocument();
+  });
+
+  it("keeps looping when plays is Infinity", () => {
+    stubMedia(false);
+    const { container } = render(<ProductVideo label="Intro" plays={Infinity} />);
+    const video = container.querySelector("video")!;
+    act(() => onScreen(true));
+    for (let i = 0; i < 4; i++) finish(video);
+    expect(play).toHaveBeenCalledTimes(5);
+    expect(screen.getByRole("button", { name: "Pause video" })).toBeInTheDocument();
+  });
+
   it("shows the final frame under reduced motion and waits for Play", () => {
     stubMedia(true);
     const { container } = render(<ProductVideo label="A clip" />);

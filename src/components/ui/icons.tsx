@@ -249,6 +249,46 @@ export function Pause(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+export function SoundOn(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      {...props}
+    >
+      <path d="M2.5 6H5L8.5 3V13L5 10H2.5V6Z" fill="currentColor" />
+      <path
+        d="M10.75 5.75a3.2 3.2 0 0 1 0 4.5M12.5 4a5.6 5.6 0 0 1 0 8"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+export function SoundOff(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      {...props}
+    >
+      <path d="M2.5 6H5L8.5 3V13L5 10H2.5V6Z" fill="currentColor" />
+      <path
+        d="M10.5 6l3.5 4M14 6l-3.5 4"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
 export function RotateCcw(props: SVGProps<SVGSVGElement>) {
   return (
     <svg

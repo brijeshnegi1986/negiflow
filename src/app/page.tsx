@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Navigation } from "@/components/Navigation";
 import { ProductVideo } from "@/components/ProductVideo";
-import { HeroWorkflow } from "@/components/HeroWorkflow";
 import { AudienceStack } from "@/components/AudienceStack";
 import { DiscoverySection } from "@/components/DiscoverySection";
 import { FaqSection } from "@/components/FaqSection";
@@ -159,20 +158,20 @@ export default function Home() {
             <div className="absolute top-[-22rem] left-1/2 h-[46rem] w-[72rem] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,105,0,0.22),rgba(255,105,0,0)_68%)] blur-3xl" />
           </div>
 
-          <Container>
-            <Rise className="mx-auto max-w-4xl text-center" y={20}>
+          <Container className="grid items-center gap-16 lg:grid-cols-12 lg:gap-12">
+            <Rise className="mx-auto max-w-4xl text-center lg:col-span-5 lg:mx-0 lg:text-left" y={20}>
               <h1
                 id="hero-title"
-                className="text-balance text-[2.75rem] leading-[0.98] font-semibold tracking-[-0.045em] text-ink sm:text-6xl lg:text-7xl"
+                className="text-balance text-[2.75rem] leading-[0.98] font-semibold tracking-[-0.045em] text-ink sm:text-6xl lg:text-[3.5rem] xl:text-6xl"
               >
                 Stop doing work that AI can handle.
               </h1>
-              <p className="mx-auto mt-7 max-w-2xl text-pretty text-lg leading-relaxed text-ink-2 sm:text-xl">
+              <p className="mx-auto mt-7 max-w-2xl text-pretty text-lg leading-relaxed text-ink-2 sm:text-xl lg:mx-0 lg:text-lg">
                 NegiFlow designs and implements practical AI agents and automated workflows around
                 the way your business already runs. People stay in charge of the decisions that
                 matter.
               </p>
-              <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start">
                 <Button href="#automations" size="lg" icon={false} className="w-full sm:w-auto">
                   See what we automate
                 </Button>
@@ -188,12 +187,22 @@ export default function Home() {
               </div>
             </Rise>
 
-            {/* An example workflow, running. The motion explains the product:
-                a request arrives, the AI handles the steps it can, and a
-                person approves anything unusual. */}
-            <Rise as="figure" delay={0.3} y={28} className="relative mx-auto mt-16 max-w-5xl lg:mt-20">
-              <div className="glass-solid overflow-hidden rounded-3xl border border-white/10 p-5 sm:p-8">
-                <HeroWorkflow />
+            {/* The intro film, looping. To roll back to the animated workflow,
+                see the hero-workflow-before-video git tag. */}
+            <Rise as="figure" delay={0.3} y={28} className="relative mx-auto w-full max-w-5xl lg:col-span-7">
+              <div className="overflow-hidden rounded-3xl p-1.5 ring-1 shadow-[0_48px_120px_-36px_rgba(0,0,0,0.95)] ring-white/12 [background:linear-gradient(to_bottom,color-mix(in_srgb,white_14%,transparent),color-mix(in_srgb,white_3%,transparent))]">
+                <div className="overflow-hidden rounded-[1.125rem] bg-black">
+                  <ProductVideo
+                    label="A 35-second intro to NegiFlow: the enquiries and bookings that pile up, the automations, AI agents and AI bots we build, Automated Social Post, and how we learn your process, build the workflow and keep it running."
+                    src="/video/NegiFlow-Intro-v2.mp4"
+                    poster="/video/negiflow-intro-end.webp"
+                    finalFrame="/video/negiflow-intro-end.webp"
+                    width={1920}
+                    height={1080}
+                    plays={Infinity}
+                    sound
+                  />
+                </div>
               </div>
             </Rise>
           </Container>

@@ -1,26 +1,45 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play, RotateCcw } from "./ui/icons";
+import { Pause, Play, RotateCcw, SoundOff, SoundOn } from "./ui/icons";
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
-
-const SRC = "/product/social-post-loop.mp4";
-const START = "/product/social-post-loop-start.webp";
-const END = "/product/social-post-loop-end.webp";
-const PLAYS = 2;
 
 type Status = "waiting" | "playing" | "paused" | "ended";
 
-/* A muted 25-second clip of the app: writing a post, adding an image,
- * scheduling it and finding it on the calendar. Following the motion rules
- * (AGENTS.md): it plays only while on screen, twice at most, then rests on
- * the calendar; Pause, Play and Replay are always there; and under reduced
- * motion it starts on that final frame and waits for Play. Nothing loads
- * until it first plays. */
-export function ProductVideo({ label }: { label: string }) {
+const CONTROL =
+  "flex size-10 items-center justify-center rounded-full bg-black/65 text-white backdrop-blur-sm transition-colors hover:bg-black/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action";
+
+type Props = {
+  label: string;
+  src?: string;
+  poster?: string;
+  finalFrame?: string;
+  width?: number;
+  height?: number;
+  plays?: number;
+  sound?: boolean;
+};
+
+/* A muted clip that, following the motion rules (AGENTS.md), plays only
+ * while on screen, `plays` times at most, then rests on its final frame;
+ * Pause, Play and Replay are always there; and under reduced motion it
+ * starts on that final frame and waits for Play. Nothing loads until it
+ * first plays. With `sound`, a toggle lets people turn the audio on. The
+ * defaults are the 25-second Automated Social Post clip. */
+export function ProductVideo({
+  label,
+  src = "/product/social-post-loop.mp4",
+  poster = "/product/social-post-loop-start.webp",
+  finalFrame = "/product/social-post-loop-end.webp",
+  width = 1280,
+  height = 734,
+  plays: PLAYS = 2,
+  sound = false,
+}: Props) {
   const ref = useRef<HTMLVideoElement>(null);
   const still = usePrefersReducedMotion();
   const [status, setStatus] = useState<Status>("waiting");
+  const [muted, setMuted] = useState(true);
   const plays = useRef(0);
   const userPaused = useRef(false);
 
@@ -39,7 +58,7 @@ export function ProductVideo({ label }: { label: string }) {
     );
     observer.observe(video);
     return () => observer.disconnect();
-  }, [still]);
+  }, [still, PLAYS]);
 
   const onEnded = () => {
     plays.current += 1;
@@ -68,6 +87,13 @@ export function ProductVideo({ label }: { label: string }) {
     video.play().catch(() => {});
   };
 
+  const onSound = () => {
+    const video = ref.current;
+    if (!video) return;
+    video.muted = !muted;
+    setMuted(!muted);
+  };
+
   const control =
     status === "playing"
       ? { label: "Pause video", Icon: Pause }
@@ -79,13 +105,13 @@ export function ProductVideo({ label }: { label: string }) {
     <div className="relative">
       <video
         ref={ref}
-        src={SRC}
-        poster={still ? END : START}
+        src={src}
+        poster={still ? finalFrame : poster}
         muted
         playsInline
         preload="none"
-        width={1280}
-        height={734}
+        width={width}
+        height={height}
         aria-label={label}
         onPlay={() => setStatus("playing")}
         onPause={(e) => {
@@ -94,14 +120,21 @@ export function ProductVideo({ label }: { label: string }) {
         onEnded={onEnded}
         className="block h-auto w-full"
       />
-      <button
-        type="button"
-        onClick={onControl}
-        aria-label={control.label}
-        className="absolute right-3 bottom-3 flex size-10 items-center justify-center rounded-full bg-black/65 text-white backdrop-blur-sm transition-colors hover:bg-black/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
-      >
-        <control.Icon className="size-4" />
-      </button>
+      <div className="absolute right-3 bottom-3 flex gap-2">
+        {sound && (
+          <button
+            type="button"
+            onClick={onSound}
+            aria-label={muted ? "Turn sound on" : "Turn sound off"}
+            className={CONTROL}
+          >
+            {muted ? <SoundOff className="size-4" /> : <SoundOn className="size-4" />}
+          </button>
+        )}
+        <button type="button" onClick={onControl} aria-label={control.label} className={CONTROL}>
+          <control.Icon className="size-4" />
+        </button>
+      </div>
     </div>
   );
 }
