@@ -1,4 +1,6 @@
 import { Resend } from "resend";
+import { emailEnv } from "./env";
+import { reportError } from "./monitoring";
 
 // Constructed lazily, inside the handler — not at module scope. Next
 // evaluates route modules during `next build`'s page-data-collection step
@@ -10,8 +12,9 @@ import { Resend } from "resend";
 let resend: Resend | null = null;
 function getResendClient() {
   if (!resend) {
-    if (!process.env.RESEND_API_KEY) return null;
-    resend = new Resend(process.env.RESEND_API_KEY);
+    const { apiKey } = emailEnv();
+    if (!apiKey) return null;
+    resend = new Resend(apiKey);
   }
   return resend;
 }
@@ -31,20 +34,23 @@ export type FormEmailResult =
   | { ok: false; status: 500 | 502; error: string };
 
 /** Sends a form submission to the team inbox, one labelled block per answer. */
-export async function sendFormEmail({
-  subject,
-  replyTo,
-  rows,
-}: {
+export type FormEmail = {
   subject: string;
   replyTo: string;
   rows: { label: string; value: string }[];
-}): Promise<FormEmailResult> {
+};
+
+export async function sendFormEmail(
+  { subject, replyTo, rows }: FormEmail,
+  { form }: { form?: string } = {},
+): Promise<FormEmailResult> {
   const client = getResendClient();
-  const from = process.env.CONTACT_EMAIL_FROM;
-  const to = process.env.CONTACT_EMAIL_TO;
+  const { apiKey, from, to } = emailEnv();
   if (!client || !from || !to) {
-    console.error("Form email: delivery isn't configured (missing RESEND_API_KEY, CONTACT_EMAIL_FROM, or CONTACT_EMAIL_TO).");
+    await reportError("email-not-configured", {
+      form,
+      missing: [!apiKey && "RESEND_API_KEY", !from && "CONTACT_EMAIL_FROM", !to && "CONTACT_EMAIL_TO"].filter(Boolean),
+    });
     return { ok: false, status: 500, error: "Email delivery isn't configured." };
   }
 
@@ -60,11 +66,11 @@ export async function sendFormEmail({
       text: rows.map((r) => `${r.label}:\n${r.value}`).join("\n\n"),
     });
     if (error) {
-      console.error("Resend error:", error);
+      await reportError("email-send-failed", { form, provider: "resend", name: error.name, message: error.message });
       return { ok: false, status: 502, error: "Failed to send message." };
     }
   } catch (err) {
-    console.error("Form email send failed:", err);
+    await reportError("email-send-failed", { form, provider: "resend", error: String(err) });
     return { ok: false, status: 502, error: "Failed to send message." };
   }
   return { ok: true };

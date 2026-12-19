@@ -1,4 +1,4 @@
-import type { NodeIconId } from "@/components/ui/workflow-icons";
+import type { NodeIconId } from "@/lib/icons";
 import type { CategoryId } from "./catalogue";
 
 /* One example workflow per solution group, for the homepage's stacked

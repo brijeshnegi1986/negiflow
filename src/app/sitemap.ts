@@ -11,7 +11,7 @@ import {
   industryPath,
   productPath,
 } from "@/lib/catalogue";
-import { LISTED_PRODUCTS } from "@/lib/products";
+import { LISTED_SELF_SERVE_PRODUCTS } from "@/lib/self-serve";
 import { GUIDES } from "@/lib/guides";
 
 // Solution and industry pages come from lib/catalogue. lastModified mirrors each legal page's "Last updated" date — keep them in
@@ -19,7 +19,7 @@ import { GUIDES } from "@/lib/guides";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: SITE_URL, changeFrequency: "monthly", priority: 1 },
-    ...LISTED_PRODUCTS.map((p) => ({
+    ...LISTED_SELF_SERVE_PRODUCTS.map((p) => ({
       url: `${SITE_URL}/${p.slug}`,
       changeFrequency: "monthly" as const,
       priority: 0.9,

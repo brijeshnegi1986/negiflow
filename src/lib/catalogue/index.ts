@@ -24,9 +24,8 @@ export const PRODUCTS: Product[] = [
 
 export const PAGED_PRODUCTS = PRODUCTS.filter((p): p is PagedProduct => p.href === undefined);
 
-export const SOLUTIONS_PATH = "/solutions";
-export const INDUSTRIES_PATH = "/industries";
-export const CUSTOM_AGENTS_PATH = "/custom-ai-agents";
+import { INDUSTRIES_PATH, SOLUTIONS_PATH } from "../routes";
+export { CUSTOM_AGENTS_PATH, INDUSTRIES_PATH, SOLUTIONS_PATH } from "../routes";
 
 export function categoryPath(id: CategoryId) {
   return `${SOLUTIONS_PATH}/${id}`;

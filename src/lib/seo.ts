@@ -44,3 +44,15 @@ export function breadcrumbList(trail: [name: string, path: string][]) {
 export function jsonLd(data: unknown) {
   return { __html: JSON.stringify(data).replace(/</g, "\\u003c") };
 }
+
+/** A schema.org FAQPage from question/answer pairs, for a page's JSON-LD. */
+export function faqPage(items: readonly { q: string; a: string }[]) {
+  return {
+    "@type": "FAQPage",
+    mainEntity: items.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+}

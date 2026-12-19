@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { LegalPageShell, LegalSection } from "@/components/LegalPageShell";
 import { pageMetadata } from "@/lib/seo";
+import { CONSOLE_PRIVACY_URL } from "@/lib/routes";
 import { CookiePreferencesTrigger } from "@/components/cookie-consent/CookiePreferencesTrigger";
 
 export const metadata: Metadata = pageMetadata("/privacy", "Privacy Policy", "How NegiFlow collects, uses and protects your information.");
@@ -26,7 +27,7 @@ export default function PrivacyPage() {
           how long it keeps it and how you remove it are set out where you
           actually use it, at{" "}
           <a
-            href="https://console.negiflow.com/privacy"
+            href={CONSOLE_PRIVACY_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="text-action underline underline-offset-2"
@@ -64,7 +65,7 @@ export default function PrivacyPage() {
           of what is stored against a connected channel, and how long it is
           kept, is in the{" "}
           <a
-            href="https://console.negiflow.com/privacy"
+            href={CONSOLE_PRIVACY_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="text-action underline underline-offset-2"

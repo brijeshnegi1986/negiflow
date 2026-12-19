@@ -1,5 +1,4 @@
 import { Container } from "./ui/Container";
-import { Reveal } from "./ui/Reveal";
 import { SectionHeading } from "./ui/SectionHeading";
 import { ChevronDown } from "./ui/icons";
 import { FAQS } from "@/lib/faq";
@@ -36,7 +35,7 @@ export function FaqSection({
           />
         </div>
 
-        <Reveal delay={0.1} className="lg:col-span-8">
+        <div className="lg:col-span-8">
           <div className="divide-y divide-line border-y border-line">
             {items.map((item) => (
               <details key={item.q} className="group">
@@ -53,7 +52,7 @@ export function FaqSection({
               </details>
             ))}
           </div>
-        </Reveal>
+        </div>
       </Container>
     </section>
   );

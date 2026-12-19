@@ -1,7 +1,9 @@
+import { CONSOLE_LOGIN_URL, INDUSTRIES_PATH, SOLUTIONS_PATH } from "./routes";
+
 export const SITE_URL = "https://negiflow.com";
 export const SITE_NAME = "NegiFlow";
 export const CONTACT_EMAIL = "hello@negiflow.com";
-export const APP_LOGIN_URL = "https://console.negiflow.com/login";
+export const APP_LOGIN_URL = CONSOLE_LOGIN_URL;
 
 export const DISCOVERY_HREF = "/#discovery";
 export const DISCOVERY_FORM_HREF = "/#discovery-form";
@@ -23,11 +25,13 @@ export const SOCIAL_LINKS: { label: string; href: string }[] = [
 
 // The one published price for custom automation work. Every mention on the
 // site reads from here. No named plans or tiers for custom work (AGENTS.md).
+const CUSTOM_MONTHLY = "$299";
+const CUSTOM_SETUP = "$750";
 export const CUSTOM_PRICING = {
-  monthly: "$299",
-  setup: "$750",
-  /** One line for cards, notes and FAQs. */
-  summary: "Custom automation starts from $299 a month, plus setup from $750. Prices in AUD, no GST.",
+  monthly: CUSTOM_MONTHLY,
+  setup: CUSTOM_SETUP,
+  /** One line for cards, notes and FAQs, built from the two figures above. */
+  summary: `Custom automation starts from ${CUSTOM_MONTHLY} a month, plus setup from ${CUSTOM_SETUP}. Prices in AUD, no GST.`,
   terms: "Month to month, no lock-in contract.",
   /** Always say this beside the custom price, so nobody reads it as the
       Automated Social Post price. Those plans come from the platform. */
@@ -39,8 +43,8 @@ export const CUSTOM_PRICING = {
 // Automated Social Post has no header link of its own: it's the first item
 // under Get found in that menu, with a homepage section and a footer link.
 export const NAV_LINKS = [
-  { label: "Solutions", href: "/solutions" },
-  { label: "Industries", href: "/industries" },
+  { label: "Solutions", href: SOLUTIONS_PATH },
+  { label: "Industries", href: INDUSTRIES_PATH },
   { label: "How it works", href: "/#how-it-works" },
   { label: "About", href: "/about" },
 ];

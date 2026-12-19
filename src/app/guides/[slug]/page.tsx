@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Navigation } from "@/components/Navigation";
-import { Footer } from "@/components/Footer";
+import { PageShell } from "@/components/PageShell";
 import { DiscoverySection } from "@/components/DiscoverySection";
 import { ProductGrid } from "@/components/catalogue";
 import { Container } from "@/components/ui/Container";
@@ -10,7 +9,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Check } from "@/components/ui/icons";
 import { getIndustry, industryPath, productBySlug } from "@/lib/catalogue";
 import { GUIDES, getGuide } from "@/lib/guides";
-import { breadcrumbList, jsonLd, pageMetadata } from "@/lib/seo";
+import { breadcrumbList, pageMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -56,13 +55,7 @@ export default async function GuidePage({ params }: Props) {
   };
 
   return (
-    <>
-      <a href="#main" className="skip-link rounded-lg bg-action px-5 py-2.5 text-sm font-semibold text-on-action">
-        Skip to content
-      </a>
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structuredData)} />
-      <Navigation />
-      <main id="main">
+    <PageShell structuredData={structuredData}>
         <article aria-labelledby="guide-title">
           <header className="pt-32 pb-12 sm:pt-40">
             <Container>
@@ -138,8 +131,6 @@ export default async function GuidePage({ params }: Props) {
         )}
 
         <DiscoverySection />
-      </main>
-      <Footer />
-    </>
+    </PageShell>
   );
 }

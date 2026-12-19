@@ -7,6 +7,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { TURNSTILE_ACTION } from "@/lib/public-config";
 
 type TurnstileApi = {
   render: (
@@ -99,7 +100,7 @@ export const TurnstileWidget = forwardRef<TurnstileHandle, Props>(
           try {
             widgetIdRef.current = window.turnstile.render(containerRef.current, {
               sitekey: siteKey,
-              action: "contact",
+              action: TURNSTILE_ACTION,
               theme: "auto",
               size: "flexible",
               callback: (token) => onTokenRef.current(token),

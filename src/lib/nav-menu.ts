@@ -1,4 +1,4 @@
-import type { NodeIconId } from "@/components/ui/workflow-icons";
+import type { NodeIconId } from "@/lib/icons";
 import {
   CATEGORIES,
   INDUSTRIES,

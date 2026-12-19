@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Navigation } from "@/components/Navigation";
-import { Footer } from "@/components/Footer";
+import { PageShell } from "@/components/PageShell";
 import { DiscoverySection } from "@/components/DiscoverySection";
 import { CustomAutomationBand } from "@/components/CustomAutomationBand";
 import { IndustryGrid } from "@/components/catalogue";
 import { Container } from "@/components/ui/Container";
 import { INDUSTRIES, INDUSTRIES_PATH, SOLUTIONS_PATH, industryPath } from "@/lib/catalogue";
-import { breadcrumbList, jsonLd, pageMetadata } from "@/lib/seo";
+import { breadcrumbList, pageMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata(
@@ -35,13 +34,7 @@ const structuredData = {
 
 export default function IndustriesPage() {
   return (
-    <>
-      <a href="#main" className="skip-link rounded-lg bg-action px-5 py-2.5 text-sm font-semibold text-on-action">
-        Skip to content
-      </a>
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structuredData)} />
-      <Navigation />
-      <main id="main">
+    <PageShell structuredData={structuredData}>
         <section aria-labelledby="industries-title" className="pt-32 pb-12 sm:pt-40">
           <Container>
             <p className="eyebrow inline-flex items-center gap-2 text-ink-3">
@@ -77,8 +70,6 @@ export default function IndustriesPage() {
 
         <CustomAutomationBand />
         <DiscoverySection />
-      </main>
-      <Footer />
-    </>
+    </PageShell>
   );
 }

@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
-import { Navigation } from "./Navigation";
-import { Footer } from "./Footer";
+import { PageShell } from "./PageShell";
 import { Container } from "./ui/Container";
 
 export function LegalPageShell({
@@ -15,15 +14,7 @@ export function LegalPageShell({
   children: ReactNode;
 }) {
   return (
-    <>
-      <a
-        href="#legal-content"
-        className="skip-link rounded-lg bg-action px-5 py-2.5 text-sm font-semibold text-on-action"
-      >
-        Skip to content
-      </a>
-      <Navigation />
-      <main id="legal-content" className="pt-36 pb-24 lg:pt-40 lg:pb-32">
+    <PageShell mainId="legal-content" mainClassName="pt-36 pb-24 lg:pt-40 lg:pb-32">
         <Container>
           <div className="mx-auto max-w-2xl">
             <span className="eyebrow text-action">{eyebrow}</span>
@@ -39,9 +30,7 @@ export function LegalPageShell({
             </div>
           </div>
         </Container>
-      </main>
-      <Footer />
-    </>
+    </PageShell>
   );
 }
 

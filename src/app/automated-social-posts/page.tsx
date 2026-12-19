@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Navigation } from "@/components/Navigation";
-import { Footer } from "@/components/Footer";
+import { PageShell } from "@/components/PageShell";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Reveal } from "@/components/ui/Reveal";
-import { breadcrumbList, jsonLd, pageMetadata } from "@/lib/seo";
-import { productBySlug } from "@/lib/products";
+import { breadcrumbList, pageMetadata, faqPage } from "@/lib/seo";
+import { SOCIAL_POST_PRODUCT } from "@/lib/self-serve";
+import { CONSOLE_PRICING_URL } from "@/lib/routes";
+import { SignUpButton } from "@/components/SignUpButton";
 import { PRODUCT_FAQS } from "@/lib/productFaq";
 import { SITE_URL } from "@/lib/site";
 
-const product = productBySlug("automated-social-posts")!;
+const product = SOCIAL_POST_PRODUCT;
 
 export const metadata: Metadata = pageMetadata(
   "/automated-social-posts",
@@ -89,27 +89,13 @@ const structuredData = {
       description: product.tagline,
       publisher: { "@type": "Organization", name: "NegiFlow", url: SITE_URL },
     },
-    {
-      "@type": "FAQPage",
-      mainEntity: FAQS.map((f) => ({
-        "@type": "Question",
-        name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: f.a },
-      })),
-    },
+    faqPage(FAQS),
   ],
 };
 
 export default function AutomatedSocialPostsPage() {
   return (
-    <>
-      <a href="#main" className="skip-link rounded-lg bg-action px-5 py-2.5 text-sm font-semibold text-on-action">
-        Skip to content
-      </a>
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structuredData)} />
-      <Navigation />
-
-      <main id="main">
+    <PageShell structuredData={structuredData}>
         {/* Hero */}
         <section aria-labelledby="product-title" className="pt-32 pb-16 sm:pt-40 lg:pb-20">
           <Container>
@@ -128,9 +114,9 @@ export default function AutomatedSocialPostsPage() {
               connected, in your brand&rsquo;s voice, and nothing goes out until you&rsquo;ve approved it.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Button href={product.signUpUrl} size="lg">
+              <SignUpButton href={product.signUpUrl} size="lg">
                 Start free
-              </Button>
+              </SignUpButton>
               <Button href="#how-it-works" variant="secondary" size="lg" icon={false}>
                 See how it works
               </Button>
@@ -160,13 +146,13 @@ export default function AutomatedSocialPostsPage() {
             />
             <ol className="mt-14 grid gap-10 sm:grid-cols-3 sm:gap-8">
               {STEPS.map((step) => (
-                <Reveal key={step.n} y={8} as="li">
+                <li key={step.n}>
                   <div className="flex size-9 items-center justify-center rounded-lg bg-paper-alt font-mono text-sm font-semibold text-ink tabular-nums">
                     {step.n}
                   </div>
                   <h3 className="mt-5 text-xl font-semibold text-ink">{step.title}</h3>
                   <p className="mt-3 text-pretty leading-relaxed text-ink-2">{step.body}</p>
-                </Reveal>
+                </li>
               ))}
             </ol>
 
@@ -203,10 +189,10 @@ export default function AutomatedSocialPostsPage() {
             </div>
             <dl className="mt-14 grid gap-x-12 gap-y-10 sm:grid-cols-2">
               {CONTROL.map((item) => (
-                <Reveal key={item.title} y={8} as="div">
+                <div key={item.title}>
                   <dt className="text-lg font-semibold">{item.title}</dt>
                   <dd className="mt-2.5 text-pretty leading-relaxed text-ink-2">{item.body}</dd>
-                </Reveal>
+                </div>
               ))}
             </dl>
           </Container>
@@ -255,10 +241,10 @@ export default function AutomatedSocialPostsPage() {
             />
             <dl className="mt-14 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
               {INCLUDED.map((item) => (
-                <Reveal key={item.title} y={8} as="div">
+                <div key={item.title}>
                   <dt className="font-semibold text-ink">{item.title}</dt>
                   <dd className="mt-2 text-pretty text-sm leading-relaxed text-ink-2">{item.body}</dd>
-                </Reveal>
+                </div>
               ))}
             </dl>
           </Container>
@@ -296,10 +282,10 @@ export default function AutomatedSocialPostsPage() {
               split
             />
             <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Button href={product.signUpUrl} size="lg">
+              <SignUpButton href={product.signUpUrl} size="lg">
                 Start free
-              </Button>
-              <Button href="https://console.negiflow.com/pricing" variant="secondary" size="lg">
+              </SignUpButton>
+              <Button href={CONSOLE_PRICING_URL} variant="secondary" size="lg">
                 See the plans
               </Button>
             </div>
@@ -344,16 +330,13 @@ export default function AutomatedSocialPostsPage() {
                 anywhere is up to you.
               </p>
               <div className="mt-9">
-                <Button href={product.signUpUrl} size="lg">
+                <SignUpButton href={product.signUpUrl} size="lg">
                   Start free
-                </Button>
+                </SignUpButton>
               </div>
             </div>
           </Container>
         </section>
-      </main>
-
-      <Footer />
-    </>
+    </PageShell>
   );
 }

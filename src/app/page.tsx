@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Navigation } from "@/components/Navigation";
+import { PageShell } from "@/components/PageShell";
 import { ProductVideo } from "@/components/ProductVideo";
 import { AudienceStack, type Audience } from "@/components/AudienceStack";
 import { SocialPostFlow } from "@/components/SocialPostFlow";
@@ -11,7 +11,6 @@ import { FaqSection } from "@/components/FaqSection";
 import { IndustryGrid } from "@/components/catalogue";
 import { CaseStudySection } from "@/components/CaseStudySection";
 import { CLINIC_BOOKINGS } from "@/lib/case-studies";
-import { Footer } from "@/components/Footer";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -28,15 +27,16 @@ import {
   type CategoryId,
 } from "@/lib/catalogue";
 import { FAQS } from "@/lib/faq";
-import { productBySlug } from "@/lib/products";
+import { SOCIAL_POST_PRODUCT } from "@/lib/self-serve";
+import { SignUpButton } from "@/components/SignUpButton";
 import { BOOKING_URL, CONTACT_EMAIL, CUSTOM_PRICING, SITE_NAME, SITE_URL, SOCIAL_LINKS } from "@/lib/site";
-import { jsonLd } from "@/lib/seo";
+import { faqPage } from "@/lib/seo";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-const product = productBySlug("automated-social-posts")!;
+const product = SOCIAL_POST_PRODUCT;
 
 /* The homepage leads with the automation work, which is the business.
  * Automated Social Post is one product inside it and gets a spotlight
@@ -152,30 +152,13 @@ const structuredData = {
       description: product.tagline,
       publisher: { "@id": `${SITE_URL}/#organization` },
     },
-    {
-      "@type": "FAQPage",
-      mainEntity: FAQS.map((f) => ({
-        "@type": "Question",
-        name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: f.a },
-      })),
-    },
+    faqPage(FAQS),
   ],
 };
 
 export default function Home() {
   return (
-    <>
-      <a
-        href="#main"
-        className="skip-link rounded-lg bg-action px-5 py-2.5 text-sm font-semibold text-on-action"
-      >
-        Skip to content
-      </a>
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structuredData)} />
-      <Navigation />
-
-      <main id="main">
+    <PageShell structuredData={structuredData}>
         <div id="top" />
 
         {/* Hero */}
@@ -427,9 +410,9 @@ export default function Home() {
                   ))}
                 </ul>
                 <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                  <Button href={product.signUpUrl} size="lg" icon={false}>
+                  <SignUpButton href={product.signUpUrl} size="lg" icon={false}>
                     Start free
-                  </Button>
+                  </SignUpButton>
                   <Button href={`/${product.slug}`} variant="secondary" size="lg" icon={false}>
                     See the product
                   </Button>
@@ -529,9 +512,6 @@ export default function Home() {
         </section>
 
         <DiscoverySection />
-      </main>
-
-      <Footer />
-    </>
+    </PageShell>
   );
 }

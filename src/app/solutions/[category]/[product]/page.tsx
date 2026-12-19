@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Navigation } from "@/components/Navigation";
-import { Footer } from "@/components/Footer";
+import { PageShell } from "@/components/PageShell";
 import { FaqSection } from "@/components/FaqSection";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { ProductCard, StatusBadge } from "@/components/catalogue";
@@ -23,7 +22,7 @@ import {
   industryPath,
   productPath,
 } from "@/lib/catalogue";
-import { breadcrumbList, jsonLd, pageMetadata } from "@/lib/seo";
+import { breadcrumbList, pageMetadata, faqPage } from "@/lib/seo";
 import { BOOKING_URL, SITE_URL } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -76,27 +75,14 @@ export default async function ProductPage({ params }: Props) {
       ]),
       ...(product.faqs?.length
         ? [
-            {
-              "@type": "FAQPage",
-              mainEntity: product.faqs.map((f) => ({
-                "@type": "Question",
-                name: f.q,
-                acceptedAnswer: { "@type": "Answer", text: f.a },
-              })),
-            },
+            faqPage(product.faqs),
           ]
         : []),
     ],
   };
 
   return (
-    <>
-      <a href="#main" className="skip-link rounded-lg bg-action px-5 py-2.5 text-sm font-semibold text-on-action">
-        Skip to content
-      </a>
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structuredData)} />
-      <Navigation />
-      <main id="main">
+    <PageShell structuredData={structuredData}>
         <section aria-labelledby="product-title" className="pt-32 pb-16 sm:pt-40 lg:pb-24">
           <Container>
             <nav aria-label="Breadcrumb">
@@ -279,8 +265,6 @@ export default async function ProductPage({ params }: Props) {
             </div>
           </Container>
         </section>
-      </main>
-      <Footer />
-    </>
+    </PageShell>
   );
 }

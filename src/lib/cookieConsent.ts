@@ -17,14 +17,6 @@ export type CookieConsent = {
   version: number;
 };
 
-export const DEFAULT_CONSENT: CookieConsent = {
-  necessary: true,
-  analytics: false,
-  functional: false,
-  marketing: false,
-  version: COOKIE_CONSENT_VERSION,
-};
-
 function isPlainConsentShape(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
 }

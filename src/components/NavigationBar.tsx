@@ -10,18 +10,18 @@ import { Close, Menu } from "./ui/icons";
 import { ThemeToggle } from "./ThemeToggle";
 import { MegaMenu } from "./MegaMenu";
 import { APP_LOGIN_URL, BOOKING_URL, NAV_LINKS } from "@/lib/site";
-import { productBySlug } from "@/lib/products";
+import { SOCIAL_POST_PRODUCT } from "@/lib/self-serve";
+import { CUSTOM_AGENTS_PATH, SOLUTIONS_PATH } from "@/lib/routes";
+import { SignUpButton } from "./SignUpButton";
 import type { MenuCategory } from "@/lib/nav-menu";
 import { cn } from "@/lib/utils";
 
-const PRODUCT = productBySlug("automated-social-posts")!;
-
-const SOLUTIONS_PATH = "/solutions";
+const PRODUCT = SOCIAL_POST_PRODUCT;
 
 export function NavigationBar({ menu }: { menu: MenuCategory[] }) {
   const mobileLinks = [
     ...menu.filter((c) => c.id !== "industries").map((c) => ({ label: c.label, href: c.href })),
-    { label: "Custom AI agents", href: "/custom-ai-agents" },
+    { label: "Custom AI agents", href: CUSTOM_AGENTS_PATH },
   ];
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -142,7 +142,7 @@ export function NavigationBar({ menu }: { menu: MenuCategory[] }) {
                 <Button href={BOOKING_URL} size="lg" className="w-full" icon={false}>
                   Book a free automation check
                 </Button>
-                <Button
+                <SignUpButton
                   href={PRODUCT.signUpUrl}
                   variant="secondary"
                   size="lg"
@@ -150,7 +150,7 @@ export function NavigationBar({ menu }: { menu: MenuCategory[] }) {
                   icon={false}
                 >
                   Try Automated Social Post
-                </Button>
+                </SignUpButton>
                 <Button href={APP_LOGIN_URL} variant="tertiary" className="w-full">
                   Log in
                 </Button>

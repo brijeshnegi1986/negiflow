@@ -1,5 +1,4 @@
 import { Container } from "./ui/Container";
-import { Reveal } from "./ui/Reveal";
 import { Button } from "./ui/Button";
 import { DiscoveryForm } from "./DiscoveryForm";
 import { ArrowUpRight } from "./ui/icons";
@@ -19,24 +18,24 @@ export function DiscoverySection() {
     <section id="discovery" aria-labelledby="discovery-title" className="scroll-mt-24 border-t border-line bg-paper-alt/50 py-20 lg:py-28">
       <Container className="grid gap-12 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5">
-          <Reveal>
+          <div>
             <p className="eyebrow text-action-ink">Workflow discovery</p>
-          </Reveal>
-          <Reveal delay={0.05}>
+          </div>
+          <div>
             <h2
               id="discovery-title"
               className="mt-4 text-balance text-[2.25rem] leading-[1.05] font-semibold tracking-[-0.03em] text-ink sm:text-5xl lg:text-[3.5rem]"
             >
               Have a process that&rsquo;s eating up your time?
             </h2>
-          </Reveal>
-          <Reveal delay={0.1}>
+          </div>
+          <div>
             <p className="mt-5 max-w-md text-pretty text-lg leading-relaxed text-ink-2">
               Tell us how it works, and we&rsquo;ll tell you where AI and
               automation could fit.
             </p>
-          </Reveal>
-          <Reveal delay={0.14}>
+          </div>
+          <div>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button href="#discovery-form" size="lg">
                 Describe my workflow
@@ -45,9 +44,9 @@ export function DiscoverySection() {
                 Book a free automation check
               </Button>
             </div>
-          </Reveal>
+          </div>
 
-          <Reveal delay={0.18}>
+          <div>
             <ol className="mt-12 flex flex-col gap-6 border-t border-line pt-8">
               {NEXT_STEPS.map((step, i) => (
                 <li key={step.title} className="flex gap-4">
@@ -61,9 +60,9 @@ export function DiscoverySection() {
                 </li>
               ))}
             </ol>
-          </Reveal>
+          </div>
 
-          <Reveal delay={0.2}>
+          <div>
             <div className="mt-10 border-t border-line pt-8">
               <p className="text-sm text-ink-3">Prefer email?</p>
               <a
@@ -74,13 +73,13 @@ export function DiscoverySection() {
                 <ArrowUpRight className="size-4 text-ink-3 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </div>
-          </Reveal>
+          </div>
         </div>
 
         <div className="lg:col-span-7">
-          <Reveal delay={0.1} y={16}>
+          <div>
             <DiscoveryForm interestOptions={INTEREST_OPTIONS} />
-          </Reveal>
+          </div>
         </div>
       </Container>
     </section>

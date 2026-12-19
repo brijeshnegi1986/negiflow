@@ -1,39 +1,8 @@
 import { siGmail, siHubspot, siClaude, siInstagram, siRss, siReddit, siMedium, siDiscord, siFacebook, siX, siJira, siIntercom, siGooglecalendar } from "simple-icons";
 
-export type NodeIconId =
-  | "gmail"
-  | "hubspot"
-  | "claude"
-  | "instagram"
-  | "slack"
-  | "linkedin"
-  | "search"
-  | "chat"
-  | "knowledge"
-  | "check"
-  | "globe"
-  | "chart"
-  | "report"
-  | "bulb"
-  | "envelope"
-  | "extract"
-  | "database"
-  | "question"
-  | "decision"
-  | "person"
-  | "rss"
-  | "reddit"
-  | "medium"
-  | "discord"
-  | "facebook"
-  | "x"
-  | "bolt"
-  | "shield"
-  | "jira"
-  | "intercom"
-  | "calendar"
-  | "schedule"
-  | "layout";
+import type { NodeIconId } from "@/lib/icons";
+
+export type { NodeIconId };
 
 // Official brand marks (via simple-icons, MIT-licensed) for tools that are named
 // as specific real products. Shown at their real brand colour — this only

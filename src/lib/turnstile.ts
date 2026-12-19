@@ -1,27 +1,37 @@
+import { isTurnstileTestSecret, turnstileHostnames, turnstileSecret } from "./env";
+import { TURNSTILE_ACTION } from "./public-config";
+
 const SITEVERIFY_URL =
   "https://challenges.cloudflare.com/turnstile/v0/siteverify";
+const SITEVERIFY_TIMEOUT_MS = 5000;
+
+export type TurnstileFailure =
+  | "not-configured"
+  | "missing-token"
+  | "invalid"
+  /** Cloudflare couldn't be reached or answered with an error. */
+  | "unavailable";
 
 export type TurnstileResult =
   | { ok: true }
-  | { ok: false; reason: "not-configured" | "missing-token" | "invalid" };
+  | { ok: false; reason: TurnstileFailure; detail?: Record<string, unknown> };
 
-const EXPECTED_ACTION = "contact";
-const EXPECTED_HOSTNAMES = new Set(
-  (process.env.TURNSTILE_HOSTNAMES ??
-    "localhost,127.0.0.1,negiflow.com,www.negiflow.com")
-    .split(",")
-    .map((hostname) => hostname.trim())
-    .filter(Boolean),
-);
+type SiteverifyResponse = {
+  success?: boolean;
+  action?: string;
+  hostname?: string;
+  "error-codes"?: string[];
+};
 
 // Server-side check of a Turnstile token. Tokens are single-use and expire
 // after five minutes, so this must run once per submission. Fails closed:
-// if the secret isn't configured, nothing gets through.
+// if the secret isn't configured, or Cloudflare can't be reached, nothing
+// gets through. Failures carry a `detail` for logging; never the token.
 export async function verifyTurnstileToken(
   token: unknown,
   remoteIp?: string | null,
 ): Promise<TurnstileResult> {
-  const secret = process.env.TURNSTILE_SECRET_KEY;
+  const secret = turnstileSecret();
   if (!secret) return { ok: false, reason: "not-configured" };
   if (typeof token !== "string" || !token || token.length > 2048) {
     return { ok: false, reason: "missing-token" };
@@ -30,26 +40,38 @@ export async function verifyTurnstileToken(
   const form = new URLSearchParams({ secret, response: token.trim() });
   if (remoteIp) form.set("remoteip", remoteIp);
 
+  let res: Response;
+  let data: SiteverifyResponse;
   try {
-    const res = await fetch(SITEVERIFY_URL, {
+    res = await fetch(SITEVERIFY_URL, {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: form,
+      signal: AbortSignal.timeout(SITEVERIFY_TIMEOUT_MS),
     });
-    const data = (await res.json()) as {
-      success?: boolean;
-      action?: string;
-      hostname?: string;
-      "error-codes"?: string[];
-    };
-    if (!res.ok) return { ok: false, reason: "invalid" };
-    return data.success &&
-      data.action === EXPECTED_ACTION &&
-      typeof data.hostname === "string" &&
-      EXPECTED_HOSTNAMES.has(data.hostname)
-      ? { ok: true }
-      : { ok: false, reason: "invalid" };
-  } catch {
-    return { ok: false, reason: "invalid" };
+  } catch (err) {
+    return { ok: false, reason: "unavailable", detail: { error: String(err) } };
   }
+  try {
+    data = (await res.json()) as SiteverifyResponse;
+  } catch {
+    return { ok: false, reason: "unavailable", detail: { status: res.status, error: "unreadable response" } };
+  }
+
+  const errorCodes = data["error-codes"] ?? [];
+  if (!res.ok) {
+    return { ok: false, reason: "unavailable", detail: { status: res.status, errorCodes } };
+  }
+  // A bad secret is our misconfiguration, not a bot: report it as such.
+  if (errorCodes.some((code) => code.startsWith("invalid-input-secret") || code === "missing-input-secret")) {
+    return { ok: false, reason: "not-configured", detail: { status: res.status, errorCodes } };
+  }
+  if (!data.success) {
+    return { ok: false, reason: "invalid", detail: { errorCodes } };
+  }
+  if (isTurnstileTestSecret(secret)) return { ok: true };
+  if (data.action !== TURNSTILE_ACTION || typeof data.hostname !== "string" || !turnstileHostnames().has(data.hostname)) {
+    return { ok: false, reason: "invalid", detail: { action: data.action, hostname: data.hostname } };
+  }
+  return { ok: true };
 }

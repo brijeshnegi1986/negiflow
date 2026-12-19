@@ -1,4 +1,4 @@
-import type { NodeIconId } from "@/components/ui/workflow-icons";
+import type { NodeIconId } from "@/lib/icons";
 
 /** What a visitor can do with a product today. The rules for each are in
  * AGENTS.md section 6: only `available` may be described as ready to use. */

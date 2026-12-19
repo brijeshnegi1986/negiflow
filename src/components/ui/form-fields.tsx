@@ -4,16 +4,12 @@ import { cn } from "@/lib/utils";
 export const inputClasses =
   "w-full rounded-lg border border-line-strong bg-surface px-3.5 py-2.5 text-[0.9375rem] leading-6 text-ink placeholder:text-ink-4 outline-none transition-colors duration-200 hover:border-edge-strong focus:border-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
 
-export const TURNSTILE_SITE_KEY =
-  process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ??
-  process.env.CLOUDFLARE_TURNSTILE_SITE_KEY ??
-  "0x4AAAAAAFAyESJf8uKYt5K6";
-
 export function Field({
   id,
   label,
   hint,
   optional,
+  error,
   children,
   className,
 }: {
@@ -21,6 +17,9 @@ export function Field({
   label: string;
   hint?: string;
   optional?: boolean;
+  /** Shown under the control as `${id}-error`; point the control's
+   *  aria-describedby at it (see useFormSubmit's fieldProps). */
+  error?: string;
   children: ReactNode;
   className?: string;
 }) {
@@ -36,6 +35,11 @@ export function Field({
         </p>
       )}
       {children}
+      {error && (
+        <p id={`${id}-error`} className="text-sm leading-5 text-red-600">
+          {error}
+        </p>
+      )}
     </div>
   );
 }
