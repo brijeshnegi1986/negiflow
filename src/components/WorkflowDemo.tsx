@@ -13,10 +13,7 @@ import { cn } from "@/lib/utils";
  * of the steps. Phase 0 is the trigger alone, phase i + 1 is step i at work,
  * and the last phase shows every step done. */
 export function WorkflowDemo({ demo }: { demo: WorkflowDemoConfig }) {
-  const durations = useMemo(
-    () => [1200, ...demo.steps.map((s) => (s.human ? 1900 : 1500)), 3400],
-    [demo.steps],
-  );
+  const durations = useMemo(() => [1200, ...demo.steps.map((s) => (s.human ? 1900 : 1500)), 3400], [demo.steps]);
   const timeline = useDemoTimeline(durations);
   const { phase, done } = timeline;
   const status = done ? demo.finalLabel : phase === 0 ? demo.trigger.label : demo.steps[phase - 1].title;

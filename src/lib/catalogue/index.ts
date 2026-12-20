@@ -24,9 +24,17 @@ export const PRODUCTS: Product[] = [
 
 export const PAGED_PRODUCTS = PRODUCTS.filter((p): p is PagedProduct => p.href === undefined);
 
-export const SOLUTIONS_PATH = "/solutions";
-export const INDUSTRIES_PATH = "/industries";
-export const CUSTOM_AGENTS_PATH = "/custom-ai-agents";
+/** What the enquiry form offers, and all the enquiry endpoint accepts:
+ *  everything except available products, which visitors sign up for
+ *  themselves. */
+export const ENQUIRY_PRODUCTS = PRODUCTS.filter((p) => p.status !== "available");
+
+export function isEnquiryProduct(name: string) {
+  return ENQUIRY_PRODUCTS.some((p) => p.name === name);
+}
+
+import { INDUSTRIES_PATH, SOLUTIONS_PATH } from "../routes";
+export { CUSTOM_AGENTS_PATH, INDUSTRIES_PATH, SOLUTIONS_PATH } from "../routes";
 
 export function categoryPath(id: CategoryId) {
   return `${SOLUTIONS_PATH}/${id}`;

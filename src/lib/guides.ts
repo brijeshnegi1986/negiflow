@@ -179,7 +179,9 @@ export const GUIDES: Guide[] = [
           "What goes wrong if it's slow or forgotten?",
           "Does it need your judgement, or just your attention?",
         ],
-        paragraphs: ["The jobs that happen often, take a while and need attention rather than judgement are where to start."],
+        paragraphs: [
+          "The jobs that happen often, take a while and need attention rather than judgement are where to start.",
+        ],
       },
       {
         heading: "Start small, then add",

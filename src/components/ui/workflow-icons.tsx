@@ -1,39 +1,22 @@
-import { siGmail, siHubspot, siClaude, siInstagram, siRss, siReddit, siMedium, siDiscord, siFacebook, siX, siJira, siIntercom, siGooglecalendar } from "simple-icons";
+import {
+  siGmail,
+  siHubspot,
+  siClaude,
+  siInstagram,
+  siRss,
+  siReddit,
+  siMedium,
+  siDiscord,
+  siFacebook,
+  siX,
+  siJira,
+  siIntercom,
+  siGooglecalendar,
+} from "simple-icons";
 
-export type NodeIconId =
-  | "gmail"
-  | "hubspot"
-  | "claude"
-  | "instagram"
-  | "slack"
-  | "linkedin"
-  | "search"
-  | "chat"
-  | "knowledge"
-  | "check"
-  | "globe"
-  | "chart"
-  | "report"
-  | "bulb"
-  | "envelope"
-  | "extract"
-  | "database"
-  | "question"
-  | "decision"
-  | "person"
-  | "rss"
-  | "reddit"
-  | "medium"
-  | "discord"
-  | "facebook"
-  | "x"
-  | "bolt"
-  | "shield"
-  | "jira"
-  | "intercom"
-  | "calendar"
-  | "schedule"
-  | "layout";
+import type { NodeIconId } from "@/lib/icons";
+
+export type { NodeIconId };
 
 // Official brand marks (via simple-icons, MIT-licensed) for tools that are named
 // as specific real products. Shown at their real brand colour — this only
@@ -60,19 +43,15 @@ const BRAND_ICONS: Partial<Record<NodeIconId, { path: string; hex: string; force
   calendar: { path: siGooglecalendar.path, hex: siGooglecalendar.hex },
 };
 
-export function NodeIcon({
-  id,
-  active,
-  className,
-}: {
-  id: NodeIconId;
-  active: boolean;
-  className?: string;
-}) {
+export function NodeIcon({ id, active, className }: { id: NodeIconId; active: boolean; className?: string }) {
   const brand = BRAND_ICONS[id];
   if (brand) {
     return (
-      <svg viewBox="0 0 24 24" className={className} style={{ opacity: active ? 1 : 0.65, transition: "opacity 0.4s ease" }}>
+      <svg
+        viewBox="0 0 24 24"
+        className={className}
+        style={{ opacity: active ? 1 : 0.65, transition: "opacity 0.4s ease" }}
+      >
         <path d={brand.path} fill={brand.forceInk ? "var(--ink)" : `#${brand.hex}`} />
       </svg>
     );

@@ -26,15 +26,38 @@ export const INDUSTRIES: Industry[] = [
       "Chasing unpaid invoices is awkward and easy to put off.",
     ],
     solutions: [
-      { slug: "missed-call-text-back", example: "Captures job enquiries from calls, texts and web forms, and texts missed callers back within seconds." },
-      { slug: "quotes-proposals", example: "Drafts quotes from the job details and your own rates, ready for you to check before the customer sees them." },
-      { slug: "bookings-reminders", example: "Books new jobs around your existing work and reminds customers before you arrive." },
-      { slug: "payment-reminders", example: "Follows up unpaid invoices with polite reminders you've approved, and stops once the customer pays." },
-      { slug: "reviews-reputation", example: "Shows what customers keep saying about your work, so you can fix what comes up again and again." },
+      {
+        slug: "missed-call-text-back",
+        example:
+          "Captures job enquiries from calls, texts and web forms, and texts missed callers back within seconds.",
+      },
+      {
+        slug: "quotes-proposals",
+        example:
+          "Drafts quotes from the job details and your own rates, ready for you to check before the customer sees them.",
+      },
+      {
+        slug: "bookings-reminders",
+        example: "Books new jobs around your existing work and reminds customers before you arrive.",
+      },
+      {
+        slug: "payment-reminders",
+        example: "Follows up unpaid invoices with polite reminders you've approved, and stops once the customer pays.",
+      },
+      {
+        slug: "reviews-reputation",
+        example: "Shows what customers keep saying about your work, so you can fix what comes up again and again.",
+      },
     ],
     faqs: [
-      { q: "Do I need new software?", a: "Usually not. We connect to the phone, calendar and accounting tools you already use where they allow it, and agree the setup during discovery." },
-      { q: "Will my customers know it's automated?", a: "Messages are written in your words, and you approve the wording before anything goes live." },
+      {
+        q: "Do I need new software?",
+        a: "Usually not. We connect to the phone, calendar and accounting tools you already use where they allow it, and agree the setup during discovery.",
+      },
+      {
+        q: "Will my customers know it's automated?",
+        a: "Messages are written in your words, and you approve the wording before anything goes live.",
+      },
       { q: "How is it priced?", a: PRICED },
     ],
   },
@@ -56,15 +79,34 @@ export const INDUSTRIES: Industry[] = [
       "Reminders depend on someone remembering to send them.",
     ],
     solutions: [
-      { slug: "bookings-reminders", example: "Turns booking requests from email, web forms and chat into confirmed appointments, and handles changes and reminders." },
-      { slug: "inbox-assistant", example: "Sorts incoming email, pulls out the details and drafts replies in your tone for your team to check." },
-      { slug: "website-chatbot", example: "Answers common questions about services, hours and fees from your own website content, day or night." },
+      {
+        slug: "bookings-reminders",
+        example:
+          "Turns booking requests from email, web forms and chat into confirmed appointments, and handles changes and reminders.",
+      },
+      {
+        slug: "inbox-assistant",
+        example: "Sorts incoming email, pulls out the details and drafts replies in your tone for your team to check.",
+      },
+      {
+        slug: "website-chatbot",
+        example: "Answers common questions about services, hours and fees from your own website content, day or night.",
+      },
       { slug: "client-onboarding", example: "Sends intake forms and welcome details as soon as a new client books." },
-      { slug: "feedback-check-ins", example: "Sends the thank-you and check-in messages after an appointment, in your voice." },
+      {
+        slug: "feedback-check-ins",
+        example: "Sends the thank-you and check-in messages after an appointment, in your voice.",
+      },
     ],
     faqs: [
-      { q: "What about client privacy?", a: "Each workflow is designed to use only the details it needs. We agree with you what it can access and where data is stored before anything is built." },
-      { q: "Does it work with my booking system?", a: "Often, if your booking system offers a way to connect. We check this during discovery." },
+      {
+        q: "What about client privacy?",
+        a: "Each workflow is designed to use only the details it needs. We agree with you what it can access and where data is stored before anything is built.",
+      },
+      {
+        q: "Does it work with my booking system?",
+        a: "Often, if your booking system offers a way to connect. We check this during discovery.",
+      },
       { q: "How is it priced?", a: PRICED },
     ],
   },
@@ -86,15 +128,37 @@ export const INDUSTRIES: Industry[] = [
       "Rental applications arrive incomplete and need chasing.",
     ],
     solutions: [
-      { slug: "lead-capture", example: "Brings enquiries from listing emails, website forms and your inbox into one place and answers each one." },
-      { slug: "lead-follow-up", example: "Drafts a follow-up for every buyer after an inspection or enquiry, sent once the agent approves it." },
-      { slug: "bookings-reminders", example: "Reminds booked buyers and tenants before each inspection and tells the agent about any changes." },
-      { slug: "document-data-entry", example: "Checks rental applications are complete and sets them out for the property manager to decide on." },
-      { slug: "blog-seo-content", example: "Turns the agent's notes on a property into a draft listing description to check before it goes live." },
+      {
+        slug: "lead-capture",
+        example:
+          "Brings enquiries from listing emails, website forms and your inbox into one place and answers each one.",
+      },
+      {
+        slug: "lead-follow-up",
+        example: "Drafts a follow-up for every buyer after an inspection or enquiry, sent once the agent approves it.",
+      },
+      {
+        slug: "bookings-reminders",
+        example: "Reminds booked buyers and tenants before each inspection and tells the agent about any changes.",
+      },
+      {
+        slug: "document-data-entry",
+        example: "Checks rental applications are complete and sets them out for the property manager to decide on.",
+      },
+      {
+        slug: "blog-seo-content",
+        example: "Turns the agent's notes on a property into a draft listing description to check before it goes live.",
+      },
     ],
     faqs: [
-      { q: "Does it work with our CRM?", a: "Where your CRM offers a way to connect, yes. We confirm this during discovery." },
-      { q: "Who decides on applications?", a: "Your property manager. The workflow checks applications are complete and sets them out; it doesn't make the decision." },
+      {
+        q: "Does it work with our CRM?",
+        a: "Where your CRM offers a way to connect, yes. We confirm this during discovery.",
+      },
+      {
+        q: "Who decides on applications?",
+        a: "Your property manager. The workflow checks applications are complete and sets them out; it doesn't make the decision.",
+      },
       { q: "How is it priced?", a: PRICED },
     ],
   },
@@ -116,15 +180,40 @@ export const INDUSTRIES: Industry[] = [
       "There's no follow-up after an order, so repeat sales are left to chance.",
     ],
     solutions: [
-      { slug: "order-delivery-updates", example: "Order updates for your customers and alerts for your team, sent from what your store already records." },
-      { slug: "lead-follow-up", example: "Reminds shoppers who left items in their cart, sent only to people who agreed to hear from you." },
-      { slug: "blog-seo-content", example: "Drafts product descriptions from the details you supply, checked by your team before they're published." },
-      { slug: "website-chatbot", example: "Answers order status and returns questions from your store's records, and hands harder ones to a person." },
-      { slug: "feedback-check-ins", example: "Sends emails after an order, such as care tips and reorder reminders, to customers who agreed to hear from you." },
+      {
+        slug: "order-delivery-updates",
+        example:
+          "Order updates for your customers and alerts for your team, sent from what your store already records.",
+      },
+      {
+        slug: "lead-follow-up",
+        example: "Reminds shoppers who left items in their cart, sent only to people who agreed to hear from you.",
+      },
+      {
+        slug: "blog-seo-content",
+        example:
+          "Drafts product descriptions from the details you supply, checked by your team before they're published.",
+      },
+      {
+        slug: "website-chatbot",
+        example:
+          "Answers order status and returns questions from your store's records, and hands harder ones to a person.",
+      },
+      {
+        slug: "feedback-check-ins",
+        example:
+          "Sends emails after an order, such as care tips and reorder reminders, to customers who agreed to hear from you.",
+      },
     ],
     faqs: [
-      { q: "Which store platforms does it work with?", a: "Shopify and WooCommerce both offer ways to connect. We confirm your setup during discovery." },
-      { q: "Will it email people who haven't agreed to it?", a: "No. Marketing emails only go to customers who have agreed to hear from you." },
+      {
+        q: "Which store platforms does it work with?",
+        a: "Shopify and WooCommerce both offer ways to connect. We confirm your setup during discovery.",
+      },
+      {
+        q: "Will it email people who haven't agreed to it?",
+        a: "No. Marketing emails only go to customers who have agreed to hear from you.",
+      },
       { q: "How is it priced?", a: PRICED },
     ],
   },
@@ -146,15 +235,40 @@ export const INDUSTRIES: Industry[] = [
       "Actions from client meetings get lost between calls.",
     ],
     solutions: [
-      { slug: "client-onboarding", example: "The same start for every new client: welcome email, access requests, kickoff booking and internal setup." },
-      { slug: "weekly-business-report", example: "Client reports filled in from your data sources, with draft commentary for your team to check and finish." },
-      { slug: "quotes-proposals", example: "First-draft proposals built from your discovery notes and service descriptions, for your team to refine." },
-      { slug: "automated-social-post", example: "Writes social posts in each client's brand voice, a version per channel, and nothing goes out until you approve." },
-      { slug: "meeting-notes-tasks", example: "Turns client meetings into a summary, decisions and action items for your team." },
+      {
+        slug: "client-onboarding",
+        example:
+          "The same start for every new client: welcome email, access requests, kickoff booking and internal setup.",
+      },
+      {
+        slug: "weekly-business-report",
+        example:
+          "Client reports filled in from your data sources, with draft commentary for your team to check and finish.",
+      },
+      {
+        slug: "quotes-proposals",
+        example:
+          "First-draft proposals built from your discovery notes and service descriptions, for your team to refine.",
+      },
+      {
+        slug: "automated-social-post",
+        example:
+          "Writes social posts in each client's brand voice, a version per channel, and nothing goes out until you approve.",
+      },
+      {
+        slug: "meeting-notes-tasks",
+        example: "Turns client meetings into a summary, decisions and action items for your team.",
+      },
     ],
     faqs: [
-      { q: "Do clients see anything before we approve it?", a: "No. Drafts come to your team first, and nothing goes to a client until someone approves it." },
-      { q: "Can it work across several clients?", a: "Yes. Workflows are set up per client, so each one keeps its own details, voice and approvals." },
+      {
+        q: "Do clients see anything before we approve it?",
+        a: "No. Drafts come to your team first, and nothing goes to a client until someone approves it.",
+      },
+      {
+        q: "Can it work across several clients?",
+        a: "Yes. Workflows are set up per client, so each one keeps its own details, voice and approvals.",
+      },
       { q: "How is it priced?", a: `${PRICED} Automated Social Post has its own plans, including a free one.` },
     ],
   },

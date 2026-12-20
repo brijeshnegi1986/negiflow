@@ -38,15 +38,24 @@ export const LOOK_AFTER_CUSTOMERS_PRODUCTS: Product[] = [
       "Missing details are collected before the appointment.",
     ],
     workflow: [
-      { title: "Read", body: "The request is read and the booking details are pulled out, whether it came by email, form or chat." },
+      {
+        title: "Read",
+        body: "The request is read and the booking details are pulled out, whether it came by email, form or chat.",
+      },
       { title: "Check", body: "Your calendar and business rules are checked before any time is offered." },
       { title: "Fill gaps", body: "Anything missing is asked for, so the booking can be completed." },
       { title: "Confirm", body: "Straightforward bookings are confirmed, and exceptions go to your team to decide." },
     ],
     integrations: ["Google Calendar", "Outlook", "Gmail", "Website forms", "WhatsApp"],
     faqs: [
-      { q: "Does it work with our calendar?", a: "Google Calendar is supported. Other calendar and booking systems can be connected if they provide an API." },
-      { q: "Is this a phone receptionist?", a: "No. It handles written requests by email, web form and chat. For phone calls, see Customer Communication Assistant, which answers calls and can book appointments within your rules." },
+      {
+        q: "Does it work with our calendar?",
+        a: "Google Calendar is supported. Other calendar and booking systems can be connected if they provide an API.",
+      },
+      {
+        q: "Is this a phone receptionist?",
+        a: "No. It handles written requests by email, web form and chat. For phone calls, see Customer Communication Assistant, which answers calls and can book appointments within your rules.",
+      },
       { q: "How is it priced?", a: "Bookings & Reminders is a custom build, quoted after a discovery call." },
     ],
   },
@@ -86,12 +95,21 @@ export const LOOK_AFTER_CUSTOMERS_PRODUCTS: Product[] = [
       { title: "Learn", body: "We set the chatbot up with your website, documents and approved answers." },
       { title: "Answer", body: "Visitors get answers from your approved content, in your tone, at any time of day." },
       { title: "Capture", body: "Enquiries are collected with the details your team needs." },
-      { title: "Hand off", body: "Conversations that need a person go to your team, and unanswered questions are logged for review." },
+      {
+        title: "Hand off",
+        body: "Conversations that need a person go to your team, and unanswered questions are logged for review.",
+      },
     ],
     integrations: ["Website forms", "Gmail", "Your CRM", "Slack"],
     faqs: [
-      { q: "Will it make things up?", a: "It answers from your approved content only. When it doesn't know, it says so and offers to connect the visitor with your team." },
-      { q: "Does it work on any website?", a: "It can be added to most websites with a small snippet. We confirm this for your platform during discovery." },
+      {
+        q: "Will it make things up?",
+        a: "It answers from your approved content only. When it doesn't know, it says so and offers to connect the visitor with your team.",
+      },
+      {
+        q: "Does it work on any website?",
+        a: "It can be added to most websites with a small snippet. We confirm this for your platform during discovery.",
+      },
       { q: "How is it priced?", a: "Website Chatbot is a custom build, quoted after a discovery call." },
     ],
   },
@@ -131,12 +149,21 @@ export const LOOK_AFTER_CUSTOMERS_PRODUCTS: Product[] = [
       { title: "Trigger", body: "A signed agreement or first payment starts the workflow." },
       { title: "Welcome", body: "The customer gets a welcome email, an intake form and a link to book the kickoff." },
       { title: "Set up", body: "Folders and records are created in the tools you already use." },
-      { title: "Chase", body: "Friendly reminders go out for anything still missing, and you're told when it's all in." },
+      {
+        title: "Chase",
+        body: "Friendly reminders go out for anything still missing, and you're told when it's all in.",
+      },
     ],
     integrations: ["Gmail", "Google Calendar", "Google Drive", "Stripe"],
     faqs: [
-      { q: "Which tools does it work with?", a: "Usually your email, calendar, file storage and payment or contract tools. We confirm the list during discovery." },
-      { q: "Can I review emails before they go out?", a: "Yes. You approve every template, and we can add an approval step for anything you want to check first." },
+      {
+        q: "Which tools does it work with?",
+        a: "Usually your email, calendar, file storage and payment or contract tools. We confirm the list during discovery.",
+      },
+      {
+        q: "Can I review emails before they go out?",
+        a: "Yes. You approve every template, and we can add an approval step for anything you want to check first.",
+      },
       { q: "How is it priced?", a: "Client Onboarding is a custom build, quoted after a discovery call." },
     ],
   },
@@ -180,8 +207,14 @@ export const LOOK_AFTER_CUSTOMERS_PRODUCTS: Product[] = [
     ],
     integrations: ["Gmail", "Your CRM", "Xero", "QuickBooks", "Shopify"],
     faqs: [
-      { q: "How is this different from lead follow-up?", a: "Lead follow-up chases people who haven't bought yet. Feedback & Check-ins looks after people who already have, once the job or sale is done." },
-      { q: "Can I change when messages go out?", a: "Yes. You choose the timing, and we can set it differently for each type of job or product." },
+      {
+        q: "How is this different from lead follow-up?",
+        a: "Lead follow-up chases people who haven't bought yet. Feedback & Check-ins looks after people who already have, once the job or sale is done.",
+      },
+      {
+        q: "Can I change when messages go out?",
+        a: "Yes. You choose the timing, and we can set it differently for each type of job or product.",
+      },
       { q: "How is it priced?", a: "Feedback & Check-ins is a custom build, quoted after a discovery call." },
     ],
   },

@@ -17,14 +17,6 @@ export type CookieConsent = {
   version: number;
 };
 
-export const DEFAULT_CONSENT: CookieConsent = {
-  necessary: true,
-  analytics: false,
-  functional: false,
-  marketing: false,
-  version: COOKIE_CONSENT_VERSION,
-};
-
 function isPlainConsentShape(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
 }
@@ -53,9 +45,7 @@ export function isConsentCurrent(consent: CookieConsent | null): consent is Cook
 
 function readCookieRaw(name: string): string | undefined {
   if (typeof document === "undefined") return undefined;
-  const match = document.cookie.match(
-    new RegExp(`(?:^|; )${name.replace(/([.$?*|{}()[\]\\/+^])/g, "\\$1")}=([^;]*)`),
-  );
+  const match = document.cookie.match(new RegExp(`(?:^|; )${name.replace(/([.$?*|{}()[\]\\/+^])/g, "\\$1")}=([^;]*)`));
   return match ? decodeURIComponent(match[1]) : undefined;
 }
 
@@ -76,5 +66,8 @@ export function writeStoredConsent(consent: CookieConsent): void {
       version: COOKIE_CONSENT_VERSION,
     }),
   );
-  document.cookie = `${COOKIE_CONSENT_NAME}=${value}; path=/; max-age=${COOKIE_CONSENT_MAX_AGE_SECONDS}; SameSite=Lax`;
+  // Secure only over HTTPS, so the banner still remembers a choice on
+  // http://localhost during development.
+  const secure = window.location.protocol === "https:" ? "; Secure" : "";
+  document.cookie = `${COOKIE_CONSENT_NAME}=${value}; path=/; max-age=${COOKIE_CONSENT_MAX_AGE_SECONDS}; SameSite=Lax${secure}`;
 }

@@ -15,7 +15,13 @@ import { usePathname } from "next/navigation";
  * Sections carry their own scroll-mt-* offset for the fixed header. */
 
 function scrollToHash(hash: string, smooth: boolean) {
-  const id = decodeURIComponent(hash.replace(/^#/, ""));
+  let id: string;
+  try {
+    id = decodeURIComponent(hash.replace(/^#/, ""));
+  } catch {
+    // A malformed escape such as "#%E0": leave it to the browser.
+    return false;
+  }
   if (!id) return false;
   const target = document.getElementById(id);
   if (!target) return false;

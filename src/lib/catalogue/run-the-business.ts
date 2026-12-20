@@ -38,10 +38,22 @@ export const RUN_THE_BUSINESS_PRODUCTS: Product[] = [
       "Your team keeps working in the inbox it already uses.",
     ],
     workflow: [
-      { title: "Classify", body: "Each incoming email is sorted by type, such as a new enquiry, a quote request, a support issue or an invoice." },
-      { title: "Extract", body: "Names, dates, job details and other fields are pulled out and passed to the systems you already use." },
-      { title: "Draft", body: "A reply is drafted in your tone and the email is routed to the right person or workflow." },
-      { title: "Approve", body: "Your team approves anything sensitive, and we monitor the workflow and refine it each month." },
+      {
+        title: "Classify",
+        body: "Each incoming email is sorted by type, such as a new enquiry, a quote request, a support issue or an invoice.",
+      },
+      {
+        title: "Extract",
+        body: "Names, dates, job details and other fields are pulled out and passed to the systems you already use.",
+      },
+      {
+        title: "Draft",
+        body: "A reply is drafted in your tone and the email is routed to the right person or workflow.",
+      },
+      {
+        title: "Approve",
+        body: "Your team approves anything sensitive, and we monitor the workflow and refine it each month.",
+      },
     ],
     integrations: ["Gmail", "Outlook", "Google Sheets", "Your CRM", "Slack"],
     faqs: [
@@ -92,12 +104,21 @@ export const RUN_THE_BUSINESS_PRODUCTS: Product[] = [
       { title: "Capture", body: "Invoices are picked up from email and other sources as soon as they arrive." },
       { title: "Extract", body: "Supplier, amounts, dates and reference numbers are read from each document." },
       { title: "Organise", body: "Documents are named, filed and passed to the next step in your process." },
-      { title: "Follow up", body: "The right people are notified, and follow-ups go out on schedule until the invoice is resolved." },
+      {
+        title: "Follow up",
+        body: "The right people are notified, and follow-ups go out on schedule until the invoice is resolved.",
+      },
     ],
     integrations: ["Xero", "QuickBooks", "Gmail", "Outlook", "Google Drive"],
     faqs: [
-      { q: "Can a person approve invoices before anything happens?", a: "Yes. Approval steps can be added wherever you want a human decision." },
-      { q: "What if an invoice can't be read clearly?", a: "It's flagged for review instead of guessed at, so errors don't flow into your records." },
+      {
+        q: "Can a person approve invoices before anything happens?",
+        a: "Yes. Approval steps can be added wherever you want a human decision.",
+      },
+      {
+        q: "What if an invoice can't be read clearly?",
+        a: "It's flagged for review instead of guessed at, so errors don't flow into your records.",
+      },
       { q: "How is it priced?", a: "Invoice Processing is a custom build, quoted after a discovery call." },
     ],
   },
@@ -107,7 +128,8 @@ export const RUN_THE_BUSINESS_PRODUCTS: Product[] = [
     category: "run-the-business",
     status: "custom-build",
     icon: "schedule",
-    summary: "Polite reminders for unpaid invoices, sent on your schedule in your words, that stop once the customer pays.",
+    summary:
+      "Polite reminders for unpaid invoices, sent on your schedule in your words, that stop once the customer pays.",
     metaTitle: "Payment Reminders for Unpaid Invoices",
     metaDescription:
       "NegiFlow builds payment reminders that check for unpaid invoices, send polite reminders on the schedule you approve and stop once payment is recorded.",
@@ -134,10 +156,16 @@ export const RUN_THE_BUSINESS_PRODUCTS: Product[] = [
       "Customers who have paid aren't chased again.",
     ],
     workflow: [
-      { title: "Check", body: "Each day your accounting or payment tool is checked for invoices that are due or overdue." },
+      {
+        title: "Check",
+        body: "Each day your accounting or payment tool is checked for invoices that are due or overdue.",
+      },
       { title: "Prepare", body: "A reminder is written from the wording and timing you approved for that stage." },
       { title: "Send", body: "The reminder is emailed to the customer and a record is kept of what went out." },
-      { title: "Hand over", body: "Once the invoice is paid the reminders stop, and any reply or dispute goes to your team." },
+      {
+        title: "Hand over",
+        body: "Once the invoice is paid the reminders stop, and any reply or dispute goes to your team.",
+      },
     ],
     integrations: ["Xero", "QuickBooks", "Stripe", "Gmail", "Outlook"],
     faqs: [
@@ -188,7 +216,10 @@ export const RUN_THE_BUSINESS_PRODUCTS: Product[] = [
       { title: "Collect", body: "Documents are picked up from an inbox, a shared folder or an upload form." },
       { title: "Read", body: "Each document is identified by type and the agreed fields are pulled out." },
       { title: "Check", body: "Missing or unclear fields are flagged for a person before anything is saved." },
-      { title: "File", body: "The document is renamed and filed, and its details are added to your spreadsheet or system." },
+      {
+        title: "File",
+        body: "The document is renamed and filed, and its details are added to your spreadsheet or system.",
+      },
     ],
     integrations: ["Google Drive", "Gmail", "Outlook", "Google Sheets", "Your CRM"],
     faqs: [
@@ -236,7 +267,10 @@ export const RUN_THE_BUSINESS_PRODUCTS: Product[] = [
     ],
     workflow: [
       { title: "Record", body: "Your video call tool records or transcribes the meeting, with everyone's agreement." },
-      { title: "Write up", body: "The transcript becomes a summary, a list of decisions and action items with owners." },
+      {
+        title: "Write up",
+        body: "The transcript becomes a summary, a list of decisions and action items with owners.",
+      },
       { title: "Check", body: "The person who ran the meeting reviews the notes and fixes anything that's wrong." },
       { title: "Share", body: "The approved notes are saved for the team and the client follow-up is sent." },
     ],
@@ -332,8 +366,14 @@ export const RUN_THE_BUSINESS_PRODUCTS: Product[] = [
       "You can see which questions keep coming up and where your documents have gaps.",
     ],
     workflow: [
-      { title: "Choose", body: "We work out with you which documents, policies and procedures the assistant should use." },
-      { title: "Set up", body: "The assistant is connected to those documents, with access limited to what you approve." },
+      {
+        title: "Choose",
+        body: "We work out with you which documents, policies and procedures the assistant should use.",
+      },
+      {
+        title: "Set up",
+        body: "The assistant is connected to those documents, with access limited to what you approve.",
+      },
       { title: "Answer", body: "Your team asks questions in chat and gets answers with a link to the source." },
       { title: "Improve", body: "Questions it couldn't answer show you where a document is missing or out of date." },
     ],

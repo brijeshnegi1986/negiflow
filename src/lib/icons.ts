@@ -1,0 +1,38 @@
+// Icon ids that content (the catalogue, demos, the menu) can name. Defined
+// here, below the UI layer, so content modules never import from components.
+// components/ui/workflow-icons.tsx draws one icon per id.
+
+export type NodeIconId =
+  | "gmail"
+  | "hubspot"
+  | "claude"
+  | "instagram"
+  | "slack"
+  | "linkedin"
+  | "search"
+  | "chat"
+  | "knowledge"
+  | "check"
+  | "globe"
+  | "chart"
+  | "report"
+  | "bulb"
+  | "envelope"
+  | "extract"
+  | "database"
+  | "question"
+  | "decision"
+  | "person"
+  | "rss"
+  | "reddit"
+  | "medium"
+  | "discord"
+  | "facebook"
+  | "x"
+  | "bolt"
+  | "shield"
+  | "jira"
+  | "intercom"
+  | "calendar"
+  | "schedule"
+  | "layout";

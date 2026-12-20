@@ -10,7 +10,13 @@ import { cn } from "@/lib/utils";
  * the Automated Social Post flow for an example bakery. Every element is
  * always rendered and only fades or slides in, so nothing shifts layout. */
 
-const PHASES = ["Your idea", "Writing a version for each channel", "Waiting for your approval", "Approved by you", "Scheduled"];
+const PHASES = [
+  "Your idea",
+  "Writing a version for each channel",
+  "Waiting for your approval",
+  "Approved by you",
+  "Scheduled",
+];
 const DURATIONS = [1300, 1700, 1700, 1500, 3400];
 
 const DRAFTS: { channel: string; icon: NodeIconId; text: string; when: string }[] = [
@@ -47,7 +53,10 @@ export function SocialPostFlow() {
       summary="Example: a bakery's idea for a sourdough class becomes a LinkedIn, Facebook and Instagram post. Each waits for approval. Then the Facebook and Instagram posts are scheduled, and LinkedIn gets a reminder to post."
       caption="An example bakery's idea, written up for each channel. Nothing goes out until you approve it."
     >
-      <DemoTrigger meta="Your idea · Harbour Lane Bakery" text="Sourdough class this Saturday at 10am. Six spots left." />
+      <DemoTrigger
+        meta="Your idea · Harbour Lane Bakery"
+        text="Sourdough class this Saturday at 10am. Six spots left."
+      />
 
       <p
         className={cn(

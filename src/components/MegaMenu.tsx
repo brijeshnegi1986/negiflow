@@ -6,6 +6,7 @@ import { Container } from "./ui/Container";
 import { NodeIcon } from "./ui/workflow-icons";
 import { ArrowRight, ChevronDown } from "./ui/icons";
 import type { MenuCategory } from "@/lib/nav-menu";
+import { CUSTOM_AGENTS_PATH, SOLUTIONS_PATH } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
 /** The Solutions mega menu: categories on the left, the selected
@@ -62,7 +63,10 @@ export function MegaMenu({ label, menu }: { label: string; menu: MenuCategory[] 
         )}
       >
         {label}
-        <ChevronDown aria-hidden="true" className={cn("size-4 transition-transform duration-200", open && "rotate-180")} />
+        <ChevronDown
+          aria-hidden="true"
+          className={cn("size-4 transition-transform duration-200", open && "rotate-180")}
+        />
       </button>
 
       {open && active && (
@@ -101,14 +105,14 @@ export function MegaMenu({ label, menu }: { label: string; menu: MenuCategory[] 
               </ul>
               <div className="mt-6 flex flex-col gap-0.5 border-t border-line pt-4">
                 <Link
-                  href="/solutions"
+                  href={SOLUTIONS_PATH}
                   onClick={close}
                   className="rounded-lg px-3 py-2 text-sm font-medium text-action-ink transition-colors hover:bg-paper-alt"
                 >
                   See all solutions
                 </Link>
                 <Link
-                  href="/custom-ai-agents"
+                  href={CUSTOM_AGENTS_PATH}
                   onClick={close}
                   className="rounded-lg px-3 py-2 text-sm text-ink-2 transition-colors hover:bg-paper-alt hover:text-ink"
                 >

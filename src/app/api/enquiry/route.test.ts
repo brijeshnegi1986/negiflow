@@ -11,6 +11,7 @@ vi.mock("resend", () => ({
 vi.mock("@/lib/turnstile", () => ({ verifyTurnstileToken: (...args: unknown[]) => verify(...args) }));
 
 const { POST } = await import("./route");
+const { resetRateLimits } = await import("@/lib/rate-limit");
 
 const valid = {
   intent: "enquiry",
@@ -33,6 +34,7 @@ function post(body: unknown) {
 }
 
 beforeEach(() => {
+  resetRateLimits();
   vi.stubEnv("RESEND_API_KEY", "re_test");
   vi.stubEnv("CONTACT_EMAIL_FROM", "site@negiflow.com");
   vi.stubEnv("CONTACT_EMAIL_TO", "hello@negiflow.com");
@@ -67,6 +69,7 @@ describe("POST /api/enquiry", () => {
         replyTo: "alex@example.com",
         subject: "Automation enquiry: Invoice Processing, Harbour Physio (Alex)",
       }),
+      { idempotencyKey: expect.stringMatching(/^enquiry-/) },
     );
   });
 

@@ -2,6 +2,8 @@
 // the field names and limits can't drift apart. It covers both a custom
 // build enquiry and registering interest in a product in development.
 
+import { EMAIL_PATTERN, asRecord, validateFields } from "./form-validation";
+
 export type EnquiryIntent = "enquiry" | "interest";
 
 export type EnquiryFieldName = "name" | "businessName" | "email" | "website" | "automation" | "requirements";
@@ -26,7 +28,6 @@ function isRequired(name: EnquiryFieldName, intent: EnquiryIntent) {
 
 export type EnquiryPayload = Record<EnquiryFieldName, string> & { intent: EnquiryIntent };
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // Loose on purpose: "example.com", "www.example.com.au" and full URLs all pass.
 const WEBSITE_PATTERN = /^(https?:\/\/)?[^\s/$.?#]+\.[^\s]+$/i;
 
@@ -39,19 +40,12 @@ export function parseEnquiryPayload(
   body: unknown,
   isKnownAutomation: (name: string) => boolean,
 ): { ok: true; data: EnquiryPayload } | { ok: false; field: EnquiryFieldName | "intent" } {
-  const source = (body && typeof body === "object" ? body : {}) as Record<string, unknown>;
-  const intent = source.intent;
+  const intent = asRecord(body).intent;
   if (intent !== "enquiry" && intent !== "interest") return { ok: false, field: "intent" };
 
-  const data = { intent } as EnquiryPayload;
-  for (const field of ENQUIRY_FIELDS) {
-    const raw = source[field.name];
-    const value = typeof raw === "string" ? raw.trim() : "";
-    if ((isRequired(field.name, intent) && !value) || value.length > field.maxLength) {
-      return { ok: false, field: field.name };
-    }
-    data[field.name] = value;
-  }
+  const result = validateFields(body, ENQUIRY_FIELDS, (name) => isRequired(name, intent));
+  if (!result.ok) return result;
+  const data: EnquiryPayload = { ...result.data, intent };
 
   if (!EMAIL_PATTERN.test(data.email)) return { ok: false, field: "email" };
   if (data.website && !WEBSITE_PATTERN.test(data.website)) return { ok: false, field: "website" };

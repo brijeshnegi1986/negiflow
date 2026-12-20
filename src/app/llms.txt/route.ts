@@ -3,6 +3,7 @@ import { GUIDES } from "@/lib/guides";
 import { PRODUCT_FAQS } from "@/lib/productFaq";
 import { CATEGORIES, INDUSTRIES, STATUS_META, industryPath, productPath, productsInCategory } from "@/lib/catalogue";
 import { CONTACT_EMAIL, CUSTOM_PRICING, SITE_NAME, SITE_URL } from "@/lib/site";
+import { CONSOLE_PRICING_URL, SOCIAL_POST_PATH } from "@/lib/routes";
 
 // /llms.txt (llmstxt.org): a plain-Markdown summary of the site for AI
 // search and answer engines, so they can describe and cite NegiFlow
@@ -19,9 +20,7 @@ function body() {
     return `### ${c.label}\n\n${c.description}\n\n${items.join("\n")}`;
   }).join("\n\n");
 
-  const industries = INDUSTRIES.map(
-    (i) => `- [${i.name}](${SITE_URL}${industryPath(i)}): ${i.summary}`,
-  ).join("\n");
+  const industries = INDUSTRIES.map((i) => `- [${i.name}](${SITE_URL}${industryPath(i)}): ${i.summary}`).join("\n");
 
   const guides = GUIDES.map((g) => `- [${g.title}](${SITE_URL}/guides/${g.slug}): ${g.summary}`).join("\n");
 
@@ -38,7 +37,7 @@ NegiFlow does the technical work (workflow analysis, design, integrations, testi
 
 NegiFlow also builds its own products, which a business runs itself rather than having built for them.
 
-- [NegiFlow Automated Social Post](${SITE_URL}/automated-social-posts): writes social posts in a business's own voice, one version for every channel connected, and publishes them only once the customer has approved them. Supports the customer's own LinkedIn profile, Facebook Pages and Instagram professional accounts, with further channels including Threads and Pinterest available. Nothing publishes without approval, AI drafts are labelled as such in the app, claims the brand details don't support are flagged before approval, and neither NegiFlow nor its AI providers train models on customer content. Free plan with no credit card. Prices in Australian dollars, no GST. Current plans: https://console.negiflow.com/pricing
+- [NegiFlow Automated Social Post](${SITE_URL}${SOCIAL_POST_PATH}): writes social posts in a business's own voice, one version for every channel connected, and publishes them only once the customer has approved them. Supports the customer's own LinkedIn profile, Facebook Pages and Instagram professional accounts. Threads and Pinterest are built but switched off by default, and can be switched on for an individual account. Nothing publishes without approval, AI drafts are labelled as such in the app, claims the brand details don't support are flagged before approval, and neither NegiFlow nor its AI providers train models on customer content. Free plan with no credit card. Prices in Australian dollars, no GST. Current plans: ${CONSOLE_PRICING_URL}
 
 ## Solutions
 
@@ -54,7 +53,7 @@ ${industries}
 
 ## Pricing
 
-${CUSTOM_PRICING.summary} The exact price depends on the tools a business already runs and how the work moves through them, and is quoted after a discovery call. Plans are month to month with no lock-in contract. Automated Social Post is priced separately as a product, with a free plan that needs no card and paid plans adding more brands, more channels and the option to use your own AI provider key. Current plan names and prices are published at https://console.negiflow.com/pricing.
+${CUSTOM_PRICING.summary} The exact price depends on the tools a business already runs and how the work moves through them, and is quoted after a discovery call. Plans are month to month with no lock-in contract. Automated Social Post is priced separately as a product, with a free plan that needs no card and paid plans adding more brands, more channels and the option to use your own AI provider key. Current plan names and prices are published at ${CONSOLE_PRICING_URL}.
 
 ## Automation FAQ
 
@@ -70,7 +69,7 @@ ${productFaqs}
 - [All solutions](${SITE_URL}/solutions): every solution, by kind of work, with its status
 - [Industries](${SITE_URL}/industries): solutions explained for trades, clinics, real estate, ecommerce and agencies
 - [Custom AI agents](${SITE_URL}/custom-ai-agents): custom AI agents and workflows designed and built for a business
-- [Automated Social Post](${SITE_URL}/automated-social-posts): the product in full
+- [Automated Social Post](${SITE_URL}${SOCIAL_POST_PATH}): the product in full
 - [About](${SITE_URL}/about): who runs NegiFlow and how we work
 ${guides}
 - [Privacy policy](${SITE_URL}/privacy)

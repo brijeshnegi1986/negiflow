@@ -1,7 +1,14 @@
 import Link from "next/link";
 import { NodeIcon } from "./ui/workflow-icons";
 import { ArrowRight } from "./ui/icons";
-import { STATUS_META, industryPath, productPath, type Industry, type Product, type ProductStatus } from "@/lib/catalogue";
+import {
+  STATUS_META,
+  industryPath,
+  productPath,
+  type Industry,
+  type Product,
+  type ProductStatus,
+} from "@/lib/catalogue";
 import { cn } from "@/lib/utils";
 
 const BADGE_STYLES: Record<ProductStatus, string> = {
@@ -40,7 +47,10 @@ export function ProductCard({ product }: { product: Product }) {
       <p className="mt-3 flex-1 text-pretty text-[0.9375rem] leading-relaxed text-ink-2">{product.summary}</p>
       <p className="mt-6 inline-flex items-center gap-1 text-sm font-medium text-action-ink">
         {product.status === "available" ? STATUS_META.available.cta : "Learn more"}
-        <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+        <ArrowRight
+          aria-hidden="true"
+          className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+        />
       </p>
     </Link>
   );
@@ -73,7 +83,10 @@ export function IndustryCard({ industry }: { industry: Industry }) {
       <p className="mt-3 flex-1 text-pretty text-[0.9375rem] leading-relaxed text-ink-2">{industry.summary}</p>
       <p className="mt-6 inline-flex items-center gap-1 text-sm font-medium text-action-ink">
         See solutions
-        <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+        <ArrowRight
+          aria-hidden="true"
+          className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+        />
       </p>
     </Link>
   );

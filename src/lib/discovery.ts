@@ -1,5 +1,7 @@
-// Discovery form schema, shared by the client form and the /api/contact
+// Discovery form schema, shared by the client form and the /api/discovery
 // route so the field names, options and limits can't drift apart.
+
+import { EMAIL_PATTERN, validateFields } from "./form-validation";
 
 export const FREQUENCY_OPTIONS = [
   "Several times a day",
@@ -46,28 +48,23 @@ export const DISCOVERY_FIELDS: DiscoveryField[] = [
 
 export type DiscoveryPayload = Record<DiscoveryFieldName, string>;
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const REQUIRED = new Set(DISCOVERY_FIELDS.filter((f) => f.required).map((f) => f.name));
 
 /**
- * Validates and normalises an untrusted request body. Returns the cleaned
- * payload, or the name of the first invalid field.
+ * Validates and normalises an untrusted request body. `isKnownInterest`
+ * checks the optional "Interested in" answer against the catalogue. Returns
+ * the cleaned payload, or the name of the first invalid field.
  */
 export function parseDiscoveryPayload(
   body: unknown,
+  isKnownInterest: (name: string) => boolean = () => true,
 ): { ok: true; data: DiscoveryPayload } | { ok: false; field: DiscoveryFieldName } {
-  const source = (body && typeof body === "object" ? body : {}) as Record<string, unknown>;
-  const data = {} as DiscoveryPayload;
-
-  for (const field of DISCOVERY_FIELDS) {
-    const raw = source[field.name];
-    const value = typeof raw === "string" ? raw.trim() : "";
-    if ((field.required && !value) || value.length > field.maxLength) {
-      return { ok: false, field: field.name };
-    }
-    data[field.name] = value;
-  }
+  const result = validateFields(body, DISCOVERY_FIELDS, (name) => REQUIRED.has(name));
+  if (!result.ok) return result;
+  const data = result.data;
 
   if (!EMAIL_PATTERN.test(data.email)) return { ok: false, field: "email" };
+  if (data.interest && !isKnownInterest(data.interest)) return { ok: false, field: "interest" };
 
   return { ok: true, data };
 }

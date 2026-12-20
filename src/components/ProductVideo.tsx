@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play, RotateCcw, SoundOff, SoundOn } from "./ui/icons";
+import { SoundOff, SoundOn } from "./ui/icons";
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
-
-type Status = "waiting" | "playing" | "paused" | "ended";
+import { DEFAULT_PLAYS, VISIBLE_THRESHOLD, playbackControl, replayFrom, type PlaybackStatus } from "@/lib/playback";
 
 const CONTROL =
   "flex size-10 items-center justify-center rounded-full bg-black/65 text-white backdrop-blur-sm transition-colors hover:bg-black/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action";
@@ -33,12 +32,12 @@ export function ProductVideo({
   finalFrame = "/product/social-post-loop-end.webp",
   width = 1280,
   height = 734,
-  plays: PLAYS = 2,
+  plays: PLAYS = DEFAULT_PLAYS,
   sound = false,
 }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
   const still = usePrefersReducedMotion();
-  const [status, setStatus] = useState<Status>("waiting");
+  const [status, setStatus] = useState<PlaybackStatus>("waiting");
   const [muted, setMuted] = useState(true);
   const plays = useRef(0);
   const userPaused = useRef(false);
@@ -54,7 +53,7 @@ export function ProductVideo({
           video.pause();
         }
       },
-      { threshold: 0.4 },
+      { threshold: VISIBLE_THRESHOLD },
     );
     observer.observe(video);
     return () => observer.disconnect();
@@ -81,7 +80,7 @@ export function ProductVideo({
     }
     userPaused.current = false;
     if (status === "ended") {
-      plays.current = PLAYS - 1;
+      plays.current = replayFrom(PLAYS);
       video.currentTime = 0;
     }
     video.play().catch(() => {});
@@ -94,12 +93,7 @@ export function ProductVideo({
     setMuted(!muted);
   };
 
-  const control =
-    status === "playing"
-      ? { label: "Pause video", Icon: Pause }
-      : status === "ended"
-        ? { label: "Replay video", Icon: RotateCcw }
-        : { label: "Play video", Icon: Play };
+  const control = playbackControl(status, "video");
 
   return (
     <div className="relative">

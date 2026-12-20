@@ -28,11 +28,7 @@
   /* `border-subtle` is ~1.1:1 on white so card edges vanish, and
      `border-weak` reads as a heavy outline. Tint border-weak into the
      surface for the hairline, matching the app's reasoning. */
-  --line: color-mix(
-    in oklab,
-    var(--color-border-weak) 25%,
-    var(--color-surface-default)
-  );
+  --line: color-mix(in oklab, var(--color-border-weak) 25%, var(--color-surface-default));
   --line-strong: var(--color-border-subtle);
   --edge-strong: var(--color-border-weak);
   /* The site is dark throughout, so these are raised bands on the page
@@ -47,11 +43,7 @@
   --action-hover: var(--color-action-primary-hover);
   --action-pressed: var(--color-action-primary-pressed);
   --action-ink: var(--brand-color-primary-strong);
-  --action-tint: color-mix(
-    in oklab,
-    var(--color-action-primary) 10%,
-    transparent
-  );
+  --action-tint: color-mix(in oklab, var(--color-action-primary) 10%, transparent);
   /* Near-black on orange, about 7:1 — NDS deliberately doesn't use white
      here, which would fail AA on an orange-500 fill. */
   --on-action: var(--color-content-on-primary);
@@ -60,6 +52,9 @@
   --brand-green: var(--color-status-success);
   --brand-green-ink: var(--color-status-success);
   --brand-green-tint: var(--color-status-success-subtle);
+  /* Form errors and failed submissions. NDS picks the shade for each theme. */
+  --danger: var(--color-status-error);
+  --danger-tint: var(--color-status-error-subtle);
   --btn-secondary: var(--color-background-subtle);
   --btn-secondary-hover: var(--color-background-muted);
   --btn-secondary-pressed: var(--color-border-subtle);
@@ -91,49 +86,17 @@
    agent card, the footer) rather than a page-wide dark mode. */
 .on-dark {
   --paper: var(--color-background-inverse);
-  --paper-alt: color-mix(
-    in oklab,
-    var(--color-background-inverse) 94%,
-    var(--color-content-inverse)
-  );
-  --surface: color-mix(
-    in oklab,
-    var(--color-background-inverse) 90%,
-    var(--color-content-inverse)
-  );
+  --paper-alt: color-mix(in oklab, var(--color-background-inverse) 94%, var(--color-content-inverse));
+  --surface: color-mix(in oklab, var(--color-background-inverse) 90%, var(--color-content-inverse));
   --ink: var(--color-content-inverse);
-  --ink-2: color-mix(
-    in oklab,
-    var(--color-content-inverse) 80%,
-    var(--color-background-inverse)
-  );
-  --ink-3: color-mix(
-    in oklab,
-    var(--color-content-inverse) 62%,
-    var(--color-background-inverse)
-  );
-  --ink-4: color-mix(
-    in oklab,
-    var(--color-content-inverse) 45%,
-    var(--color-background-inverse)
-  );
+  --ink-2: color-mix(in oklab, var(--color-content-inverse) 80%, var(--color-background-inverse));
+  --ink-3: color-mix(in oklab, var(--color-content-inverse) 62%, var(--color-background-inverse));
+  --ink-4: color-mix(in oklab, var(--color-content-inverse) 45%, var(--color-background-inverse));
   --line: color-mix(in srgb, var(--color-content-inverse) 10%, transparent);
-  --line-strong: color-mix(
-    in srgb,
-    var(--color-content-inverse) 18%,
-    transparent
-  );
-  --edge-strong: color-mix(
-    in srgb,
-    var(--color-content-inverse) 32%,
-    transparent
-  );
+  --line-strong: color-mix(in srgb, var(--color-content-inverse) 18%, transparent);
+  --edge-strong: color-mix(in srgb, var(--color-content-inverse) 32%, transparent);
   --navy: color-mix(in oklab, var(--color-background-inverse) 92%, black);
-  --navy-2: color-mix(
-    in oklab,
-    var(--color-background-inverse) 90%,
-    var(--color-content-inverse)
-  );
+  --navy-2: color-mix(in oklab, var(--color-background-inverse) 90%, var(--color-content-inverse));
   /* The lighter cuts NDS keeps for an orange that still reads on a dark
      surface. `--on-action` is not redefined: dark text on an orange fill
      is correct in both bands. */
@@ -141,33 +104,13 @@
   --action-hover: var(--brand-color-primary-hover-dark);
   --action-pressed: var(--brand-color-primary-pressed-dark);
   --action-ink: var(--brand-color-primary-dark);
-  --action-tint: color-mix(
-    in oklab,
-    var(--brand-color-primary-dark) 20%,
-    transparent
-  );
+  --action-tint: color-mix(in oklab, var(--brand-color-primary-dark) 20%, transparent);
   --brand-green-ink: var(--green-400);
   --brand-green-tint: color-mix(in srgb, var(--green-500) 16%, transparent);
-  --btn-secondary: color-mix(
-    in srgb,
-    var(--color-content-inverse) 8%,
-    transparent
-  );
-  --btn-secondary-hover: color-mix(
-    in srgb,
-    var(--color-content-inverse) 14%,
-    transparent
-  );
-  --btn-secondary-pressed: color-mix(
-    in srgb,
-    var(--color-content-inverse) 20%,
-    transparent
-  );
-  --btn-disabled: color-mix(
-    in srgb,
-    var(--color-content-inverse) 8%,
-    transparent
-  );
+  --btn-secondary: color-mix(in srgb, var(--color-content-inverse) 8%, transparent);
+  --btn-secondary-hover: color-mix(in srgb, var(--color-content-inverse) 14%, transparent);
+  --btn-secondary-pressed: color-mix(in srgb, var(--color-content-inverse) 20%, transparent);
+  --btn-disabled: color-mix(in srgb, var(--color-content-inverse) 8%, transparent);
   --focus: var(--brand-color-primary-dark);
 
   color-scheme: dark;
@@ -197,6 +140,8 @@
   --color-green: var(--brand-green);
   --color-green-ink: var(--brand-green-ink);
   --color-green-tint: var(--brand-green-tint);
+  --color-danger: var(--danger);
+  --color-danger-tint: var(--danger-tint);
   --color-btn-secondary: var(--btn-secondary);
   --color-btn-secondary-hover: var(--btn-secondary-hover);
   --color-btn-secondary-pressed: var(--btn-secondary-pressed);
@@ -339,12 +284,7 @@ body {
    otherwise cut straight across a dark page. */
 .rule-fade {
   height: 1px;
-  background: linear-gradient(
-    to right,
-    transparent,
-    color-mix(in srgb, var(--ink) 12%, transparent),
-    transparent
-  );
+  background: linear-gradient(to right, transparent, color-mix(in srgb, var(--ink) 12%, transparent), transparent);
 }
 
 .header-glass {

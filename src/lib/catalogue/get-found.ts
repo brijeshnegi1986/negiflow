@@ -1,3 +1,4 @@
+import { SOCIAL_POST_PRODUCT, selfServePath } from "../self-serve";
 import type { Product } from "./types";
 
 // Get found: show up where customers look and keep your name in front of them.
@@ -6,13 +7,17 @@ import type { Product } from "./types";
 // catalogue; see legacy-redirects.ts for where each old page now points.
 export const GET_FOUND_PRODUCTS: Product[] = [
   {
+    // Name, status and page come from the self-serve registry, so the two
+    // can't drift apart. The catalogue slug stays singular because
+    // industries.ts refers to it.
     slug: "automated-social-post",
-    name: "Automated Social Post",
+    name: SOCIAL_POST_PRODUCT.name,
     category: "get-found",
-    status: "available",
+    status: SOCIAL_POST_PRODUCT.status === "available" ? "available" : "in-development",
     icon: "layout",
-    href: "/automated-social-posts",
-    summary: "Writes social posts in your brand's voice, a version for each channel, and nothing goes out until you approve.",
+    href: selfServePath(SOCIAL_POST_PRODUCT.slug),
+    summary:
+      "Writes social posts in your brand's voice, a version for each channel, and nothing goes out until you approve.",
   },
   {
     slug: "blog-seo-content",
@@ -50,7 +55,10 @@ export const GET_FOUND_PRODUCTS: Product[] = [
       { title: "Brief", body: "You pick a topic and add the notes, links or points you want covered." },
       { title: "Outline", body: "The writer suggests a structure, and you approve or change it." },
       { title: "Draft", body: "It writes the full piece in your voice and saves it as a draft." },
-      { title: "Publish", body: "Once you've edited and approved it, the piece goes to your site or content calendar." },
+      {
+        title: "Publish",
+        body: "Once you've edited and approved it, the piece goes to your site or content calendar.",
+      },
     ],
     integrations: ["Google Drive", "Google Sheets", "Slack", "Shopify", "WooCommerce"],
     faqs: [
@@ -100,7 +108,10 @@ export const GET_FOUND_PRODUCTS: Product[] = [
     workflow: [
       { title: "Collect", body: "Reviews are gathered from the platforms you use into a single feed." },
       { title: "Categorise", body: "Each review is tagged by topic, such as service, price, timing or staff." },
-      { title: "Analyse", body: "Sentiment and recurring themes are tracked over time, and new issues are flagged early." },
+      {
+        title: "Analyse",
+        body: "Sentiment and recurring themes are tracked over time, and new issues are flagged early.",
+      },
       { title: "Report", body: "Regular summaries show what's changing and where to act." },
     ],
     integrations: ["Facebook", "Google Sheets", "Slack", "Gmail"],

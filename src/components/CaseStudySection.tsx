@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { TextLink } from "./ui/content";
 import { Container } from "./ui/Container";
 import { SectionHeading } from "./ui/SectionHeading";
 import { Check } from "./ui/icons";
@@ -61,9 +61,7 @@ export function CaseStudySection({ study }: { study: CaseStudy }) {
                 {solutions.map((p, i) => (
                   <span key={p.slug}>
                     {i > 0 && " and "}
-                    <Link href={productPath(p)} className="text-ink underline decoration-action underline-offset-4">
-                      {p.name}
-                    </Link>
+                    <TextLink href={productPath(p)}>{p.name}</TextLink>
                   </span>
                 ))}
                 .

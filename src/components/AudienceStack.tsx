@@ -3,7 +3,7 @@
 import { useRef, type ReactNode } from "react";
 import Link from "next/link";
 import { motion, useScroll, useTransform, type MotionStyle } from "motion/react";
-import { Check } from "./ui/icons";
+import { CheckItem } from "./ui/content";
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 import { cn } from "@/lib/utils";
 
@@ -54,20 +54,10 @@ function Card({ audience }: { audience: Audience }) {
             audience.who
           )}
         </h3>
-        <p className="mt-3 max-w-xl text-pretty text-lg leading-relaxed text-ink-2">
-          {audience.line}
-        </p>
+        <p className="mt-3 max-w-xl text-pretty text-lg leading-relaxed text-ink-2">{audience.line}</p>
         <ul className="mt-7 space-y-3.5">
           {audience.points.map((point) => (
-            <li key={point} className="flex items-start gap-3">
-              <span
-                aria-hidden="true"
-                className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-action/15 text-action-ink"
-              >
-                <Check className="size-3.5" />
-              </span>
-              <span className="text-pretty leading-relaxed text-ink-2">{point}</span>
-            </li>
+            <CheckItem key={point}>{point}</CheckItem>
           ))}
         </ul>
       </div>
@@ -110,7 +100,10 @@ function StickyCard({ audience, index }: { audience: Audience; index: number }) 
         zIndex: index + 1,
       }}
     >
-      <motion.div className="relative origin-top lg:scale-(--stack-scale)" style={{ "--stack-scale": scale } as MotionStyle}>
+      <motion.div
+        className="relative origin-top lg:scale-(--stack-scale)"
+        style={{ "--stack-scale": scale } as MotionStyle}
+      >
         {/* Behind the card, so it reads as light coming off it. */}
         <motion.div
           aria-hidden="true"

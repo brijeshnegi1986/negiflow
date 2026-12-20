@@ -130,7 +130,9 @@ Prefer concrete explanations of what the automation actually does.
 
 ### The automation catalogue
 
-The website shows NegiFlow's full automation catalogue: six categories (Marketing Automation, Sales Automation, Customer Management, Business Operations, AI Business Assistants, Industry-Specific Solutions), each with its products. The data lives in `src/lib/catalogue/` and drives the Automations menu, `/automations`, the category and product pages, the enquiry form, the sitemap and `llms.txt`.
+The website shows NegiFlow's full solutions catalogue: four groups of work, named for the outcome (Get found, Win more work, Look after customers, Run the business), each with its solutions. Industries are a second way in (`/industries`), pointing back to the same solutions rather than listing products of their own. The data lives in `src/lib/catalogue/` and drives the Solutions menu, `/solutions`, the category pages (`/solutions/<category>`), the solution pages (`/solutions/<category>/<slug>`), the industry pages, the discovery and enquiry forms, the sitemap and `llms.txt`.
+
+Route paths and console URLs are constants in `src/lib/routes.ts`; use them instead of typing paths. The catalogue is the source of truth for what NegiFlow offers. `src/lib/self-serve.ts` is a separate, smaller registry that only holds what the self-serve product pages need (slug, sign-up URL); do not add catalogue data to it.
 
 Showing the whole catalogue is deliberate: it presents the full NegiFlow vision. It must never imply that an unfinished product is ready to use.
 
@@ -146,21 +148,23 @@ Every catalogue product has exactly one status.
 
 The status badge appears on every product card and page. Change a product's status only when its real development state changes.
 
-Today, Social Media Automation (the product **NegiFlow Automated Social Post**) is the only `available` product. Everything else is `custom-build`.
+Today, **NegiFlow Automated Social Post** is the only `available` product. Everything else is `custom-build`.
 
 ### Automated Social Post
 
 Market only what has shipped. For Automated Social Post that currently means brands and brand voice, AI and manual post creation, a version per channel, tone and length options, claim and safety checks, review and approval, image upload with per-channel cropping, the calendar, automatic publishing on Facebook and Instagram, reminder publishing on LinkedIn, retries, connection-expiry warnings, multiple brands on paid plans, and bring-your-own AI key on paid plans.
 
-Do not market any of the following, because they are not available: Threads, Pinterest, Google Business Profile, LinkedIn Company Pages, personal Facebook profiles, team members, or Team and Organisation plans.
+Threads and Pinterest are built but switched off by default. They can be switched on for an individual account, so describe them only that way (as the product FAQ does). Never list them alongside LinkedIn, Facebook and Instagram as channels every account gets.
+
+Do not market any of the following, because they are not available: Google Business Profile, LinkedIn Company Pages, personal Facebook profiles, team members, or Team and Organisation plans.
 
 Describing a product, feature, channel or plan as available when it isn't is the most serious content error possible in this repository.
 
 ### Custom automation services
 
-`/services` is the custom automation page, for work beyond the catalogue. It positions NegiFlow as an implementation partner that finds where AI fits, then designs, builds and runs custom AI agents and workflows. It is linked from the Automations menu, the footer and the catalogue pages.
+`/custom-ai-agents` is the custom automation page, for work beyond the catalogue. It positions NegiFlow as an implementation partner that finds where AI fits, then designs, builds and runs custom AI agents and workflows. It is linked from the Solutions menu, the footer and the catalogue pages. `/services` redirects to it permanently.
 
-The old `/services/<slug>` solution pages now redirect permanently to the catalogue products that replaced them (`src/lib/catalogue/legacy-redirects.ts`). `/services/ai-content-automation` redirects to the Automated Social Post page.
+The old `/services/<slug>` solution pages redirect permanently to the catalogue solutions that replaced them (`src/lib/catalogue/legacy-redirects.ts`). `/services/ai-content-automation` redirects to the Automated Social Post page.
 
 Do not invent services, integrations, capabilities, client results, or guarantees. Product pages may name only tools from the `INTEGRATIONS` list in `src/lib/catalogue/types.ts`, as examples confirmed during discovery.
 
@@ -361,7 +365,7 @@ Rules:
 * "Book a Call" does not belong in the main navigation.
 * Log in must be visible on desktop, not hidden in the mobile menu and the footer.
 * Do not overload every section with calls to action. Some sections exist to build belief and carry no action at all.
-* Carry `?product=automated-social-posts` and any UTM parameters through to the console, so attribution survives the move between domains.
+* Carry `?product=automated-social-posts` and any UTM parameters through to the console, so attribution survives the move between domains. Render every sign-up link with `SignUpButton` (`src/components/SignUpButton.tsx`), which adds the current page's `utm_*` parameters.
 
 Important conversion paths should be obvious and accessible.
 

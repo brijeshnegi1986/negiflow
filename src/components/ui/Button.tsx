@@ -6,10 +6,11 @@ import { ArrowRight, ArrowUpRight } from "./icons";
 export type ButtonVariant = "primary" | "secondary" | "tertiary";
 export type ButtonSize = "sm" | "md" | "lg";
 
-// Mirrors the NegiFlow Design System v1.0 button component: Primary /
-// Secondary / Tertiary variants, Large (16×24) / Medium (44px, 12×16) /
-// Small (8×12) sizes, 8px radius, Inter Medium 14/20, 20px icons, 8px gap,
-// and distinct hover / pressed / disabled states.
+// Mirrors the NDS button component: Primary / Secondary / Tertiary
+// variants, Large (16×24) / Medium (44px, 12×16) / Small (8×12) sizes, 8px
+// radius, body face (Public Sans) Medium 14/20, 20px icons, 8px gap, and
+// distinct hover / pressed / disabled states. NDS ships tokens only today;
+// when it ships components, replace this with a thin wrapper around NDS's.
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
     "border border-action bg-action text-on-action hover:border-action-hover hover:bg-action-hover active:border-action-pressed active:bg-action-pressed disabled:border-transparent disabled:bg-btn-disabled disabled:text-ink-4",
@@ -53,14 +54,7 @@ type ButtonProps = {
   icon?: boolean;
 };
 
-export function Button({
-  href,
-  variant = "primary",
-  size = "md",
-  className,
-  children,
-  icon,
-}: ButtonProps) {
+export function Button({ href, variant = "primary", size = "md", className, children, icon }: ButtonProps) {
   const external = isExternal(href);
   const Icon = external ? ArrowUpRight : ArrowRight;
   const showIcon = icon ?? external;

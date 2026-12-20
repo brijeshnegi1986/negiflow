@@ -1,5 +1,4 @@
 import { Container } from "./ui/Container";
-import { Reveal } from "./ui/Reveal";
 import { SectionHeading } from "./ui/SectionHeading";
 import { ChevronDown } from "./ui/icons";
 import { FAQS } from "@/lib/faq";
@@ -8,10 +7,12 @@ import { CONTACT_EMAIL } from "@/lib/site";
 export function FaqSection({
   items = FAQS,
   title = "Common questions.",
+  eyebrow = "FAQ",
 }: {
   /** Pass the same array to the page's FAQPage structured data. */
   items?: { q: string; a: string }[];
   title?: string;
+  eyebrow?: string;
 } = {}) {
   return (
     <section id="faq" aria-labelledby="faq-title" className="scroll-mt-24 border-t border-line py-20 lg:py-28">
@@ -19,7 +20,7 @@ export function FaqSection({
         <div className="lg:col-span-4">
           <SectionHeading
             id="faq-title"
-            eyebrow="FAQ"
+            eyebrow={eyebrow}
             title={title}
             intro={
               <p className="text-base">
@@ -36,7 +37,7 @@ export function FaqSection({
           />
         </div>
 
-        <Reveal delay={0.1} className="lg:col-span-8">
+        <div className="lg:col-span-8">
           <div className="divide-y divide-line border-y border-line">
             {items.map((item) => (
               <details key={item.q} className="group">
@@ -47,13 +48,11 @@ export function FaqSection({
                     className="size-5 shrink-0 text-ink-3 transition-transform duration-200 group-open:rotate-180"
                   />
                 </summary>
-                <p className="-mt-1 max-w-2xl pb-6 text-pretty text-[0.9375rem] leading-relaxed text-ink-2">
-                  {item.a}
-                </p>
+                <p className="-mt-1 max-w-2xl pb-6 text-pretty text-[0.9375rem] leading-relaxed text-ink-2">{item.a}</p>
               </details>
             ))}
           </div>
-        </Reveal>
+        </div>
       </Container>
     </section>
   );

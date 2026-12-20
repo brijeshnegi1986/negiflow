@@ -31,13 +31,19 @@ describe("parseEnquiryPayload", () => {
   });
 
   it("rejects an unknown automation, a bad email and a missing intent", () => {
-    expect(parseEnquiryPayload({ ...valid, automation: "Teleporter" }, known)).toEqual({ ok: false, field: "automation" });
+    expect(parseEnquiryPayload({ ...valid, automation: "Teleporter" }, known)).toEqual({
+      ok: false,
+      field: "automation",
+    });
     expect(parseEnquiryPayload({ ...valid, email: "nope" }, known)).toEqual({ ok: false, field: "email" });
     expect(parseEnquiryPayload({ ...valid, intent: undefined }, known)).toEqual({ ok: false, field: "intent" });
     expect(parseEnquiryPayload(null, known)).toEqual({ ok: false, field: "intent" });
   });
 
   it("rejects values over the length limit", () => {
-    expect(parseEnquiryPayload({ ...valid, requirements: "x".repeat(3001) }, known)).toEqual({ ok: false, field: "requirements" });
+    expect(parseEnquiryPayload({ ...valid, requirements: "x".repeat(3001) }, known)).toEqual({
+      ok: false,
+      field: "requirements",
+    });
   });
 });

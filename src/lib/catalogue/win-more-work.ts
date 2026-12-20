@@ -95,8 +95,14 @@ export const WIN_MORE_WORK_PRODUCTS: Product[] = [
     ],
     integrations: ["Website forms", "Facebook", "Instagram", "HubSpot", "Gmail"],
     faqs: [
-      { q: "Where can it run?", a: "On your website, and on social or messaging channels that support chat. We agree this during discovery." },
-      { q: "Can it send leads to our CRM?", a: "Yes. CRMs with an API, such as HubSpot, can receive leads directly. Leads can also go to email." },
+      {
+        q: "Where can it run?",
+        a: "On your website, and on social or messaging channels that support chat. We agree this during discovery.",
+      },
+      {
+        q: "Can it send leads to our CRM?",
+        a: "Yes. CRMs with an API, such as HubSpot, can receive leads directly. Leads can also go to email.",
+      },
       { q: "How is it priced?", a: "Lead Capture & Instant Reply is a custom build, quoted after a discovery call." },
     ],
   },
@@ -134,14 +140,29 @@ export const WIN_MORE_WORK_PRODUCTS: Product[] = [
     ],
     workflow: [
       { title: "Respond", body: "Every new enquiry gets a prompt, personalised first reply." },
-      { title: "Follow up", body: "Reminders go out on a schedule you set, with messages written for your business and approved by you." },
-      { title: "Detect replies", body: "The sequence stops when a lead replies, so nobody gets a reminder after they've answered." },
-      { title: "Hand over", body: "Engaged leads are passed to your team with the history attached, and your CRM is kept up to date." },
+      {
+        title: "Follow up",
+        body: "Reminders go out on a schedule you set, with messages written for your business and approved by you.",
+      },
+      {
+        title: "Detect replies",
+        body: "The sequence stops when a lead replies, so nobody gets a reminder after they've answered.",
+      },
+      {
+        title: "Hand over",
+        body: "Engaged leads are passed to your team with the history attached, and your CRM is kept up to date.",
+      },
     ],
     integrations: ["Gmail", "Outlook", "HubSpot", "Your CRM", "Website forms"],
     faqs: [
-      { q: "Which channels can it follow up on?", a: "Usually email, and SMS where it suits your customers. We agree the channels during discovery." },
-      { q: "Will it keep messaging someone who has replied?", a: "No. Any reply stops the sequence and the lead goes to your team." },
+      {
+        q: "Which channels can it follow up on?",
+        a: "Usually email, and SMS where it suits your customers. We agree the channels during discovery.",
+      },
+      {
+        q: "Will it keep messaging someone who has replied?",
+        a: "No. Any reply stops the sequence and the lead goes to your team.",
+      },
       { q: "How is it priced?", a: "Lead Follow-up is a custom build, quoted after a discovery call." },
     ],
   },
@@ -181,11 +202,17 @@ export const WIN_MORE_WORK_PRODUCTS: Product[] = [
       { title: "Read", body: "An enquiry arrives by email or web form, and the job details are pulled out." },
       { title: "Price", body: "Your price list and standard terms are applied to the job." },
       { title: "Review", body: "A draft quote goes to your team to check, adjust and approve." },
-      { title: "Send", body: "The approved quote goes to the customer, and a copy is saved in your accounting software." },
+      {
+        title: "Send",
+        body: "The approved quote goes to the customer, and a copy is saved in your accounting software.",
+      },
     ],
     integrations: ["Xero", "QuickBooks", "Google Sheets", "Gmail", "Website forms"],
     faqs: [
-      { q: "What if a job needs custom pricing?", a: "The draft flags any line it can't price from your list, and your team fills it in before approving the quote." },
+      {
+        q: "What if a job needs custom pricing?",
+        a: "The draft flags any line it can't price from your list, and your team fills it in before approving the quote.",
+      },
       { q: "Does it send quotes on its own?", a: "No. Every quote waits for someone on your team to approve it." },
       { q: "How is it priced?", a: "Quotes & Proposals is a custom build, quoted after a discovery call." },
     ],
@@ -225,13 +252,25 @@ export const WIN_MORE_WORK_PRODUCTS: Product[] = [
     workflow: [
       { title: "Check", body: "The assistant reviews open deals and recent emails on a schedule you set." },
       { title: "Flag", body: "Deals that have stalled, or sit in the wrong stage, are flagged to their owner." },
-      { title: "Suggest", body: "For each flagged deal it drafts a next step, such as a follow-up email or a stage change." },
-      { title: "Approve", body: "The salesperson approves, edits or dismisses each suggestion, and the CRM is updated." },
+      {
+        title: "Suggest",
+        body: "For each flagged deal it drafts a next step, such as a follow-up email or a stage change.",
+      },
+      {
+        title: "Approve",
+        body: "The salesperson approves, edits or dismisses each suggestion, and the CRM is updated.",
+      },
     ],
     integrations: ["HubSpot", "Your CRM", "Gmail", "Outlook", "Slack"],
     faqs: [
-      { q: "Will it change our CRM records by itself?", a: "No. It suggests changes, and someone on your team approves them first." },
-      { q: "Which CRMs does it work with?", a: "HubSpot, and other CRMs with an API. We confirm yours during discovery." },
+      {
+        q: "Will it change our CRM records by itself?",
+        a: "No. It suggests changes, and someone on your team approves them first.",
+      },
+      {
+        q: "Which CRMs does it work with?",
+        a: "HubSpot, and other CRMs with an API. We confirm yours during discovery.",
+      },
       { q: "How is it priced?", a: "Sales Pipeline Updates is a custom build, quoted after a discovery call." },
     ],
   },

@@ -1,359 +1,259 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Navigation } from "@/components/Navigation";
-import { Footer } from "@/components/Footer";
+import { PageShell } from "@/components/PageShell";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Reveal } from "@/components/ui/Reveal";
-import { breadcrumbList, jsonLd, pageMetadata } from "@/lib/seo";
-import { productBySlug } from "@/lib/products";
+import { breadcrumbList, pageMetadata, faqPage } from "@/lib/seo";
+import { SOCIAL_POST_PRODUCT } from "@/lib/self-serve";
+import { CONSOLE_PRICING_URL, SOCIAL_POST_PATH } from "@/lib/routes";
+import { SignUpButton } from "@/components/SignUpButton";
 import { PRODUCT_FAQS } from "@/lib/productFaq";
+import { FaqSection } from "@/components/FaqSection";
+import { CONTROL, INCLUDED, NOT_YET, STEPS } from "@/lib/content/social-posts";
 import { SITE_URL } from "@/lib/site";
 
-const product = productBySlug("automated-social-posts")!;
+const product = SOCIAL_POST_PRODUCT;
 
 export const metadata: Metadata = pageMetadata(
-  "/automated-social-posts",
+  SOCIAL_POST_PATH,
   "Automated Social Post: AI social posts for small businesses",
   "NegiFlow writes your social posts in your business's own voice, one version for every channel you connect. Nothing goes out until you approve it. Free plan, no card needed.",
 );
 
-const STEPS = [
-  {
-    n: "1",
-    title: "Tell it about your business",
-    body: "Who's speaking, who you want to reach, and what you post about. It reads that every time it writes, so the posts come back sounding like you.",
-  },
-  {
-    n: "2",
-    title: "Give it an idea",
-    body: "Type a line, or pick one of the suggestions from your topics. You get a post for each channel, written to suit it.",
-  },
-  {
-    n: "3",
-    title: "Approve and schedule",
-    body: "Edit anything you want to change, approve it, then post now or drop it on the calendar for later.",
-  },
-];
-
-const CONTROL = [
-  {
-    title: "Nothing goes out until you approve it",
-    body: "Every post sits and waits for you to read it. Approving is the only thing that sends it anywhere.",
-  },
-  {
-    title: "Claims get checked against your brand",
-    body: "If an AI-written draft says something your brand details don't support, it's flagged before you can approve it.",
-  },
-  {
-    title: "Drafts tell you they were written by AI",
-    body: "Inside the app, an AI draft carries a line asking you to check it first, because it can get things wrong.",
-  },
-  {
-    title: "Your content isn't training data",
-    body: "Neither NegiFlow nor the AI providers behind it train models on what you write here.",
-  },
-];
-
-const INCLUDED = [
-  { title: "Your brand's voice", body: "Person or business, what you do, who you're talking to, and the topics you post about." },
-  { title: "A version per channel", body: "One idea becomes a post written for each channel, not the same text pasted three times." },
-  { title: "Tone and length", body: "Pick how it sounds and how long it runs before it writes." },
-  { title: "Write it yourself", body: "Use the AI, or type the post and keep the scheduling." },
-  { title: "Images, cropped per channel", body: "Add an image while you're reviewing, and crop it to the size each channel wants." },
-  { title: "A calendar", body: "Drag a post onto a time, move it later, and see the week in your own time zone." },
-  { title: "More than one brand", body: "Run separate brands with their own voice and channels, on the paid plans." },
-  { title: "Your own AI key", body: "Bring your own provider key on the paid plans if you'd rather use it." },
-];
-
-const NOT_YET = [
-  "LinkedIn Company Pages. Your own personal profile only for now.",
-  "Personal Facebook profiles. Facebook Pages only.",
-  "Images on LinkedIn. LinkedIn posts go out as text.",
-  "Team members. One login per account at the moment.",
-];
-
-const FAQS = PRODUCT_FAQS;
-
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
-    breadcrumbList([["Automated Social Post", "/automated-social-posts"]]),
+    breadcrumbList([["Automated Social Post", SOCIAL_POST_PATH]]),
     {
       "@type": "SoftwareApplication",
       name: product.fullName,
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web",
-      url: `${SITE_URL}/automated-social-posts`,
+      url: `${SITE_URL}${SOCIAL_POST_PATH}`,
       description: product.tagline,
       publisher: { "@type": "Organization", name: "NegiFlow", url: SITE_URL },
     },
-    {
-      "@type": "FAQPage",
-      mainEntity: FAQS.map((f) => ({
-        "@type": "Question",
-        name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: f.a },
-      })),
-    },
+    faqPage(PRODUCT_FAQS),
   ],
 };
 
 export default function AutomatedSocialPostsPage() {
   return (
-    <>
-      <a href="#main" className="skip-link rounded-lg bg-action px-5 py-2.5 text-sm font-semibold text-on-action">
-        Skip to content
-      </a>
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structuredData)} />
-      <Navigation />
+    <PageShell structuredData={structuredData}>
+      {/* Hero */}
+      <section aria-labelledby="product-title" className="pt-32 pb-16 sm:pt-40 lg:pb-20">
+        <Container>
+          <p className="eyebrow inline-flex items-center gap-2 text-ink-3">
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-ink-4" />
+            {product.fullName}
+          </p>
+          <h1
+            id="product-title"
+            className="mt-5 max-w-4xl text-balance text-[2.5rem] leading-[1.02] font-semibold tracking-[-0.04em] text-ink sm:text-6xl"
+          >
+            Your social posts, in your voice. Out when you say so.
+          </h1>
+          <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-ink-2 sm:text-xl">
+            Tell NegiFlow what you want to say. It writes a version for every channel you&rsquo;ve connected, in your
+            brand&rsquo;s voice, and nothing goes out until you&rsquo;ve approved it.
+          </p>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <SignUpButton href={product.signUpUrl} size="lg">
+              Start free
+            </SignUpButton>
+            <Button href="#how-it-works" variant="secondary" size="lg" icon={false}>
+              See how it works
+            </Button>
+          </div>
+          <p className="mt-4 text-sm text-ink-3">Free plan. No card needed.</p>
+        </Container>
+      </section>
 
-      <main id="main">
-        {/* Hero */}
-        <section aria-labelledby="product-title" className="pt-32 pb-16 sm:pt-40 lg:pb-20">
-          <Container>
-            <p className="eyebrow inline-flex items-center gap-2 text-ink-3">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-ink-4" />
-              {product.fullName}
-            </p>
-            <h1
-              id="product-title"
-              className="mt-5 max-w-4xl text-balance text-[2.5rem] leading-[1.02] font-semibold tracking-[-0.04em] text-ink sm:text-6xl"
+      {/* How it works */}
+      <section
+        id="how-it-works"
+        aria-labelledby="how-title"
+        className="scroll-mt-24 border-t border-line py-20 lg:py-28"
+      >
+        <Container>
+          <SectionHeading
+            id="how-title"
+            eyebrow="How it works"
+            title="Three steps, and you&rsquo;re posting."
+            intro={
+              <p>Set your brand up once. After that, most posts are a sentence, a read-through and an approval.</p>
+            }
+            split
+          />
+          <ol className="mt-14 grid gap-10 sm:grid-cols-3 sm:gap-8">
+            {STEPS.map((step) => (
+              <li key={step.n}>
+                <div className="flex size-9 items-center justify-center rounded-lg bg-paper-alt font-mono text-sm font-semibold text-ink tabular-nums">
+                  {step.n}
+                </div>
+                <h3 className="mt-5 text-xl font-semibold text-ink">{step.title}</h3>
+                <p className="mt-3 text-pretty leading-relaxed text-ink-2">{step.body}</p>
+              </li>
+            ))}
+          </ol>
+
+          {/* Step one, shown in the product rather than described. */}
+          <figure className="mt-16">
+            <div className="overflow-hidden rounded-2xl border border-navy/15 shadow-[0_40px_80px_-48px_rgba(15,23,43,0.6)]">
+              <Image
+                src="/product/brand-voice.png"
+                alt="Setting a brand up in NegiFlow: who is speaking, the name the posts are written as, the role, and a sentence describing the business, with a panel beside it showing who the posts are written for."
+                width={1280}
+                height={900}
+                sizes="(min-width: 1024px) 1024px, 100vw"
+                className="h-auto w-full"
+              />
+            </div>
+            <figcaption className="mt-4 text-sm text-ink-3">
+              Example. Setting up the brand the posts are written as.
+            </figcaption>
+          </figure>
+        </Container>
+      </section>
+
+      {/* You stay in charge — the one dark band on the page */}
+      <section aria-labelledby="control-title" className="bg-navy py-20 text-ink lg:py-28">
+        <Container>
+          <div className="max-w-3xl">
+            <p className="eyebrow text-ink-3">You stay in charge</p>
+            <h2
+              id="control-title"
+              className="mt-3 text-balance text-[2.25rem] leading-[1.05] font-semibold tracking-[-0.03em] sm:text-5xl"
             >
-              Your social posts, in your voice. Out when you say so.
-            </h1>
-            <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-ink-2 sm:text-xl">
-              Tell NegiFlow what you want to say. It writes a version for every channel you&rsquo;ve
-              connected, in your brand&rsquo;s voice, and nothing goes out until you&rsquo;ve approved it.
+              It writes the drafts. You decide what gets published.
+            </h2>
+          </div>
+          <dl className="mt-14 grid gap-x-12 gap-y-10 sm:grid-cols-2">
+            {CONTROL.map((item) => (
+              <div key={item.title}>
+                <dt className="text-lg font-semibold">{item.title}</dt>
+                <dd className="mt-2.5 text-pretty leading-relaxed text-ink-2">{item.body}</dd>
+              </div>
+            ))}
+          </dl>
+        </Container>
+      </section>
+
+      {/* Written for each channel */}
+      <section aria-labelledby="channels-title" className="py-20 lg:py-28">
+        <Container>
+          <SectionHeading
+            id="channels-title"
+            eyebrow="Made for each channel"
+            title="One idea, written three ways."
+            intro={
+              <>
+                <p>
+                  A post that works on LinkedIn reads badly on Instagram. One idea becomes a separate post for each
+                  channel, at a length that channel suits.
+                </p>
+                <p>Images are cropped to what each channel expects, so nothing important gets cut off in the square.</p>
+              </>
+            }
+            split
+          />
+          <div className="mt-14 rounded-2xl border border-line bg-surface p-6 sm:p-8">
+            <h3 className="text-lg font-semibold text-ink">When a scheduled post goes out</h3>
+            <p className="mt-3 max-w-3xl text-pretty leading-relaxed text-ink-2">
+              Once you&rsquo;ve approved a post and put it on the calendar, the app tells you exactly what will happen
+              to it on each of your channels: whether it publishes at that time on its own, or whether we email you so
+              you can send it yourself. It says so per channel, before the time comes, so nothing about it is a
+              surprise.
             </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Button href={product.signUpUrl} size="lg">
-                Start free
-              </Button>
-              <Button href="#how-it-works" variant="secondary" size="lg" icon={false}>
-                See how it works
-              </Button>
-            </div>
-            <p className="mt-4 text-sm text-ink-3">Free plan. No card needed.</p>
-          </Container>
-        </section>
+          </div>
+        </Container>
+      </section>
 
-        {/* How it works */}
-        <section
-          id="how-it-works"
-          aria-labelledby="how-title"
-          className="scroll-mt-24 border-t border-line py-20 lg:py-28"
-        >
-          <Container>
-            <SectionHeading
-              id="how-title"
-              eyebrow="How it works"
-              title="Three steps, and you&rsquo;re posting."
-              intro={
-                <p>
-                  Set your brand up once. After that, most posts are a sentence, a read-through and
-                  an approval.
-                </p>
-              }
-              split
-            />
-            <ol className="mt-14 grid gap-10 sm:grid-cols-3 sm:gap-8">
-              {STEPS.map((step) => (
-                <Reveal key={step.n} y={8} as="li">
-                  <div className="flex size-9 items-center justify-center rounded-lg bg-paper-alt font-mono text-sm font-semibold text-ink tabular-nums">
-                    {step.n}
-                  </div>
-                  <h3 className="mt-5 text-xl font-semibold text-ink">{step.title}</h3>
-                  <p className="mt-3 text-pretty leading-relaxed text-ink-2">{step.body}</p>
-                </Reveal>
-              ))}
-            </ol>
-
-            {/* Step one, shown in the product rather than described. */}
-            <figure className="mt-16">
-              <div className="overflow-hidden rounded-2xl border border-navy/15 shadow-[0_40px_80px_-48px_rgba(15,23,43,0.6)]">
-                <Image
-                  src="/product/brand-voice.png"
-                  alt="Setting a brand up in NegiFlow: who is speaking, the name the posts are written as, the role, and a sentence describing the business, with a panel beside it showing who the posts are written for."
-                  width={1280}
-                  height={900}
-                  sizes="(min-width: 1024px) 1024px, 100vw"
-                  className="h-auto w-full"
-                />
+      {/* What's included */}
+      <section aria-labelledby="included-title" className="border-t border-line py-20 lg:py-28">
+        <Container>
+          <SectionHeading id="included-title" eyebrow="What you get" title="The parts that do the work." />
+          <dl className="mt-14 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            {INCLUDED.map((item) => (
+              <div key={item.title}>
+                <dt className="font-semibold text-ink">{item.title}</dt>
+                <dd className="mt-2 text-pretty text-sm leading-relaxed text-ink-2">{item.body}</dd>
               </div>
-              <figcaption className="mt-4 text-sm text-ink-3">
-                Example. Setting up the brand the posts are written as.
-              </figcaption>
-            </figure>
-          </Container>
-        </section>
+            ))}
+          </dl>
+        </Container>
+      </section>
 
-        {/* You stay in charge — the one dark band on the page */}
-        <section aria-labelledby="control-title" className="bg-navy py-20 text-ink lg:py-28">
-          <Container>
-            <div className="max-w-3xl">
-              <p className="eyebrow text-ink-3">You stay in charge</p>
-              <h2
-                id="control-title"
-                className="mt-3 text-balance text-[2.25rem] leading-[1.05] font-semibold tracking-[-0.03em] sm:text-5xl"
-              >
-                It writes the drafts. You decide what gets published.
-              </h2>
-            </div>
-            <dl className="mt-14 grid gap-x-12 gap-y-10 sm:grid-cols-2">
-              {CONTROL.map((item) => (
-                <Reveal key={item.title} y={8} as="div">
-                  <dt className="text-lg font-semibold">{item.title}</dt>
-                  <dd className="mt-2.5 text-pretty leading-relaxed text-ink-2">{item.body}</dd>
-                </Reveal>
+      {/* Honest limits */}
+      <section aria-labelledby="limits-title" className="pb-20 lg:pb-28">
+        <Container>
+          <div className="rounded-2xl border border-line bg-paper-alt p-6 sm:p-8">
+            <h2 id="limits-title" className="text-lg font-semibold text-ink">
+              What it doesn&rsquo;t do yet
+            </h2>
+            <ul className="mt-4 grid gap-2.5 text-pretty leading-relaxed text-ink-2 sm:grid-cols-3 sm:gap-6">
+              {NOT_YET.map((item) => (
+                <li key={item}>{item}</li>
               ))}
-            </dl>
-          </Container>
-        </section>
+            </ul>
+          </div>
+        </Container>
+      </section>
 
-        {/* Written for each channel */}
-        <section aria-labelledby="channels-title" className="py-20 lg:py-28">
-          <Container>
-            <SectionHeading
-              id="channels-title"
-              eyebrow="Made for each channel"
-              title="One idea, written three ways."
-              intro={
-                <>
-                  <p>
-                    A post that works on LinkedIn reads badly on Instagram. One idea becomes a
-                    separate post for each channel, at a length that channel suits.
-                  </p>
-                  <p>
-                    Images are cropped to what each channel expects, so nothing important gets cut
-                    off in the square.
-                  </p>
-                </>
-              }
-              split
-            />
-            <div className="mt-14 rounded-2xl border border-line bg-surface p-6 sm:p-8">
-              <h3 className="text-lg font-semibold text-ink">When a scheduled post goes out</h3>
-              <p className="mt-3 max-w-3xl text-pretty leading-relaxed text-ink-2">
-                Once you&rsquo;ve approved a post and put it on the calendar, the app tells you
-                exactly what will happen to it on each of your channels: whether it publishes at
-                that time on its own, or whether we email you so you can send it yourself. It says
-                so per channel, before the time comes, so nothing about it is a surprise.
+      {/* Pricing */}
+      <section
+        id="pricing"
+        aria-labelledby="pricing-title"
+        className="scroll-mt-24 border-t border-line py-20 lg:py-28"
+      >
+        <Container>
+          <SectionHeading
+            id="pricing-title"
+            eyebrow="Pricing"
+            title="Start on the free plan."
+            intro={
+              <p>
+                No card, and no end date. Paid plans add more brands, more channels and your own AI key. Prices are in
+                Australian dollars, and there&rsquo;s no GST.
               </p>
-            </div>
-          </Container>
-        </section>
+            }
+            split
+          />
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <SignUpButton href={product.signUpUrl} size="lg">
+              Start free
+            </SignUpButton>
+            <Button href={CONSOLE_PRICING_URL} variant="secondary" size="lg">
+              See the plans
+            </Button>
+          </div>
+        </Container>
+      </section>
 
-        {/* What's included */}
-        <section aria-labelledby="included-title" className="border-t border-line py-20 lg:py-28">
-          <Container>
-            <SectionHeading
-              id="included-title"
-              eyebrow="What you get"
-              title="The parts that do the work."
-            />
-            <dl className="mt-14 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-              {INCLUDED.map((item) => (
-                <Reveal key={item.title} y={8} as="div">
-                  <dt className="font-semibold text-ink">{item.title}</dt>
-                  <dd className="mt-2 text-pretty text-sm leading-relaxed text-ink-2">{item.body}</dd>
-                </Reveal>
-              ))}
-            </dl>
-          </Container>
-        </section>
+      <FaqSection items={PRODUCT_FAQS} eyebrow="Questions" title="Before you start." />
 
-        {/* Honest limits */}
-        <section aria-labelledby="limits-title" className="pb-20 lg:pb-28">
-          <Container>
-            <div className="rounded-2xl border border-line bg-paper-alt p-6 sm:p-8">
-              <h2 id="limits-title" className="text-lg font-semibold text-ink">
-                What it doesn&rsquo;t do yet
-              </h2>
-              <ul className="mt-4 grid gap-2.5 text-pretty leading-relaxed text-ink-2 sm:grid-cols-3 sm:gap-6">
-                {NOT_YET.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          </Container>
-        </section>
-
-        {/* Pricing */}
-        <section id="pricing" aria-labelledby="pricing-title" className="scroll-mt-24 border-t border-line py-20 lg:py-28">
-          <Container>
-            <SectionHeading
-              id="pricing-title"
-              eyebrow="Pricing"
-              title="Start on the free plan."
-              intro={
-                <p>
-                  No card, and no end date. Paid plans add more brands, more channels and your own
-                  AI key. Prices are in Australian dollars, and there&rsquo;s no GST.
-                </p>
-              }
-              split
-            />
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Button href={product.signUpUrl} size="lg">
+      {/* Final call to action */}
+      <section aria-labelledby="cta-title" className="border-t border-line py-20 lg:py-28">
+        <Container>
+          <div className="max-w-3xl">
+            <h2
+              id="cta-title"
+              className="text-balance text-[2.25rem] leading-[1.05] font-semibold tracking-[-0.03em] text-ink sm:text-5xl"
+            >
+              Write your first post today.
+            </h2>
+            <p className="mt-5 text-pretty text-lg leading-relaxed text-ink-2">
+              Set your brand up, give it an idea, and read what comes back. Whether it goes anywhere is up to you.
+            </p>
+            <div className="mt-9">
+              <SignUpButton href={product.signUpUrl} size="lg">
                 Start free
-              </Button>
-              <Button href="https://console.negiflow.com/pricing" variant="secondary" size="lg">
-                See the plans
-              </Button>
+              </SignUpButton>
             </div>
-          </Container>
-        </section>
-
-        {/* FAQ */}
-        <section aria-labelledby="faq-title" className="border-t border-line py-20 lg:py-28">
-          <Container>
-            <SectionHeading id="faq-title" eyebrow="Questions" title="Before you start." />
-            <div className="mt-12 max-w-3xl">
-              {FAQS.map((faq) => (
-                <details key={faq.q} className="group border-b border-line py-5">
-                  <summary className="flex cursor-pointer items-center justify-between gap-6 text-lg font-semibold text-ink">
-                    {faq.q}
-                    <span
-                      aria-hidden="true"
-                      className="shrink-0 text-ink-3 transition-transform duration-200 group-open:rotate-45"
-                    >
-                      +
-                    </span>
-                  </summary>
-                  <p className="mt-3 max-w-2xl text-pretty leading-relaxed text-ink-2">{faq.a}</p>
-                </details>
-              ))}
-            </div>
-          </Container>
-        </section>
-
-        {/* Final call to action */}
-        <section aria-labelledby="cta-title" className="border-t border-line py-20 lg:py-28">
-          <Container>
-            <div className="max-w-3xl">
-              <h2
-                id="cta-title"
-                className="text-balance text-[2.25rem] leading-[1.05] font-semibold tracking-[-0.03em] text-ink sm:text-5xl"
-              >
-                Write your first post today.
-              </h2>
-              <p className="mt-5 text-pretty text-lg leading-relaxed text-ink-2">
-                Set your brand up, give it an idea, and read what comes back. Whether it goes
-                anywhere is up to you.
-              </p>
-              <div className="mt-9">
-                <Button href={product.signUpUrl} size="lg">
-                  Start free
-                </Button>
-              </div>
-            </div>
-          </Container>
-        </section>
-      </main>
-
-      <Footer />
-    </>
+          </div>
+        </Container>
+      </section>
+    </PageShell>
   );
 }

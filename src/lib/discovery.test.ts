@@ -40,4 +40,11 @@ describe("parseDiscoveryPayload", () => {
   it("rejects non-object bodies", () => {
     expect(parseDiscoveryPayload(null).ok).toBe(false);
   });
+
+  it("checks the optional interest against the catalogue", () => {
+    const known = (name: string) => name === "Lead Follow-up";
+    expect(parseDiscoveryPayload({ ...valid, interest: "Lead Follow-up" }, known).ok).toBe(true);
+    expect(parseDiscoveryPayload({ ...valid, interest: "Made up" }, known)).toEqual({ ok: false, field: "interest" });
+    expect(parseDiscoveryPayload({ ...valid, interest: "" }, known).ok).toBe(true);
+  });
 });

@@ -26,13 +26,10 @@ export function CookieBanner() {
           <div className="mx-auto max-w-page rounded-2xl border border-line bg-surface/95 p-4 shadow-xl backdrop-blur-md sm:p-6">
             <div className="flex flex-col gap-3.5 sm:gap-5 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
               <div className="max-w-2xl">
-                <h2 className="font-display text-base font-bold text-ink sm:text-lg">
-                  We use cookies
-                </h2>
+                <h2 className="font-display text-base font-bold text-ink sm:text-lg">We use cookies</h2>
                 <p className="mt-1 text-pretty text-sm leading-snug text-ink-2 sm:mt-1.5 sm:leading-relaxed">
-                  We use essential cookies to keep NegiFlow secure and working. With your
-                  permission, we may use optional cookies to see how our website is used and
-                  improve it.
+                  We use essential cookies to keep NegiFlow secure and working. With your permission, we may use
+                  optional cookies to see how our website is used and improve it.
                 </p>
               </div>
 
