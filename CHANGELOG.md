@@ -7,7 +7,7 @@ Versions follow the deploy that ships them. Tag each production release (`git ta
 Production-readiness pass, from the 2026-12-18 code assessment.
 
 ### Security
-- Removed the hard-coded 21st.dev key from `.mcp.json`; it now reads `TWENTYFIRST_API_KEY`.
+- Removed `.mcp.json`, which held a hard-coded 21st.dev key. The site never used it.
 - Upgraded Next.js 16.3.2 → 16.5.3 for critical advisories (including RCE in `next/og` and image optimization), and patched `source-map-js`.
 - Added security headers: CSP, HSTS, `frame-ancestors 'none'`, `nosniff`, referrer and permissions policies.
 - Turnstile: 5 second timeout, failures logged, Cloudflare outages reported separately, localhost tokens refused in production.
