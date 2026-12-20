@@ -1,3 +1,4 @@
+import "server-only";
 import { NextResponse } from "next/server";
 import { verifyTurnstileToken } from "./turnstile";
 import { sendFormEmail, type FormEmail } from "./email";
@@ -14,12 +15,38 @@ type Parsed<T> = { ok: true; data: T } | { ok: false; field: string };
  *  script. Turnstile is still the main gate. */
 const RATE_LIMIT = { limit: 5, windowMs: 10 * 60 * 1000 };
 
+/** The longest legitimate submission is a few KB of text. Anything bigger is
+ *  refused before it's parsed. */
+export const MAX_BODY_BYTES = 32 * 1024;
+
 function json(body: FormResponseBody, status = 200, headers?: HeadersInit) {
   return NextResponse.json(body, { status, headers });
 }
 
+// Vercel sets these at its edge and overwrites anything the client sent, so
+// they're only trustworthy behind Vercel. Elsewhere (local dev) a client can
+// pick its own rate-limit key, which is fine for a development server.
 function clientIp(request: Request) {
-  return request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || request.headers.get("x-real-ip") || null;
+  return (
+    request.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() ||
+    request.headers.get("x-real-ip") ||
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    null
+  );
+}
+
+/** Reads a JSON body of at most MAX_BODY_BYTES. Returns "too-large" for a
+ *  bigger one and null for anything that isn't JSON. */
+async function readJsonBody(request: Request): Promise<unknown> {
+  const declared = Number(request.headers.get("content-length"));
+  if (Number.isFinite(declared) && declared > MAX_BODY_BYTES) return "too-large";
+  const text = await request.text().catch(() => "");
+  if (new TextEncoder().encode(text).length > MAX_BODY_BYTES) return "too-large";
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -50,7 +77,10 @@ export async function handleFormPost<T>(
     );
   }
 
-  const body = await request.json().catch(() => null);
+  const body = await readJsonBody(request);
+  if (body === "too-large") {
+    return json({ ok: false, error: "That message is too long to send. Please shorten it and try again." }, 413);
+  }
   const parsed = parse(body);
   if (!parsed.ok) {
     return json({ ok: false, error: "Please check this field and try again.", field: parsed.field }, 400);
@@ -66,6 +96,9 @@ export async function handleFormPost<T>(
       case "unavailable":
         await reportError("turnstile-unavailable", { form, ...turnstile.detail });
         return json({ ok: false, error: "We couldn't run the security check just now. Please try again in a minute." }, 503);
+      case "mismatch":
+        await reportError("turnstile-mismatch", { form, ...turnstile.detail });
+        return json({ ok: false, error: "Verification failed. Please try again." }, 403);
       default:
         await reportError("turnstile-rejected", { form, reason: turnstile.reason, ...turnstile.detail });
         return json({ ok: false, error: "Verification failed. Please try again." }, 403);

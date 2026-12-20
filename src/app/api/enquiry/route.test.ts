@@ -69,6 +69,7 @@ describe("POST /api/enquiry", () => {
         replyTo: "alex@example.com",
         subject: "Automation enquiry: Invoice Processing, Harbour Physio (Alex)",
       }),
+      { idempotencyKey: expect.stringMatching(/^enquiry-/) },
     );
   });
 

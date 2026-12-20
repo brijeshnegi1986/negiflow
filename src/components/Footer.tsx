@@ -4,7 +4,8 @@ import { Container } from "./ui/Container";
 import { Logomark } from "./ui/Logomark";
 import { Button } from "./ui/Button";
 import { CookiePreferencesTrigger } from "./cookie-consent/CookiePreferencesTrigger";
-import { APP_LOGIN_URL, BOOKING_URL, CONTACT_EMAIL, SOCIAL_LINKS } from "@/lib/site";
+import { APP_LOGIN_URL, AUTHOR, BOOKING_URL, CONTACT_EMAIL, SOCIAL_LINKS } from "@/lib/site";
+import { ABOUT_PATH, GUIDES_PATH, PRIVACY_PATH, SOCIAL_POST_PATH, TERMS_PATH } from "@/lib/routes";
 import {
   CATEGORIES,
   CUSTOM_AGENTS_PATH,
@@ -16,10 +17,10 @@ import {
 } from "@/lib/catalogue";
 
 const COMPANY = [
-  { label: "Automated Social Post", href: "/automated-social-posts" },
+  { label: "Automated Social Post", href: SOCIAL_POST_PATH },
   { label: "How it works", href: "/#how-it-works" },
-  { label: "About", href: "/about" },
-  { label: "Guides", href: "/guides" },
+  { label: "About", href: ABOUT_PATH },
+  { label: "Guides", href: GUIDES_PATH },
   { label: "Contact", href: "/#discovery" },
 ];
 
@@ -27,8 +28,8 @@ const linkClass = "rounded text-sm text-ink-2 transition-colors hover:text-ink";
 const allLinkClass = "rounded text-sm font-medium text-ink transition-colors hover:text-action-ink";
 
 const LEGAL = [
-  { label: "Privacy", href: "/privacy" },
-  { label: "Terms", href: "/terms" },
+  { label: "Privacy", href: PRIVACY_PATH },
+  { label: "Terms", href: TERMS_PATH },
 ];
 
 export function Footer() {
@@ -131,12 +132,12 @@ export function Footer() {
               ))}
               <li>
                 <a
-                  href="https://jeshnegi.com"
+                  href={AUTHOR.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="rounded text-sm text-ink-2 transition-colors hover:text-ink"
                 >
-                  jeshnegi.com
+                  {AUTHOR.domain}
                 </a>
               </li>
             </ul>

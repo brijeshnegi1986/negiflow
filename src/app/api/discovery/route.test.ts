@@ -28,7 +28,7 @@ const valid = {
 
 function post(body: unknown) {
   return POST(
-    new Request("http://localhost/api/contact", {
+    new Request("http://localhost/api/discovery", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
@@ -50,7 +50,7 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-describe("POST /api/contact", () => {
+describe("POST /api/discovery", () => {
   it("rejects invalid payloads before verifying Turnstile", async () => {
     const res = await post({ ...valid, email: "nope" });
     expect(res.status).toBe(400);
@@ -104,5 +104,48 @@ describe("POST /api/contact", () => {
     for (let i = 0; i < 6; i++) statuses.push((await post({ ...valid, email: "nope" })).status);
     expect(statuses.slice(0, 5).every((s) => s === 400)).toBe(true);
     expect(statuses[5]).toBe(429);
+  });
+
+  it("refuses an oversized body before parsing it", async () => {
+    const res = await post({ ...valid, additional: "x".repeat(40 * 1024) });
+    expect(res.status).toBe(413);
+    expect(verify).not.toHaveBeenCalled();
+  });
+
+  it("treats a solved challenge for the wrong hostname as a failed check", async () => {
+    verify.mockResolvedValue({ ok: false, reason: "mismatch", detail: { hostname: "example.com" } });
+    expect((await post(valid)).status).toBe(403);
+    expect(send).not.toHaveBeenCalled();
+  });
+
+  it("retries a temporary email failure with the same idempotency key", async () => {
+    vi.useFakeTimers();
+    try {
+      send
+        .mockResolvedValueOnce({ error: { name: "internal_server_error", message: "down", statusCode: 500 } })
+        .mockRejectedValueOnce(new Error("socket hang up"))
+        .mockResolvedValueOnce({ error: null });
+      const pending = post(valid);
+      await vi.runAllTimersAsync();
+      expect((await pending).status).toBe(200);
+      expect(send).toHaveBeenCalledTimes(3);
+      const keys = send.mock.calls.map((call) => call[1].idempotencyKey);
+      expect(new Set(keys).size).toBe(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("doesn't retry an email the provider rejected outright", async () => {
+    send.mockResolvedValue({ error: { name: "validation_error", message: "bad from", statusCode: 422 } });
+    expect((await post(valid)).status).toBe(502);
+    expect(send).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("POST /api/contact (old address)", () => {
+  it("is handled by the discovery route", async () => {
+    const { POST: legacyPost } = await import("../contact/route");
+    expect(legacyPost).toBe(POST);
   });
 });

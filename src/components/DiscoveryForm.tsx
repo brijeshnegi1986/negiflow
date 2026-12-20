@@ -4,10 +4,10 @@ import { useState, type FormEvent } from "react";
 import { Field, inputClasses } from "./ui/form-fields";
 import { FormFooter, FormSuccess, FormSuccessBody, FormSuccessTitle, formCardClasses } from "./forms/FormParts";
 import { useFormSubmit } from "./forms/useFormSubmit";
-import { FREQUENCY_OPTIONS, TEAM_SIZE_OPTIONS, DISCOVERY_FIELDS } from "@/lib/discovery";
+import { FREQUENCY_OPTIONS, TEAM_SIZE_OPTIONS, DISCOVERY_FIELDS, type DiscoveryFieldName } from "@/lib/discovery";
 import { cn } from "@/lib/utils";
 
-const MAX_LENGTH = Object.fromEntries(DISCOVERY_FIELDS.map((f) => [f.name, f.maxLength]));
+const MAX_LENGTH = Object.fromEntries(DISCOVERY_FIELDS.map((f) => [f.name, f.maxLength])) as Record<DiscoveryFieldName, number>;
 
 function Select({ id, options, placeholder, value, onChange, required, aria }: {
   id: string;
@@ -44,7 +44,7 @@ function Select({ id, options, placeholder, value, onChange, required, aria }: {
 export function DiscoveryForm({ interestOptions }: { interestOptions: string[] }) {
   const [interest, setInterest] = useState("");
   const { status, submitting, error, submit, turnstileToken, setTurnstileToken, turnstileRef, fieldProps, fieldError } =
-    useFormSubmit("/api/contact");
+    useFormSubmit("/api/discovery");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

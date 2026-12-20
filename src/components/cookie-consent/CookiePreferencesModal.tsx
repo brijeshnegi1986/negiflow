@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useCookieConsent } from "./CookieConsentProvider";
 import { Close } from "../ui/icons";
 import { cn } from "@/lib/utils";
+import { lockScroll } from "@/lib/scrollLock";
 
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -73,7 +74,7 @@ export function CookiePreferencesModal() {
     if (!preferencesOpen) return;
 
     previouslyFocused.current = document.activeElement as HTMLElement | null;
-    document.documentElement.style.overflow = "hidden";
+    const releaseScroll = lockScroll();
     panelRef.current?.focus();
 
     function handleKeyDown(event: KeyboardEvent) {
@@ -105,7 +106,7 @@ export function CookiePreferencesModal() {
     document.addEventListener("keydown", handleKeyDown);
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
-      document.documentElement.style.overflow = "";
+      releaseScroll();
       previouslyFocused.current?.focus();
     };
   }, [preferencesOpen, closePreferences]);

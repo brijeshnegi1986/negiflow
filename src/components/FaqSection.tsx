@@ -7,10 +7,12 @@ import { CONTACT_EMAIL } from "@/lib/site";
 export function FaqSection({
   items = FAQS,
   title = "Common questions.",
+  eyebrow = "FAQ",
 }: {
   /** Pass the same array to the page's FAQPage structured data. */
   items?: { q: string; a: string }[];
   title?: string;
+  eyebrow?: string;
 } = {}) {
   return (
     <section id="faq" aria-labelledby="faq-title" className="scroll-mt-24 border-t border-line py-20 lg:py-28">
@@ -18,7 +20,7 @@ export function FaqSection({
         <div className="lg:col-span-4">
           <SectionHeading
             id="faq-title"
-            eyebrow="FAQ"
+            eyebrow={eyebrow}
             title={title}
             intro={
               <p className="text-base">

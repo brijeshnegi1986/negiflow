@@ -1,19 +1,13 @@
+import "server-only";
+import { TURNSTILE_TEST_KEY } from "./env-requirements";
+
+export { REQUIRED_ENV, TURNSTILE_TEST_KEY, turnstileTestKeysIn } from "./env-requirements";
+
 // Server-only environment. Every variable the server reads is listed here,
 // and documented in .env.example. Values are read when called, not at module
 // load, so `next build` never needs secrets and tests can stub env per case.
 // Never import this from a client component: browser-safe settings live in
 // lib/public-config.ts.
-
-/** Variables the lead-capture forms can't work without. Checked by
- *  next.config.ts so a production deploy fails loudly instead of silently
- *  dropping every enquiry. */
-export const REQUIRED_ENV = [
-  "RESEND_API_KEY",
-  "CONTACT_EMAIL_FROM",
-  "CONTACT_EMAIL_TO",
-  "TURNSTILE_SECRET_KEY",
-  "NEXT_PUBLIC_TURNSTILE_SITE_KEY",
-] as const;
 
 const isProduction = () => process.env.NODE_ENV === "production";
 
@@ -48,11 +42,12 @@ export function turnstileHostnames(): Set<string> {
  *  "example.com" with no action, so the action and hostname checks are
  *  skipped for them, and only outside production. */
 export function isTurnstileTestSecret(secret: string) {
-  return !isProduction() && /^[123]x0{20,}[A-Z]{2}$/.test(secret);
+  return !isProduction() && TURNSTILE_TEST_KEY.test(secret);
 }
 
-/** Optional Slack- or Discord-compatible incoming webhook that receives an
- *  alert whenever a lead can't be delivered. */
+/** Slack- or Discord-compatible incoming webhook that receives an alert
+ *  whenever a lead can't be delivered. Required for Vercel production
+ *  builds (see REQUIRED_ENV); optional everywhere else. */
 export function alertWebhookUrl() {
   return process.env.ALERT_WEBHOOK_URL || undefined;
 }

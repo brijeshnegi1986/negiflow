@@ -3,7 +3,7 @@ import { GUIDES } from "@/lib/guides";
 import { PRODUCT_FAQS } from "@/lib/productFaq";
 import { CATEGORIES, INDUSTRIES, STATUS_META, industryPath, productPath, productsInCategory } from "@/lib/catalogue";
 import { CONTACT_EMAIL, CUSTOM_PRICING, SITE_NAME, SITE_URL } from "@/lib/site";
-import { CONSOLE_PRICING_URL } from "@/lib/routes";
+import { CONSOLE_PRICING_URL, SOCIAL_POST_PATH } from "@/lib/routes";
 
 // /llms.txt (llmstxt.org): a plain-Markdown summary of the site for AI
 // search and answer engines, so they can describe and cite NegiFlow
@@ -39,7 +39,7 @@ NegiFlow does the technical work (workflow analysis, design, integrations, testi
 
 NegiFlow also builds its own products, which a business runs itself rather than having built for them.
 
-- [NegiFlow Automated Social Post](${SITE_URL}/automated-social-posts): writes social posts in a business's own voice, one version for every channel connected, and publishes them only once the customer has approved them. Supports the customer's own LinkedIn profile, Facebook Pages and Instagram professional accounts, with further channels including Threads and Pinterest available. Nothing publishes without approval, AI drafts are labelled as such in the app, claims the brand details don't support are flagged before approval, and neither NegiFlow nor its AI providers train models on customer content. Free plan with no credit card. Prices in Australian dollars, no GST. Current plans: ${CONSOLE_PRICING_URL}
+- [NegiFlow Automated Social Post](${SITE_URL}${SOCIAL_POST_PATH}): writes social posts in a business's own voice, one version for every channel connected, and publishes them only once the customer has approved them. Supports the customer's own LinkedIn profile, Facebook Pages and Instagram professional accounts. Threads and Pinterest are built but switched off by default, and can be switched on for an individual account. Nothing publishes without approval, AI drafts are labelled as such in the app, claims the brand details don't support are flagged before approval, and neither NegiFlow nor its AI providers train models on customer content. Free plan with no credit card. Prices in Australian dollars, no GST. Current plans: ${CONSOLE_PRICING_URL}
 
 ## Solutions
 
@@ -71,7 +71,7 @@ ${productFaqs}
 - [All solutions](${SITE_URL}/solutions): every solution, by kind of work, with its status
 - [Industries](${SITE_URL}/industries): solutions explained for trades, clinics, real estate, ecommerce and agencies
 - [Custom AI agents](${SITE_URL}/custom-ai-agents): custom AI agents and workflows designed and built for a business
-- [Automated Social Post](${SITE_URL}/automated-social-posts): the product in full
+- [Automated Social Post](${SITE_URL}${SOCIAL_POST_PATH}): the product in full
 - [About](${SITE_URL}/about): who runs NegiFlow and how we work
 ${guides}
 - [Privacy policy](${SITE_URL}/privacy)

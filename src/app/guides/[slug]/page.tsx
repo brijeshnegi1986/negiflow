@@ -10,7 +10,9 @@ import { Check } from "@/components/ui/icons";
 import { getIndustry, industryPath, productBySlug } from "@/lib/catalogue";
 import { GUIDES, getGuide } from "@/lib/guides";
 import { breadcrumbList, pageMetadata } from "@/lib/seo";
-import { SITE_URL } from "@/lib/site";
+import { AUTHOR, SITE_URL } from "@/lib/site";
+import { GUIDES_PATH, guidePath } from "@/lib/routes";
+import { TextLink } from "@/components/ui/content";
 
 export const dynamicParams = false;
 
@@ -23,7 +25,7 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const guide = getGuide((await params).slug);
   if (!guide) return {};
-  return pageMetadata(`/guides/${guide.slug}`, guide.metaTitle, guide.metaDescription);
+  return pageMetadata(guidePath(guide.slug), guide.metaTitle, guide.metaDescription);
 }
 
 const DATE = new Intl.DateTimeFormat("en-AU", { day: "numeric", month: "long", year: "numeric" });
@@ -31,7 +33,7 @@ const DATE = new Intl.DateTimeFormat("en-AU", { day: "numeric", month: "long", y
 export default async function GuidePage({ params }: Props) {
   const guide = getGuide((await params).slug);
   if (!guide) notFound();
-  const path = `/guides/${guide.slug}`;
+  const path = guidePath(guide.slug);
   const related = guide.related.map((s) => productBySlug(s)).filter((p) => p !== undefined);
   const industry = guide.industry ? getIndustry(guide.industry) : undefined;
 
@@ -39,7 +41,7 @@ export default async function GuidePage({ params }: Props) {
     "@context": "https://schema.org",
     "@graph": [
       breadcrumbList([
-        ["Guides", "/guides"],
+        ["Guides", GUIDES_PATH],
         [guide.title, path],
       ]),
       {
@@ -48,7 +50,7 @@ export default async function GuidePage({ params }: Props) {
         description: guide.metaDescription,
         datePublished: guide.published,
         url: `${SITE_URL}${path}`,
-        author: { "@type": "Person", name: "Jesh Negi", url: "https://jeshnegi.com" },
+        author: { "@type": "Person", name: AUTHOR.name, url: AUTHOR.url },
         publisher: { "@id": `${SITE_URL}/#organization` },
       },
     ],
@@ -63,7 +65,7 @@ export default async function GuidePage({ params }: Props) {
                 <ol className="flex flex-wrap items-center gap-2 text-sm text-ink-3">
                   <li><Link href="/" className="rounded hover:text-ink">Home</Link></li>
                   <li aria-hidden="true">/</li>
-                  <li><Link href="/guides" className="rounded hover:text-ink">Guides</Link></li>
+                  <li><Link href={GUIDES_PATH} className="rounded hover:text-ink">Guides</Link></li>
                 </ol>
               </nav>
               <h1
@@ -107,12 +109,7 @@ export default async function GuidePage({ params }: Props) {
                 {industry && (
                   <p className="mt-12 border-t border-line pt-6 text-ink-2">
                     More for {industry.name.toLowerCase()}:{" "}
-                    <Link
-                      href={industryPath(industry)}
-                      className="text-ink underline decoration-action underline-offset-4"
-                    >
-                      see the solutions
-                    </Link>
+                    <TextLink href={industryPath(industry)}>see the solutions</TextLink>
                     .
                   </p>
                 )}

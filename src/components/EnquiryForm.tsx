@@ -4,10 +4,10 @@ import { useState, type FormEvent } from "react";
 import { Field, inputClasses } from "./ui/form-fields";
 import { FormFooter, FormSuccess, FormSuccessBody, FormSuccessTitle, formCardClasses } from "./forms/FormParts";
 import { useFormSubmit } from "./forms/useFormSubmit";
-import { ENQUIRY_FIELDS, type EnquiryIntent } from "@/lib/enquiry";
+import { ENQUIRY_FIELDS, type EnquiryFieldName, type EnquiryIntent } from "@/lib/enquiry";
 import { cn } from "@/lib/utils";
 
-const MAX_LENGTH = Object.fromEntries(ENQUIRY_FIELDS.map((f) => [f.name, f.maxLength]));
+const MAX_LENGTH = Object.fromEntries(ENQUIRY_FIELDS.map((f) => [f.name, f.maxLength])) as Record<EnquiryFieldName, number>;
 
 /** Control ids are prefixed so the form can sit on a page with other forms. */
 function fieldId(name: string) {

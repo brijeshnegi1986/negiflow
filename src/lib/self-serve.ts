@@ -1,4 +1,6 @@
-import { CONSOLE_DOCS_URL, CONSOLE_LOGIN_URL } from "./routes";
+import { CONSOLE_DOCS_URL, CONSOLE_LOGIN_URL, SOCIAL_POST_SLUG, selfServePath } from "./routes";
+
+export { selfServePath };
 
 /* Self-serve products: software a visitor signs up for and uses themselves,
  * on the NegiFlow console. Each has its own top-level page (`/<slug>`), a
@@ -38,13 +40,13 @@ function signUpUrl(slug: string) {
 
 export const SELF_SERVE_PRODUCTS: SelfServeProduct[] = [
   {
-    slug: "automated-social-posts",
+    slug: SOCIAL_POST_SLUG,
     name: "Automated Social Post",
     fullName: "NegiFlow Automated Social Post",
     status: "available",
     tagline:
       "Write, approve and schedule social posts in your business's own voice.",
-    signUpUrl: signUpUrl("automated-social-posts"),
+    signUpUrl: signUpUrl(SOCIAL_POST_SLUG),
     docsUrl: CONSOLE_DOCS_URL,
   },
 ];
@@ -63,4 +65,4 @@ function required(slug: string): SelfServeProduct {
 }
 
 /** Automated Social Post, checked once here instead of `!` at every use. */
-export const SOCIAL_POST_PRODUCT = required("automated-social-posts");
+export const SOCIAL_POST_PRODUCT = required(SOCIAL_POST_SLUG);

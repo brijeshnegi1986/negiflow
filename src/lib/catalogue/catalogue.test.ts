@@ -1,13 +1,17 @@
 import { describe, expect, it } from "vitest";
+import { GUIDES } from "@/lib/guides";
 import {
   CATEGORIES,
   CUSTOM_AGENTS_PATH,
+  ENQUIRY_PRODUCTS,
   INDUSTRIES,
   INTEGRATIONS,
   LEGACY_SERVICE_REDIRECTS,
   PAGED_PRODUCTS,
   PRODUCTS,
   categoryPath,
+  getIndustry,
+  isEnquiryProduct,
   productBySlug,
   productPath,
   productsInCategory,
@@ -79,6 +83,23 @@ describe("solutions catalogue", () => {
     ]);
     for (const [slug, destination] of Object.entries(LEGACY_SERVICE_REDIRECTS)) {
       expect(live.has(destination), slug).toBe(true);
+    }
+  });
+});
+
+describe("enquiry products", () => {
+  it("offers every product a visitor can't sign up for, and nothing else", () => {
+    expect(ENQUIRY_PRODUCTS.length).toBeGreaterThan(0);
+    for (const p of PRODUCTS) expect(isEnquiryProduct(p.name), p.name).toBe(p.status !== "available");
+  });
+});
+
+describe("guides", () => {
+  // A renamed or removed solution would otherwise vanish from a guide quietly.
+  it("only point at solutions and industries that exist", () => {
+    for (const guide of GUIDES) {
+      for (const slug of guide.related) expect(productBySlug(slug), `${guide.slug} → ${slug}`).toBeDefined();
+      if (guide.industry) expect(getIndustry(guide.industry), `${guide.slug} → ${guide.industry}`).toBeDefined();
     }
   });
 });

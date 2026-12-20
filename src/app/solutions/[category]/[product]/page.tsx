@@ -12,6 +12,7 @@ import { NodeIcon } from "@/components/ui/workflow-icons";
 import { Check } from "@/components/ui/icons";
 import {
   SOLUTIONS_PATH,
+  ENQUIRY_PRODUCTS,
   PAGED_PRODUCTS,
   PRODUCTS,
   STATUS_META,
@@ -41,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 /** Every product a visitor can enquire about or register interest in. */
-const ENQUIRY_OPTIONS = PRODUCTS.filter((p) => p.status !== "available").map((p) => p.name);
+const ENQUIRY_OPTIONS = ENQUIRY_PRODUCTS.map((p) => p.name);
 
 export default async function ProductPage({ params }: Props) {
   const { category: categoryId, product: slug } = await params;

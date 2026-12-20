@@ -1,3 +1,4 @@
+import "server-only";
 import { isTurnstileTestSecret, turnstileHostnames, turnstileSecret } from "./env";
 import { TURNSTILE_ACTION } from "./public-config";
 
@@ -10,7 +11,11 @@ export type TurnstileFailure =
   | "missing-token"
   | "invalid"
   /** Cloudflare couldn't be reached or answered with an error. */
-  | "unavailable";
+  | "unavailable"
+  /** A genuinely solved challenge, but for another action or hostname.
+   *  Usually our misconfiguration (test keys in production, a new domain
+   *  missing from TURNSTILE_HOSTNAMES), so it's alerted on. */
+  | "mismatch";
 
 export type TurnstileResult =
   | { ok: true }
@@ -71,7 +76,7 @@ export async function verifyTurnstileToken(
   }
   if (isTurnstileTestSecret(secret)) return { ok: true };
   if (data.action !== TURNSTILE_ACTION || typeof data.hostname !== "string" || !turnstileHostnames().has(data.hostname)) {
-    return { ok: false, reason: "invalid", detail: { action: data.action, hostname: data.hostname } };
+    return { ok: false, reason: "mismatch", detail: { action: data.action, hostname: data.hostname } };
   }
   return { ok: true };
 }

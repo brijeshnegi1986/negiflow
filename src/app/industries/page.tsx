@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { TextLink } from "@/components/ui/content";
 import { PageShell } from "@/components/PageShell";
 import { DiscoverySection } from "@/components/DiscoverySection";
 import { CustomAutomationBand } from "@/components/CustomAutomationBand";
@@ -60,9 +60,7 @@ export default function IndustriesPage() {
             <IndustryGrid industries={INDUSTRIES} />
             <p className="mt-10 text-pretty text-ink-2">
               Don&rsquo;t see yours?{" "}
-              <Link href={SOLUTIONS_PATH} className="text-ink underline decoration-action underline-offset-4">
-                Browse all solutions
-              </Link>
+              <TextLink href={SOLUTIONS_PATH}>Browse all solutions</TextLink>
               .
             </p>
           </Container>

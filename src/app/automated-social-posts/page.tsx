@@ -6,90 +6,35 @@ import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { breadcrumbList, pageMetadata, faqPage } from "@/lib/seo";
 import { SOCIAL_POST_PRODUCT } from "@/lib/self-serve";
-import { CONSOLE_PRICING_URL } from "@/lib/routes";
+import { CONSOLE_PRICING_URL, SOCIAL_POST_PATH } from "@/lib/routes";
 import { SignUpButton } from "@/components/SignUpButton";
 import { PRODUCT_FAQS } from "@/lib/productFaq";
+import { FaqSection } from "@/components/FaqSection";
+import { CONTROL, INCLUDED, NOT_YET, STEPS } from "@/lib/content/social-posts";
 import { SITE_URL } from "@/lib/site";
 
 const product = SOCIAL_POST_PRODUCT;
 
 export const metadata: Metadata = pageMetadata(
-  "/automated-social-posts",
+  SOCIAL_POST_PATH,
   "Automated Social Post: AI social posts for small businesses",
   "NegiFlow writes your social posts in your business's own voice, one version for every channel you connect. Nothing goes out until you approve it. Free plan, no card needed.",
 );
 
-const STEPS = [
-  {
-    n: "1",
-    title: "Tell it about your business",
-    body: "Who's speaking, who you want to reach, and what you post about. It reads that every time it writes, so the posts come back sounding like you.",
-  },
-  {
-    n: "2",
-    title: "Give it an idea",
-    body: "Type a line, or pick one of the suggestions from your topics. You get a post for each channel, written to suit it.",
-  },
-  {
-    n: "3",
-    title: "Approve and schedule",
-    body: "Edit anything you want to change, approve it, then post now or drop it on the calendar for later.",
-  },
-];
-
-const CONTROL = [
-  {
-    title: "Nothing goes out until you approve it",
-    body: "Every post sits and waits for you to read it. Approving is the only thing that sends it anywhere.",
-  },
-  {
-    title: "Claims get checked against your brand",
-    body: "If an AI-written draft says something your brand details don't support, it's flagged before you can approve it.",
-  },
-  {
-    title: "Drafts tell you they were written by AI",
-    body: "Inside the app, an AI draft carries a line asking you to check it first, because it can get things wrong.",
-  },
-  {
-    title: "Your content isn't training data",
-    body: "Neither NegiFlow nor the AI providers behind it train models on what you write here.",
-  },
-];
-
-const INCLUDED = [
-  { title: "Your brand's voice", body: "Person or business, what you do, who you're talking to, and the topics you post about." },
-  { title: "A version per channel", body: "One idea becomes a post written for each channel, not the same text pasted three times." },
-  { title: "Tone and length", body: "Pick how it sounds and how long it runs before it writes." },
-  { title: "Write it yourself", body: "Use the AI, or type the post and keep the scheduling." },
-  { title: "Images, cropped per channel", body: "Add an image while you're reviewing, and crop it to the size each channel wants." },
-  { title: "A calendar", body: "Drag a post onto a time, move it later, and see the week in your own time zone." },
-  { title: "More than one brand", body: "Run separate brands with their own voice and channels, on the paid plans." },
-  { title: "Your own AI key", body: "Bring your own provider key on the paid plans if you'd rather use it." },
-];
-
-const NOT_YET = [
-  "LinkedIn Company Pages. Your own personal profile only for now.",
-  "Personal Facebook profiles. Facebook Pages only.",
-  "Images on LinkedIn. LinkedIn posts go out as text.",
-  "Team members. One login per account at the moment.",
-];
-
-const FAQS = PRODUCT_FAQS;
-
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
-    breadcrumbList([["Automated Social Post", "/automated-social-posts"]]),
+    breadcrumbList([["Automated Social Post", SOCIAL_POST_PATH]]),
     {
       "@type": "SoftwareApplication",
       name: product.fullName,
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web",
-      url: `${SITE_URL}/automated-social-posts`,
+      url: `${SITE_URL}${SOCIAL_POST_PATH}`,
       description: product.tagline,
       publisher: { "@type": "Organization", name: "NegiFlow", url: SITE_URL },
     },
-    faqPage(FAQS),
+    faqPage(PRODUCT_FAQS),
   ],
 };
 
@@ -292,28 +237,7 @@ export default function AutomatedSocialPostsPage() {
           </Container>
         </section>
 
-        {/* FAQ */}
-        <section aria-labelledby="faq-title" className="border-t border-line py-20 lg:py-28">
-          <Container>
-            <SectionHeading id="faq-title" eyebrow="Questions" title="Before you start." />
-            <div className="mt-12 max-w-3xl">
-              {FAQS.map((faq) => (
-                <details key={faq.q} className="group border-b border-line py-5">
-                  <summary className="flex cursor-pointer items-center justify-between gap-6 text-lg font-semibold text-ink">
-                    {faq.q}
-                    <span
-                      aria-hidden="true"
-                      className="shrink-0 text-ink-3 transition-transform duration-200 group-open:rotate-45"
-                    >
-                      +
-                    </span>
-                  </summary>
-                  <p className="mt-3 max-w-2xl text-pretty leading-relaxed text-ink-2">{faq.a}</p>
-                </details>
-              ))}
-            </div>
-          </Container>
-        </section>
+        <FaqSection items={PRODUCT_FAQS} eyebrow="Questions" title="Before you start." />
 
         {/* Final call to action */}
         <section aria-labelledby="cta-title" className="border-t border-line py-20 lg:py-28">

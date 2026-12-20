@@ -1,12 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play, RotateCcw } from "@/components/ui/icons";
 import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
-
-type Status = "waiting" | "playing" | "paused" | "ended";
-
-const PLAYS = 2;
+import { DEFAULT_PLAYS as PLAYS, VISIBLE_THRESHOLD, playbackControl, replayFrom, type PlaybackStatus } from "./playback";
 
 /**
  * Drives an explainer animation through its phases under the motion rules
@@ -19,21 +15,21 @@ export function useDemoTimeline(durations: number[]) {
   const still = usePrefersReducedMotion();
   const ref = useRef<HTMLElement>(null);
   const [phase, setPhase] = useState(0);
-  const [status, setStatus] = useState<Status>("waiting");
+  const [status, setStatus] = useState<PlaybackStatus>("waiting");
   const [visible, setVisible] = useState(false);
   const plays = useRef(0);
   const final = durations.length - 1;
 
   // Until someone uses the control: reduced motion shows the finished state
   // and everyone else gets autoplay, which only runs while on screen.
-  const effective: Status = status === "waiting" ? (still ? "ended" : "playing") : status;
+  const effective: PlaybackStatus = status === "waiting" ? (still ? "ended" : "playing") : status;
   const shown = status === "waiting" && still ? final : phase;
   const running = effective === "playing" && visible;
 
   useEffect(() => {
     const el = ref.current;
     if (!el || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.4 });
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: VISIBLE_THRESHOLD });
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
@@ -55,18 +51,13 @@ export function useDemoTimeline(durations: number[]) {
   function onControl() {
     if (effective === "playing") return setStatus("paused");
     if (effective === "ended") {
-      plays.current = PLAYS - 1;
+      plays.current = replayFrom(PLAYS);
       setPhase(0);
     }
     setStatus("playing");
   }
 
-  const control =
-    effective === "playing"
-      ? { label: "Pause animation", Icon: Pause }
-      : effective === "ended"
-        ? { label: "Replay animation", Icon: RotateCcw }
-        : { label: "Play animation", Icon: Play };
+  const control = playbackControl(effective, "animation");
 
   return { ref, phase: shown, done: shown === final, control: { ...control, onClick: onControl } };
 }

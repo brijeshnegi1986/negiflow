@@ -58,7 +58,7 @@ describe("verifyTurnstileToken", () => {
     });
   });
 
-  it("rejects a successful token for another action or hostname", async () => {
+  it("rejects a successful token for another action or hostname as a mismatch", async () => {
     vi.stubEnv("TURNSTILE_SECRET_KEY", "secret");
     vi.stubGlobal(
       "fetch",
@@ -74,7 +74,7 @@ describe("verifyTurnstileToken", () => {
 
     expect(await verifyTurnstileToken("token")).toMatchObject({
       ok: false,
-      reason: "invalid",
+      reason: "mismatch",
     });
   });
 
@@ -111,14 +111,14 @@ describe("verifyTurnstileToken", () => {
     vi.stubEnv("TURNSTILE_SECRET_KEY", "secret");
     mockSiteverify(true);
     vi.stubEnv("NODE_ENV", "production");
-    expect(await verifyTurnstileToken("token")).toMatchObject({ ok: false, reason: "invalid" });
+    expect(await verifyTurnstileToken("token")).toMatchObject({ ok: false, reason: "mismatch" });
   });
 
   it("honours TURNSTILE_HOSTNAMES", async () => {
     vi.stubEnv("TURNSTILE_SECRET_KEY", "secret");
     vi.stubEnv("TURNSTILE_HOSTNAMES", "preview.negiflow.com");
     mockSiteverify(true);
-    expect(await verifyTurnstileToken("token")).toMatchObject({ ok: false, reason: "invalid" });
+    expect(await verifyTurnstileToken("token")).toMatchObject({ ok: false, reason: "mismatch" });
   });
 
   it("accepts Cloudflare's test secret locally, whatever hostname it reports", async () => {

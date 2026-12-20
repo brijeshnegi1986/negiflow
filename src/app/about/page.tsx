@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { PageShell } from "@/components/PageShell";
 import { DiscoverySection } from "@/components/DiscoverySection";
 import { Container } from "@/components/ui/Container";
@@ -8,10 +7,12 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Check } from "@/components/ui/icons";
 import { SOLUTIONS_PATH } from "@/lib/catalogue";
 import { breadcrumbList, pageMetadata } from "@/lib/seo";
-import { BOOKING_URL, CUSTOM_PRICING, SITE_URL } from "@/lib/site";
+import { AUTHOR, BOOKING_URL, CUSTOM_PRICING, SITE_URL } from "@/lib/site";
+import { ABOUT_PATH, SOCIAL_POST_PATH } from "@/lib/routes";
+import { TextLink } from "@/components/ui/content";
 
 export const metadata: Metadata = pageMetadata(
-  "/about",
+  ABOUT_PATH,
   "About NegiFlow",
   "NegiFlow is a small Australian business that builds practical automations for small businesses, founded by UX designer Jesh Negi.",
 );
@@ -38,7 +39,7 @@ const PRINCIPLES = [
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
-    breadcrumbList([["About", "/about"]]),
+    breadcrumbList([["About", ABOUT_PATH]]),
     {
       "@type": "AboutPage",
       url: `${SITE_URL}/about`,
@@ -46,10 +47,10 @@ const structuredData = {
     },
     {
       "@type": "Person",
-      name: "Jesh Negi",
+      name: AUTHOR.name,
       jobTitle: "Founder",
       worksFor: { "@id": `${SITE_URL}/#organization` },
-      url: "https://jeshnegi.com",
+      url: AUTHOR.url,
     },
   ],
 };
@@ -106,23 +107,18 @@ export default function AboutPage() {
               </p>
               <p>
                 Alongside the custom work, NegiFlow builds its own products.{" "}
-                <Link
-                  href="/automated-social-posts"
-                  className="text-ink underline decoration-action underline-offset-4 transition-colors hover:decoration-action-hover"
-                >
-                  Automated Social Post
-                </Link>{" "}
+                <TextLink href={SOCIAL_POST_PATH}>Automated Social Post</TextLink>{" "}
                 is the first.
               </p>
               <p className="text-base text-ink-3">
                 More about my design work at{" "}
                 <a
-                  href="https://jeshnegi.com"
+                  href={AUTHOR.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-ink underline underline-offset-4"
                 >
-                  jeshnegi.com
+                  {AUTHOR.domain}
                 </a>
                 .
               </p>

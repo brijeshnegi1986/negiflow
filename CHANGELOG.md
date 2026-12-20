@@ -2,6 +2,37 @@
 
 Versions follow the deploy that ships them. Tag each production release (`git tag v1.0.0`) so a deploy maps to a version.
 
+## Unreleased
+
+From the 2026-12-20 code assessment.
+
+### Reliability
+- A Vercel production build now fails if either Turnstile variable holds a Cloudflare test key, or if `ALERT_WEBHOOK_URL` is missing.
+- A solved Turnstile challenge for the wrong hostname or action raises an alert instead of being logged as an ordinary rejection.
+- Resend failures (network errors, rate limits, server errors) are retried twice with one idempotency key, so a retry can't send a lead twice.
+- `reportError` is covered by tests.
+
+### Security
+- Form endpoints refuse bodies over 32 KB before parsing them, and read the client IP from Vercel's own header first.
+- The Vercel Firewall rate-limit rule lives in `scripts/firewall-rate-limit.sh`.
+- CI actions are pinned to commit SHAs, with Dependabot keeping them and npm packages current.
+- The consent cookie is marked `Secure` over HTTPS.
+- Server-only modules (`env`, `email`, `turnstile`, `monitoring`, `form-route`) import `server-only`.
+
+### Site
+- Branded 404 and error pages.
+- The discovery form posts to `/api/discovery`; `/api/contact` still works.
+- Form error colours come from NDS and pass AA contrast in both themes.
+- Scroll locking is shared, so closing the mobile menu no longer unlocks scrolling under the cookie dialog.
+- A malformed `#hash` link no longer throws.
+
+### Code
+- The catalogue entry for Automated Social Post is built from the self-serve registry; route paths, guide paths, the author link and legal page dates each have one source.
+- The enquiry form and endpoint share one list of products.
+- New tests check that every guide points at a real solution or industry and that every listed self-serve product has a page.
+- `FaqSection`, `TextLink`, `CheckItem` and `MediaFrame` replace repeated markup; video and animation playback share one helper; homepage and product page copy moved to `lib/content`.
+- `@types/node` matches Node 22.
+
 ## 1.0.0 — 2026-12-18
 
 Production-readiness pass, from the 2026-12-18 code assessment.

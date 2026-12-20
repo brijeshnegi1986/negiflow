@@ -1,3 +1,4 @@
+import "server-only";
 import { Resend } from "resend";
 import { emailEnv } from "./env";
 import { reportError } from "./monitoring";
@@ -29,6 +30,20 @@ function escapeHtml(value: string) {
     .replace(/'/g, "&#39;");
 }
 
+// Resend's own outages and rate limits are usually brief, so a lead gets a
+// few quick retries before the visitor sees an error. Kept short: the
+// visitor is waiting on the response.
+const SEND_ATTEMPTS = 3;
+const RETRY_DELAYS_MS = [300, 1000];
+
+/** Network errors (no status), rate limits and server errors may pass on a
+ *  retry; validation and auth errors won't. */
+function isRetryable(statusCode: number | null) {
+  return statusCode === null || statusCode === 429 || statusCode >= 500;
+}
+
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
 export type FormEmailResult =
   | { ok: true }
   | { ok: false; status: 500 | 502; error: string };
@@ -54,24 +69,36 @@ export async function sendFormEmail(
     return { ok: false, status: 500, error: "Email delivery isn't configured." };
   }
 
-  try {
-    const { error } = await client.emails.send({
-      from,
-      to,
-      replyTo,
-      subject,
-      html: rows
-        .map((r) => `<p><strong>${escapeHtml(r.label)}</strong><br />${escapeHtml(r.value).replace(/\n/g, "<br />")}</p>`)
-        .join("\n"),
-      text: rows.map((r) => `${r.label}:\n${r.value}`).join("\n\n"),
-    });
-    if (error) {
-      await reportError("email-send-failed", { form, provider: "resend", name: error.name, message: error.message });
-      return { ok: false, status: 502, error: "Failed to send message." };
+  const message = {
+    from,
+    to,
+    replyTo,
+    subject,
+    html: rows
+      .map((r) => `<p><strong>${escapeHtml(r.label)}</strong><br />${escapeHtml(r.value).replace(/\n/g, "<br />")}</p>`)
+      .join("\n"),
+    text: rows.map((r) => `${r.label}:\n${r.value}`).join("\n\n"),
+  };
+  // One key for every attempt, so a retry after a timeout that actually got
+  // through can't deliver the same lead twice.
+  const idempotencyKey = `${form ?? "form"}-${crypto.randomUUID()}`;
+
+  let lastFailure: Record<string, unknown> = {};
+  let attempts = 0;
+  while (attempts < SEND_ATTEMPTS) {
+    attempts += 1;
+    try {
+      const { error } = await client.emails.send(message, { idempotencyKey });
+      if (!error) return { ok: true };
+      lastFailure = { name: error.name, message: error.message, statusCode: error.statusCode };
+      if (!isRetryable(error.statusCode)) break;
+    } catch (err) {
+      lastFailure = { error: String(err) };
     }
-  } catch (err) {
-    await reportError("email-send-failed", { form, provider: "resend", error: String(err) });
-    return { ok: false, status: 502, error: "Failed to send message." };
+    if (attempts < SEND_ATTEMPTS) await sleep(RETRY_DELAYS_MS[attempts - 1]);
   }
-  return { ok: true };
+
+  await reportError("email-send-failed", { form, provider: "resend", attempts, ...lastFailure });
+  return { ok: false, status: 502, error: "Failed to send message." };
 }
+

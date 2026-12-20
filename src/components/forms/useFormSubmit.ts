@@ -78,7 +78,7 @@ export function useFormSubmit(endpoint: string, fieldId: (name: string) => strin
     const field = typeof body.field === "string" && document.getElementById(fieldId(body.field)) ? body.field : undefined;
     if (res.status === 400 && field) {
       fail({ message: FIELD_MESSAGES[field] ?? DEFAULT_FIELD_MESSAGE, field });
-    } else if (res.status === 429 && body.error) {
+    } else if ((res.status === 429 || res.status === 413) && body.error) {
       fail({ message: body.error });
     } else if (res.status === 403) {
       fail({ message: MESSAGES.verification });

@@ -1,3 +1,4 @@
+import "server-only";
 import { alertWebhookUrl } from "./env";
 
 // Error reporting for the lead-capture path. Every report is written as one
@@ -12,6 +13,7 @@ export type AlertEvent =
   | "email-send-failed"
   | "turnstile-not-configured"
   | "turnstile-unavailable"
+  | "turnstile-mismatch"
   | "turnstile-rejected";
 
 /** Events worth waking someone for. Turnstile rejections are logged but not
@@ -21,6 +23,7 @@ const NOTIFY: ReadonlySet<AlertEvent> = new Set([
   "email-send-failed",
   "turnstile-not-configured",
   "turnstile-unavailable",
+  "turnstile-mismatch",
 ]);
 
 export async function reportError(event: AlertEvent, details: Record<string, unknown> = {}) {

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { PageShell } from "@/components/PageShell";
 import { ProductVideo } from "@/components/ProductVideo";
 import { AudienceStack, type Audience } from "@/components/AudienceStack";
@@ -15,7 +14,6 @@ import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Rise } from "@/components/ui/Rise";
-import { Check } from "@/components/ui/icons";
 import {
   SOLUTIONS_PATH,
   CATEGORIES,
@@ -27,7 +25,10 @@ import {
   type CategoryId,
 } from "@/lib/catalogue";
 import { FAQS } from "@/lib/faq";
-import { SOCIAL_POST_PRODUCT } from "@/lib/self-serve";
+import { SOCIAL_POST_PRODUCT, selfServePath } from "@/lib/self-serve";
+import { CheckItem, MediaFrame, TextLink } from "@/components/ui/content";
+import { AUDIENCES, PRODUCT_POINTS, STAGES } from "@/lib/content/home";
+import { ABOUT_PATH, SOCIAL_POST_PATH } from "@/lib/routes";
 import { SignUpButton } from "@/components/SignUpButton";
 import { BOOKING_URL, CONTACT_EMAIL, CUSTOM_PRICING, SITE_NAME, SITE_URL, SOCIAL_LINKS } from "@/lib/site";
 import { faqPage } from "@/lib/seo";
@@ -61,40 +62,6 @@ const CATEGORY_CARDS = CATEGORIES.map((c) => ({
   href: categoryPath(c.id),
   visual: categoryVisual(c.id),
 }));
-
-const AUDIENCES = [
-  { who: "Sole traders", line: "who are the receptionist, accountant and marketer all at once." },
-  { who: "Clinics, salons and studios", line: "juggling bookings and no-shows." },
-  { who: "Tradies", line: "who can't answer the phone up a ladder." },
-  { who: "Startups", line: "that need to look bigger than they are." },
-  { who: "Agencies and consultants", line: "who want to spend time on clients, not admin." },
-];
-
-const STAGES = [
-  {
-    n: "01",
-    title: "Pick an automation",
-    cost: "Before you commit",
-    description: "Start with the one that's costing you the most time or money. We'll help you find it.",
-    youDo: "Tell us where your week goes.",
-  },
-  {
-    n: "02",
-    title: "Connect your tools",
-    cost: "One-time setup",
-    description:
-      "Gmail, Google Calendar, Xero, Facebook, Instagram, LinkedIn and more. We set it up and test it, with no code on your side.",
-    youDo: "Give us access to the tools you already use.",
-  },
-  {
-    n: "03",
-    title: "Let it run",
-    cost: "Monthly plan",
-    description:
-      "It works in the background, around the clock, and tells you when something needs a human. We monitor and improve it every month.",
-    youDo: "Step in when it flags something for you.",
-  },
-];
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -202,8 +169,7 @@ export default function Home() {
             {/* The intro film, looping. To roll back to the animated workflow,
                 see the hero-workflow-before-video git tag. */}
             <Rise as="figure" delay={0.3} y={28} className="relative mx-auto w-full max-w-5xl lg:col-span-7">
-              <div className="overflow-hidden rounded-3xl p-1.5 ring-1 shadow-[0_48px_120px_-36px_var(--shadow-deep)] ring-ink/12 [background:linear-gradient(to_bottom,color-mix(in_srgb,var(--ink)_14%,transparent),color-mix(in_srgb,var(--ink)_3%,transparent))]">
-                <div className="overflow-hidden rounded-[1.125rem] bg-black">
+              <MediaFrame size="lg" innerClassName="bg-black">
                   <ProductVideo
                     label="A 35-second intro to NegiFlow: the enquiries and bookings that pile up, the automations, AI agents and AI bots we build, Automated Social Post, and how we learn your process, build the workflow and keep it running."
                     src="/video/NegiFlow-Intro-v2.mp4"
@@ -214,8 +180,7 @@ export default function Home() {
                     plays={Infinity}
                     sound
                   />
-                </div>
-              </div>
+              </MediaFrame>
             </Rise>
           </Container>
         </section>
@@ -289,12 +254,7 @@ export default function Home() {
               <span className="font-semibold text-ink">{CUSTOM_PRICING.summary}</span>{" "}
               {CUSTOM_PRICING.terms} The exact price depends on your tools and how the work runs,
               and we quote it before you commit.{" "}
-              <Link
-                href="/automated-social-posts#pricing"
-                className="text-ink underline decoration-action underline-offset-4 transition-colors hover:decoration-action-hover"
-              >
-                Automated Social Post has its own plans
-              </Link>
+              <TextLink href={`${SOCIAL_POST_PATH}#pricing`}>Automated Social Post has its own plans</TextLink>
               , including a free one.
             </p>
           </Container>
@@ -349,17 +309,9 @@ export default function Home() {
             />
             <ul className="mt-14 grid max-w-4xl gap-4 sm:grid-cols-2">
               {AUDIENCES.map((a) => (
-                <li key={a.who} className="flex items-start gap-3">
-                  <span
-                    aria-hidden="true"
-                    className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-action/15 text-action-ink"
-                  >
-                    <Check className="size-3.5" />
-                  </span>
-                  <span className="text-pretty leading-relaxed text-ink-2">
-                    <span className="font-semibold text-ink">{a.who}</span> {a.line}
-                  </span>
-                </li>
+                <CheckItem key={a.who}>
+                  <span className="font-semibold text-ink">{a.who}</span> {a.line}
+                </CheckItem>
               ))}
             </ul>
             <IndustryGrid industries={INDUSTRIES} />
@@ -392,39 +344,24 @@ export default function Home() {
             <div className="mt-14 grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
               <Rise className="lg:col-span-5">
                 <ul className="space-y-4">
-                  {[
-                    "A free plan that needs no card.",
-                    "One idea becomes a post for each channel.",
-                    "Every post waits for your approval.",
-                    "Claims your brand details don't support are flagged.",
-                  ].map((point) => (
-                    <li key={point} className="flex items-start gap-3">
-                      <span
-                        aria-hidden="true"
-                        className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-action/15 text-action-ink"
-                      >
-                        <Check className="size-3.5" />
-                      </span>
-                      <span className="text-pretty leading-relaxed text-ink-2">{point}</span>
-                    </li>
+                  {PRODUCT_POINTS.map((point) => (
+                    <CheckItem key={point}>{point}</CheckItem>
                   ))}
                 </ul>
                 <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                   <SignUpButton href={product.signUpUrl} size="lg" icon={false}>
                     Start free
                   </SignUpButton>
-                  <Button href={`/${product.slug}`} variant="secondary" size="lg" icon={false}>
+                  <Button href={selfServePath(product.slug)} variant="secondary" size="lg" icon={false}>
                     See the product
                   </Button>
                 </div>
               </Rise>
 
               <Rise as="figure" delay={0.1} className="lg:col-span-7">
-                <div className="overflow-hidden rounded-2xl p-1 ring-1 shadow-[0_40px_100px_-32px_var(--shadow-deep)] ring-ink/12 [background:linear-gradient(to_bottom,color-mix(in_srgb,var(--ink)_14%,transparent),color-mix(in_srgb,var(--ink)_3%,transparent))]">
-                  <div className="overflow-hidden rounded-xl">
-                    <ProductVideo label="A short clip of NegiFlow: writing a post, adding an image, scheduling it and seeing it on the calendar." />
-                  </div>
-                </div>
+                <MediaFrame>
+                  <ProductVideo label="A short clip of NegiFlow: writing a post, adding an image, scheduling it and seeing it on the calendar." />
+                </MediaFrame>
                 <figcaption className="mt-4 text-sm text-ink-3">
                   Example. From an idea to a post on the calendar.
                 </figcaption>
@@ -466,19 +403,9 @@ export default function Home() {
             </ul>
             <p className="mt-10 max-w-2xl text-pretty leading-relaxed text-ink-2">
               Alongside the custom work, we build our own products.{" "}
-              <Link
-                href={`/${product.slug}`}
-                className="text-ink underline decoration-action underline-offset-4 transition-colors hover:decoration-action-hover"
-              >
-                Automated Social Post
-              </Link>{" "}
+              <TextLink href={selfServePath(product.slug)}>Automated Social Post</TextLink>{" "}
               is the first.{" "}
-              <Link
-                href="/about"
-                className="text-ink underline decoration-action underline-offset-4 transition-colors hover:decoration-action-hover"
-              >
-                More about NegiFlow
-              </Link>
+              <TextLink href={ABOUT_PATH}>More about NegiFlow</TextLink>
               .
             </p>
           </Container>

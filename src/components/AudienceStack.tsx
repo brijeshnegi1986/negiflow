@@ -3,7 +3,7 @@
 import { useRef, type ReactNode } from "react";
 import Link from "next/link";
 import { motion, useScroll, useTransform, type MotionStyle } from "motion/react";
-import { Check } from "./ui/icons";
+import { CheckItem } from "./ui/content";
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 import { cn } from "@/lib/utils";
 
@@ -59,15 +59,7 @@ function Card({ audience }: { audience: Audience }) {
         </p>
         <ul className="mt-7 space-y-3.5">
           {audience.points.map((point) => (
-            <li key={point} className="flex items-start gap-3">
-              <span
-                aria-hidden="true"
-                className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-action/15 text-action-ink"
-              >
-                <Check className="size-3.5" />
-              </span>
-              <span className="text-pretty leading-relaxed text-ink-2">{point}</span>
-            </li>
+            <CheckItem key={point}>{point}</CheckItem>
           ))}
         </ul>
       </div>

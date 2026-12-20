@@ -145,7 +145,7 @@ describe("DiscoveryForm", () => {
 
     expect(await screen.findByRole("status")).toHaveTextContent("We’ve got your workflow");
     const [url, init] = fetchMock.mock.calls[0];
-    expect(url).toBe("/api/contact");
+    expect(url).toBe("/api/discovery");
     expect(JSON.parse(init.body)).toMatchObject({ interest: "Lead Follow-up", frequency: "Daily", turnstileToken: "token-1" });
   });
 

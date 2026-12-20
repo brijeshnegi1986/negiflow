@@ -68,5 +68,8 @@ export function writeStoredConsent(consent: CookieConsent): void {
       version: COOKIE_CONSENT_VERSION,
     }),
   );
-  document.cookie = `${COOKIE_CONSENT_NAME}=${value}; path=/; max-age=${COOKIE_CONSENT_MAX_AGE_SECONDS}; SameSite=Lax`;
+  // Secure only over HTTPS, so the banner still remembers a choice on
+  // http://localhost during development.
+  const secure = window.location.protocol === "https:" ? "; Secure" : "";
+  document.cookie = `${COOKIE_CONSENT_NAME}=${value}; path=/; max-age=${COOKIE_CONSENT_MAX_AGE_SECONDS}; SameSite=Lax${secure}`;
 }

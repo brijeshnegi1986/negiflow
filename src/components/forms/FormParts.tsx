@@ -63,7 +63,7 @@ export function FormFooter({
       <TurnstileWidget ref={turnstileRef} siteKey={TURNSTILE_SITE_KEY} onToken={onToken} className="mt-8" />
 
       {error && (
-        <p role="alert" className="mt-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <p role="alert" className="mt-5 rounded-lg border border-danger/30 bg-danger-tint px-4 py-3 text-sm text-danger">
           {error.message}{" "}
           {!error.field && (
             <>

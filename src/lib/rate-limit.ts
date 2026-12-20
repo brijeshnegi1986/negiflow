@@ -1,8 +1,8 @@
 // A small fixed-window rate limiter for the form endpoints, kept in memory.
 // On Vercel each function instance keeps its own counts, so this is a first
 // line of defence against one client hammering a warm instance, not a global
-// guarantee. A Vercel Firewall rate-limit rule on /api/* is the durable layer
-// (see README, "Deploying").
+// guarantee. The Vercel Firewall rule in scripts/firewall-rate-limit.sh is
+// the durable layer (see README, "Deploying").
 
 type Window = { count: number; resetAt: number };
 

@@ -60,6 +60,9 @@
   --brand-green: var(--color-status-success);
   --brand-green-ink: var(--color-status-success);
   --brand-green-tint: var(--color-status-success-subtle);
+  /* Form errors and failed submissions. NDS picks the shade for each theme. */
+  --danger: var(--color-status-error);
+  --danger-tint: var(--color-status-error-subtle);
   --btn-secondary: var(--color-background-subtle);
   --btn-secondary-hover: var(--color-background-muted);
   --btn-secondary-pressed: var(--color-border-subtle);
@@ -197,6 +200,8 @@
   --color-green: var(--brand-green);
   --color-green-ink: var(--brand-green-ink);
   --color-green-tint: var(--brand-green-tint);
+  --color-danger: var(--danger);
+  --color-danger-tint: var(--danger-tint);
   --color-btn-secondary: var(--btn-secondary);
   --color-btn-secondary-hover: var(--btn-secondary-hover);
   --color-btn-secondary-pressed: var(--btn-secondary-pressed);

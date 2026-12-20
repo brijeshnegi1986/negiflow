@@ -1,4 +1,4 @@
-// Discovery form schema, shared by the client form and the /api/contact
+// Discovery form schema, shared by the client form and the /api/discovery
 // route so the field names, options and limits can't drift apart.
 
 import { EMAIL_PATTERN, validateFields } from "./form-validation";

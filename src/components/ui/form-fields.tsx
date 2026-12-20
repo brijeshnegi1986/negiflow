@@ -36,7 +36,7 @@ export function Field({
       )}
       {children}
       {error && (
-        <p id={`${id}-error`} className="text-sm leading-5 text-red-600">
+        <p id={`${id}-error`} className="text-sm leading-5 text-danger">
           {error}
         </p>
       )}

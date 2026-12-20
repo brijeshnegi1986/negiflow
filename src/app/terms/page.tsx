@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import { LegalPageShell, LegalSection } from "@/components/LegalPageShell";
 import { pageMetadata } from "@/lib/seo";
+import { TERMS_PATH } from "@/lib/routes";
+import { LEGAL_LAST_UPDATED, formatLegalDate } from "@/lib/legal";
 
-export const metadata: Metadata = pageMetadata("/terms", "Terms of Use", "The terms that govern use of the NegiFlow website.");
+export const metadata: Metadata = pageMetadata(TERMS_PATH, "Terms of Use", "The terms that govern use of the NegiFlow website.");
 
 export default function TermsPage() {
   return (
     <LegalPageShell
       eyebrow="Legal"
       title="Terms of Use"
-      lastUpdated="24 August 2026"
+      lastUpdated={formatLegalDate(LEGAL_LAST_UPDATED.terms)}
     >
       <LegalSection title="Using this site">
         <p>

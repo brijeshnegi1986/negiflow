@@ -15,6 +15,7 @@ import { CUSTOM_AGENTS_PATH, SOLUTIONS_PATH } from "@/lib/routes";
 import { SignUpButton } from "./SignUpButton";
 import type { MenuCategory } from "@/lib/nav-menu";
 import { cn } from "@/lib/utils";
+import { lockScroll } from "@/lib/scrollLock";
 
 const PRODUCT = SOCIAL_POST_PRODUCT;
 
@@ -34,12 +35,12 @@ export function NavigationBar({ menu }: { menu: MenuCategory[] }) {
   }, []);
 
   useEffect(() => {
-    document.documentElement.style.overflow = open ? "hidden" : "";
     if (!open) return;
+    const releaseScroll = lockScroll();
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => {
-      document.documentElement.style.overflow = "";
+      releaseScroll();
       window.removeEventListener("keydown", onKey);
     };
   }, [open]);

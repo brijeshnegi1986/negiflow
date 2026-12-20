@@ -1,11 +1,11 @@
 import { ENQUIRY_FIELDS, parseEnquiryPayload } from "@/lib/enquiry";
 import { handleFormPost } from "@/lib/form-route";
-import { productByName } from "@/lib/catalogue";
+import { isEnquiryProduct } from "@/lib/catalogue";
 
 export async function POST(request: Request) {
   return handleFormPost(request, {
     form: "enquiry",
-    parse: (body) => parseEnquiryPayload(body, (name) => productByName(name) !== undefined),
+    parse: (body) => parseEnquiryPayload(body, isEnquiryProduct),
     email: (data) => {
       const kind = data.intent === "interest" ? "Registered interest" : "Automation enquiry";
       return {

@@ -7,9 +7,10 @@ import { ArrowRight } from "@/components/ui/icons";
 import { GUIDES } from "@/lib/guides";
 import { breadcrumbList, pageMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
+import { GUIDES_PATH, guidePath } from "@/lib/routes";
 
 export const metadata: Metadata = pageMetadata(
-  "/guides",
+  GUIDES_PATH,
   "Automation Guides for Small Businesses",
   "Plain, practical guides to automating the admin in a small business: where to start, what it looks like and what stays with you.",
 );
@@ -17,7 +18,7 @@ export const metadata: Metadata = pageMetadata(
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
-    breadcrumbList([["Guides", "/guides"]]),
+    breadcrumbList([["Guides", GUIDES_PATH]]),
     {
       "@type": "ItemList",
       name: "NegiFlow guides",
@@ -59,7 +60,7 @@ export default function GuidesPage() {
               {GUIDES.map((g) => (
                 <li key={g.slug}>
                   <Link
-                    href={`/guides/${g.slug}`}
+                    href={guidePath(g.slug)}
                     className="group flex h-full flex-col rounded-2xl border border-line bg-surface p-6 transition-[border-color,box-shadow] duration-300 hover:border-line-strong sm:p-7"
                   >
                     <p className="text-xs font-medium text-ink-3">{g.readMinutes} min read</p>

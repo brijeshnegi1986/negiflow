@@ -132,7 +132,7 @@ export const TurnstileWidget = forwardRef<TurnstileHandle, Props>(
     return (
       <div ref={containerRef} className={className}>
         {error && (
-          <p className="text-sm text-red-600">
+          <p className="text-sm text-danger">
             Verification is unavailable. Please refresh and try again.
           </p>
         )}

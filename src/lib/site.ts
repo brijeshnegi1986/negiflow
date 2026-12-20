@@ -1,4 +1,4 @@
-import { CONSOLE_LOGIN_URL, INDUSTRIES_PATH, SOLUTIONS_PATH } from "./routes";
+import { ABOUT_PATH, CONSOLE_LOGIN_URL, INDUSTRIES_PATH, SOLUTIONS_PATH } from "./routes";
 
 export const SITE_URL = "https://negiflow.com";
 export const SITE_NAME = "NegiFlow";
@@ -46,8 +46,11 @@ export const NAV_LINKS = [
   { label: "Solutions", href: SOLUTIONS_PATH },
   { label: "Industries", href: INDUSTRIES_PATH },
   { label: "How it works", href: "/#how-it-works" },
-  { label: "About", href: "/about" },
+  { label: "About", href: ABOUT_PATH },
 ];
+
+/** Who writes the guides and runs NegiFlow, for bylines and structured data. */
+export const AUTHOR = { name: "Jesh Negi", url: "https://jeshnegi.com", domain: "jeshnegi.com" } as const;
 
 export function isExternal(href: string) {
   return /^https?:\/\//.test(href);

@@ -51,32 +51,37 @@ Two forms send leads by email:
 
 | Form | Endpoint | Schema |
 | --- | --- | --- |
-| Discovery form (homepage) | `POST /api/contact` | `src/lib/discovery.ts` |
+| Discovery form (homepage) | `POST /api/discovery` (old address `/api/contact` still works) | `src/lib/discovery.ts` |
 | Enquiry / register interest (solution pages) | `POST /api/enquiry` | `src/lib/enquiry.ts` |
 
 Both routes use `handleFormPost` (`src/lib/form-route.ts`), which:
 
 1. rate limits per IP (5 submissions per 10 minutes, per instance),
-2. validates the body against the schema the client form also uses,
+2. refuses bodies over 32 KB, then validates the body against the schema the client form also uses,
 3. verifies the Cloudflare Turnstile token on the server (fails closed, 5 second timeout),
-4. emails the team through Resend (`src/lib/email.ts`), with every value HTML-escaped.
+4. emails the team through Resend (`src/lib/email.ts`), with every value HTML-escaped. Network errors, rate limits and Resend server errors are retried twice with the same idempotency key, so a retry can't send a lead twice.
+
+Leads aren't stored anywhere else: if Resend is still failing after the retries, the visitor sees an error that suggests emailing instead, and an alert fires.
 
 A rejected field comes back as `{ ok: false, field }`, and the form shows the message beside that field.
 
 ### Configuration and alerts
 
 - Server-only variables are read in `src/lib/env.ts`. Browser-safe ones (`NEXT_PUBLIC_*`) are in `src/lib/public-config.ts`.
-- A Vercel **production** build fails if a variable the forms need is missing, so a deploy can't silently drop leads.
-- Delivery and Turnstile failures go through `reportError` (`src/lib/monitoring.ts`): one JSON log line tagged `negiflow-alert`, plus a message to `ALERT_WEBHOOK_URL` if it's set.
+- A Vercel **production** build fails if a variable the forms need, or `ALERT_WEBHOOK_URL`, is missing, or if either Turnstile variable holds a Cloudflare test key. A deploy can't silently drop leads.
+- Delivery and Turnstile failures go through `reportError` (`src/lib/monitoring.ts`): one JSON log line tagged `negiflow-alert`, plus a message to `ALERT_WEBHOOK_URL`. Ordinary Turnstile rejections (bots) are logged only; a solved challenge for the wrong hostname or action is alerted on, because it usually means a configuration mistake.
 
 ## Deploying
 
 Vercel deploys `main` to production and every branch to a preview.
 
-1. Set every variable from `.env.example` in the Vercel project's Environment Variables, using the real Turnstile keys from Cloudflare. The test keys are refused in production.
-2. Set `ALERT_WEBHOOK_URL` to a Slack or Discord incoming webhook so someone hears about a broken form. Alternatively, add a Vercel log alert on `negiflow-alert`.
-3. Add a Vercel Firewall rate-limit rule for `/api/*`. The in-app limiter only counts per function instance.
-4. If previews should accept form submissions, add their hostnames to `TURNSTILE_HOSTNAMES` for the Preview environment and to the Turnstile widget in Cloudflare.
+1. Set every variable from `.env.example` in the Vercel project's Environment Variables, using the real Turnstile keys from Cloudflare. A production build refuses the test keys.
+2. Set `ALERT_WEBHOOK_URL` to a Slack or Discord incoming webhook so someone hears about a broken form. The production build fails without it.
+3. Apply the Firewall rate-limit rule with `scripts/firewall-rate-limit.sh` (10 POSTs a minute per IP to `/api/*`). Stage it in log mode, review the Firewall traffic page, then run it again with `enforce` and publish. The in-app limiter only counts per function instance.
+4. Protect `main` on GitHub so a pull request can only merge when the CI check ("Lint, typecheck, test and build") passes. Vercel deploys whatever lands on `main`, so this is what stops a red build going live.
+5. If previews should accept form submissions, add their hostnames to `TURNSTILE_HOSTNAMES` for the Preview environment and to the Turnstile widget in Cloudflare.
+
+`@jeshapps/nds` installs from a GitHub tarball of the public `brijeshnegi1986/nds` repo, with an integrity hash in `package-lock.json`. If that repo ever goes private, `npm ci` fails in CI and on Vercel: publish NDS to a registry and add the token to both first.
 
 Security headers (CSP, HSTS, `frame-ancestors`, referrer and permissions policies) are set in `next.config.ts`. If you add a third-party script, image or frame, add its origin to the CSP there.
 

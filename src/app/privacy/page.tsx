@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
 import { LegalPageShell, LegalSection } from "@/components/LegalPageShell";
 import { pageMetadata } from "@/lib/seo";
-import { CONSOLE_PRIVACY_URL } from "@/lib/routes";
+import { CONSOLE_PRIVACY_URL, PRIVACY_PATH } from "@/lib/routes";
+import { LEGAL_LAST_UPDATED, formatLegalDate } from "@/lib/legal";
 import { CookiePreferencesTrigger } from "@/components/cookie-consent/CookiePreferencesTrigger";
 
-export const metadata: Metadata = pageMetadata("/privacy", "Privacy Policy", "How NegiFlow collects, uses and protects your information.");
+export const metadata: Metadata = pageMetadata(PRIVACY_PATH, "Privacy Policy", "How NegiFlow collects, uses and protects your information.");
 
 export default function PrivacyPage() {
   return (
     <LegalPageShell
       eyebrow="Legal"
       title="Privacy Policy"
-      lastUpdated="2 November 2026"
+      lastUpdated={formatLegalDate(LEGAL_LAST_UPDATED.privacy)}
     >
       <LegalSection title="The short version">
         <p>
