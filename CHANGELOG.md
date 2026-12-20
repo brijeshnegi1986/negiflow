@@ -8,7 +8,7 @@ From the 2026-12-20 code assessment.
 
 ### Reliability
 - A Vercel production build now fails if either Turnstile variable holds a Cloudflare test key, or if `ALERT_WEBHOOK_URL` is missing.
-- A solved Turnstile challenge for the wrong hostname or action raises an alert instead of being logged as an ordinary rejection.
+- A solved Turnstile challenge for a hostname the site doesn't serve raises an alert instead of being logged as an ordinary rejection. A wrong action stays an ordinary rejection, since a visitor can set it.
 - Resend failures (network errors, rate limits, server errors) are retried twice with one idempotency key, so a retry can't send a lead twice.
 - `reportError` is covered by tests.
 

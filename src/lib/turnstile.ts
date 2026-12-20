@@ -2,8 +2,7 @@ import "server-only";
 import { isTurnstileTestSecret, turnstileHostnames, turnstileSecret } from "./env";
 import { TURNSTILE_ACTION } from "./public-config";
 
-const SITEVERIFY_URL =
-  "https://challenges.cloudflare.com/turnstile/v0/siteverify";
+const SITEVERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 const SITEVERIFY_TIMEOUT_MS = 5000;
 
 export type TurnstileFailure =
@@ -12,14 +11,12 @@ export type TurnstileFailure =
   | "invalid"
   /** Cloudflare couldn't be reached or answered with an error. */
   | "unavailable"
-  /** A genuinely solved challenge, but for another action or hostname.
+  /** A genuinely solved challenge, but on a hostname we don't serve.
    *  Usually our misconfiguration (test keys in production, a new domain
    *  missing from TURNSTILE_HOSTNAMES), so it's alerted on. */
   | "mismatch";
 
-export type TurnstileResult =
-  | { ok: true }
-  | { ok: false; reason: TurnstileFailure; detail?: Record<string, unknown> };
+export type TurnstileResult = { ok: true } | { ok: false; reason: TurnstileFailure; detail?: Record<string, unknown> };
 
 type SiteverifyResponse = {
   success?: boolean;
@@ -32,10 +29,7 @@ type SiteverifyResponse = {
 // after five minutes, so this must run once per submission. Fails closed:
 // if the secret isn't configured, or Cloudflare can't be reached, nothing
 // gets through. Failures carry a `detail` for logging; never the token.
-export async function verifyTurnstileToken(
-  token: unknown,
-  remoteIp?: string | null,
-): Promise<TurnstileResult> {
+export async function verifyTurnstileToken(token: unknown, remoteIp?: string | null): Promise<TurnstileResult> {
   const secret = turnstileSecret();
   if (!secret) return { ok: false, reason: "not-configured" };
   if (typeof token !== "string" || !token || token.length > 2048) {
@@ -75,8 +69,22 @@ export async function verifyTurnstileToken(
     return { ok: false, reason: "invalid", detail: { errorCodes } };
   }
   if (isTurnstileTestSecret(secret)) return { ok: true };
-  if (data.action !== TURNSTILE_ACTION || typeof data.hostname !== "string" || !turnstileHostnames().has(data.hostname)) {
-    return { ok: false, reason: "mismatch", detail: { action: data.action, hostname: data.hostname } };
+  // Cloudflare sets the hostname from the page the widget ran on, so a wrong
+  // one means our setup is off. The action comes from the widget's own
+  // parameter, which a visitor can change, so a wrong action is an ordinary
+  // rejection: alerting on it would let anyone with one solved challenge
+  // send us alerts.
+  const detail = { action: clip(data.action), hostname: clip(data.hostname) };
+  if (typeof data.hostname !== "string" || !turnstileHostnames().has(data.hostname)) {
+    return { ok: false, reason: "mismatch", detail };
+  }
+  if (data.action !== TURNSTILE_ACTION) {
+    return { ok: false, reason: "invalid", detail };
   }
   return { ok: true };
+}
+
+/** Keeps values from Cloudflare's answer short before they reach logs and alerts. */
+function clip(value: unknown): string | undefined {
+  return typeof value === "string" ? value.slice(0, 100) : undefined;
 }

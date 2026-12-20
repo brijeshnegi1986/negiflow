@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { verifyTurnstileToken } from "./turnstile";
+import { TURNSTILE_ACTION } from "./public-config";
 
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -9,10 +10,7 @@ afterEach(() => {
 function mockSiteverify(success: boolean) {
   const fetchMock = vi.fn().mockResolvedValue({
     ok: true,
-    json: async () =>
-      success
-        ? { success: true, action: "contact", hostname: "localhost" }
-        : { success: false },
+    json: async () => (success ? { success: true, action: "contact", hostname: "localhost" } : { success: false }),
   });
   vi.stubGlobal("fetch", fetchMock);
   return fetchMock;
@@ -58,24 +56,36 @@ describe("verifyTurnstileToken", () => {
     });
   });
 
-  it("rejects a successful token for another action or hostname as a mismatch", async () => {
+  it("rejects a successful token for another hostname as a mismatch", async () => {
     vi.stubEnv("TURNSTILE_SECRET_KEY", "secret");
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue({
         ok: true,
-        json: async () => ({
-          success: true,
-          action: "signup",
-          hostname: "example.com",
-        }),
+        json: async () => ({ success: true, action: TURNSTILE_ACTION, hostname: "example.com" }),
       }),
     );
 
     expect(await verifyTurnstileToken("token")).toMatchObject({
       ok: false,
       reason: "mismatch",
+      detail: { hostname: "example.com" },
     });
+  });
+
+  it("rejects a successful token for another action as invalid, not a mismatch", async () => {
+    vi.stubEnv("TURNSTILE_SECRET_KEY", "secret");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({ success: true, action: "x".repeat(500), hostname: "localhost" }),
+      }),
+    );
+
+    const result = await verifyTurnstileToken("token");
+    expect(result).toMatchObject({ ok: false, reason: "invalid" });
+    expect(result.ok === false && String(result.detail?.action).length).toBe(100);
   });
 
   it("reports Cloudflare being unreachable as unavailable, not invalid", async () => {
