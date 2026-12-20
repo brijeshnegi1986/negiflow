@@ -2,13 +2,7 @@ import type { SVGProps } from "react";
 
 export function ArrowUpRight(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg
-      viewBox="0 0 16 16"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      {...props}
-    >
+    <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
       <path
         d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5"
         stroke="currentColor"
@@ -22,13 +16,7 @@ export function ArrowUpRight(props: SVGProps<SVGSVGElement>) {
 
 export function ArrowRight(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg
-      viewBox="0 0 20 20"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      {...props}
-    >
+    <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
       <path
         d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5"
         stroke="currentColor"
@@ -50,51 +38,23 @@ export function GitHub(props: SVGProps<SVGSVGElement>) {
 
 export function Menu(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg
-      viewBox="0 0 20 20"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      {...props}
-    >
-      <path
-        d="M2.5 5.5H17.5M2.5 10H17.5M2.5 14.5H17.5"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-      />
+    <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
+      <path d="M2.5 5.5H17.5M2.5 10H17.5M2.5 14.5H17.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
     </svg>
   );
 }
 
 export function Close(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg
-      viewBox="0 0 20 20"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      {...props}
-    >
-      <path
-        d="M4.5 4.5L15.5 15.5M15.5 4.5L4.5 15.5"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-      />
+    <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
+      <path d="M4.5 4.5L15.5 15.5M15.5 4.5L4.5 15.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
     </svg>
   );
 }
 
 export function ChevronDown(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg
-      viewBox="0 0 16 16"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      {...props}
-    >
+    <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
       <path
         d="M4 6.5L8 10.5L12 6.5"
         stroke="currentColor"
@@ -111,13 +71,7 @@ export function ChevronDown(props: SVGProps<SVGSVGElement>) {
 
 export function IconLayout(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg
-      viewBox="0 0 20 20"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      {...props}
-    >
+    <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
       <rect x="3" y="3.5" width="14" height="13" rx="2" stroke="currentColor" strokeWidth="1.4" />
       <path d="M3 8H17" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
       <path d="M8 8V16.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
@@ -127,34 +81,29 @@ export function IconLayout(props: SVGProps<SVGSVGElement>) {
 
 export function IconLayers(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg
-      viewBox="0 0 20 20"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      {...props}
-    >
+    <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
+      <path d="M10 3L17 7L10 11L3 7L10 3Z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
       <path
-        d="M10 3L17 7L10 11L3 7L10 3Z"
+        d="M3 10.5L10 14.5L17 10.5"
         stroke="currentColor"
         strokeWidth="1.4"
+        strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <path d="M3 10.5L10 14.5L17 10.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M3 14L10 18L17 14" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+      <path
+        d="M3 14L10 18L17 14"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
 
 export function IconSpark(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg
-      viewBox="0 0 20 20"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      {...props}
-    >
+    <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
       <path
         d="M10 2.5C10.4 6.6 11.9 8.6 16 9C11.9 9.4 10.4 11.4 10 15.5C9.6 11.4 8.1 9.4 4 9C8.1 8.6 9.6 6.6 10 2.5Z"
         stroke="currentColor"
@@ -168,17 +117,16 @@ export function IconSpark(props: SVGProps<SVGSVGElement>) {
 
 export function IconFlow(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg
-      viewBox="0 0 20 20"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      {...props}
-    >
+    <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
       <circle cx="4" cy="10" r="2" stroke="currentColor" strokeWidth="1.4" />
       <path d="M6 10H10" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
       <circle cx="12.5" cy="10" r="2" stroke="currentColor" strokeWidth="1.4" />
-      <path d="M13.8 8.3C14.6 6 15.8 4.8 18 4.3M13.8 11.7C14.6 14 15.8 15.2 18 15.7" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+      <path
+        d="M13.8 8.3C14.6 6 15.8 4.8 18 4.3M13.8 11.7C14.6 14 15.8 15.2 18 15.7"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
       <circle cx="18" cy="4" r="1.3" stroke="currentColor" strokeWidth="1.2" />
       <circle cx="18" cy="16" r="1.3" stroke="currentColor" strokeWidth="1.2" />
     </svg>
@@ -187,13 +135,7 @@ export function IconFlow(props: SVGProps<SVGSVGElement>) {
 
 export function IconTarget(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg
-      viewBox="0 0 20 20"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      {...props}
-    >
+    <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
       <circle cx="10" cy="10" r="7" stroke="currentColor" strokeWidth="1.4" />
       <circle cx="10" cy="10" r="3.2" stroke="currentColor" strokeWidth="1.4" />
       <circle cx="10" cy="10" r="0.9" fill="currentColor" stroke="none" />
@@ -203,13 +145,7 @@ export function IconTarget(props: SVGProps<SVGSVGElement>) {
 
 export function Check(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg
-      viewBox="0 0 16 16"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      {...props}
-    >
+    <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
       <path
         d="M3 8.5L6.2 11.5L13 4.5"
         stroke="currentColor"
@@ -223,13 +159,7 @@ export function Check(props: SVGProps<SVGSVGElement>) {
 
 export function Play(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg
-      viewBox="0 0 16 16"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      {...props}
-    >
+    <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
       <path d="M4.5 3.5L12.5 8L4.5 12.5V3.5Z" fill="currentColor" />
     </svg>
   );
@@ -237,13 +167,7 @@ export function Play(props: SVGProps<SVGSVGElement>) {
 
 export function Pause(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg
-      viewBox="0 0 16 16"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      {...props}
-    >
+    <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
       <path d="M4.5 3.5H7V12.5H4.5V3.5ZM9 3.5H11.5V12.5H9V3.5Z" fill="currentColor" />
     </svg>
   );
@@ -251,13 +175,7 @@ export function Pause(props: SVGProps<SVGSVGElement>) {
 
 export function SoundOn(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg
-      viewBox="0 0 16 16"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      {...props}
-    >
+    <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
       <path d="M2.5 6H5L8.5 3V13L5 10H2.5V6Z" fill="currentColor" />
       <path
         d="M10.75 5.75a3.2 3.2 0 0 1 0 4.5M12.5 4a5.6 5.6 0 0 1 0 8"
@@ -271,33 +189,16 @@ export function SoundOn(props: SVGProps<SVGSVGElement>) {
 
 export function SoundOff(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg
-      viewBox="0 0 16 16"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      {...props}
-    >
+    <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
       <path d="M2.5 6H5L8.5 3V13L5 10H2.5V6Z" fill="currentColor" />
-      <path
-        d="M10.5 6l3.5 4M14 6l-3.5 4"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-      />
+      <path d="M10.5 6l3.5 4M14 6l-3.5 4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
     </svg>
   );
 }
 
 export function RotateCcw(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg
-      viewBox="0 0 16 16"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      {...props}
-    >
+    <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
       <path
         d="M3.5 8a4.5 4.5 0 1 0 1.5-3.36M3.5 8V4.5M3.5 8H7"
         stroke="currentColor"

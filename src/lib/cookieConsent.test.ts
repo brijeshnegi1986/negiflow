@@ -37,9 +37,7 @@ describe("cookieConsent", () => {
   });
 
   it("parses a valid consent payload, coercing unknown fields to false", () => {
-    const parsed = parseConsentCookie(
-      JSON.stringify({ analytics: true, version: COOKIE_CONSENT_VERSION }),
-    );
+    const parsed = parseConsentCookie(JSON.stringify({ analytics: true, version: COOKIE_CONSENT_VERSION }));
     expect(parsed).toEqual({
       necessary: true,
       analytics: true,
@@ -65,9 +63,7 @@ describe("cookieConsent", () => {
   });
 
   it("treats a consent from an older version as not current", () => {
-    const outdated = parseConsentCookie(
-      JSON.stringify({ analytics: true, version: COOKIE_CONSENT_VERSION - 1 }),
-    );
+    const outdated = parseConsentCookie(JSON.stringify({ analytics: true, version: COOKIE_CONSENT_VERSION - 1 }));
     expect(isConsentCurrent(outdated)).toBe(false);
   });
 

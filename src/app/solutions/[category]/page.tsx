@@ -28,7 +28,11 @@ type Props = { params: Promise<{ category: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const category = getCategory((await params).category);
   if (!category) return {};
-  return pageMetadata(categoryPath(category.id), `${category.label}: Automation for Small Businesses`, category.description);
+  return pageMetadata(
+    categoryPath(category.id),
+    `${category.label}: Automation for Small Businesses`,
+    category.description,
+  );
 }
 
 export default async function CategoryPage({ params }: Props) {
@@ -59,37 +63,47 @@ export default async function CategoryPage({ params }: Props) {
 
   return (
     <PageShell structuredData={structuredData}>
-        <section aria-labelledby="category-title" className="pt-32 pb-12 sm:pt-40">
-          <Container>
-            <nav aria-label="Breadcrumb">
-              <ol className="flex flex-wrap items-center gap-2 text-sm text-ink-3">
-                <li><Link href="/" className="rounded hover:text-ink">Home</Link></li>
-                <li aria-hidden="true">/</li>
-                <li><Link href={SOLUTIONS_PATH} className="rounded hover:text-ink">Solutions</Link></li>
-                <li aria-hidden="true">/</li>
-                <li aria-current="page" className="text-ink-2">{category.label}</li>
-              </ol>
-            </nav>
-            <h1
-              id="category-title"
-              className="mt-10 max-w-4xl text-balance text-[2.5rem] leading-[1.02] font-semibold tracking-[-0.04em] text-ink sm:text-6xl"
-            >
-              {category.label}
-            </h1>
-            <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-ink-2 sm:text-xl">
-              {category.description}
-            </p>
-          </Container>
-        </section>
+      <section aria-labelledby="category-title" className="pt-32 pb-12 sm:pt-40">
+        <Container>
+          <nav aria-label="Breadcrumb">
+            <ol className="flex flex-wrap items-center gap-2 text-sm text-ink-3">
+              <li>
+                <Link href="/" className="rounded hover:text-ink">
+                  Home
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li>
+                <Link href={SOLUTIONS_PATH} className="rounded hover:text-ink">
+                  Solutions
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page" className="text-ink-2">
+                {category.label}
+              </li>
+            </ol>
+          </nav>
+          <h1
+            id="category-title"
+            className="mt-10 max-w-4xl text-balance text-[2.5rem] leading-[1.02] font-semibold tracking-[-0.04em] text-ink sm:text-6xl"
+          >
+            {category.label}
+          </h1>
+          <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-ink-2 sm:text-xl">
+            {category.description}
+          </p>
+        </Container>
+      </section>
 
-        <section aria-label={category.label} className="border-t border-line py-16 lg:py-20">
-          <Container>
-            <ProductGrid products={products} />
-          </Container>
-        </section>
+      <section aria-label={category.label} className="border-t border-line py-16 lg:py-20">
+        <Container>
+          <ProductGrid products={products} />
+        </Container>
+      </section>
 
-        <CustomAutomationBand />
-        <DiscoverySection />
+      <CustomAutomationBand />
+      <DiscoverySection />
     </PageShell>
   );
 }

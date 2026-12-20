@@ -70,7 +70,9 @@ export function DemoFrame({
               aria-hidden="true"
               className={cn(
                 "hidden items-center gap-1.5 rounded-full border px-2 py-0.5 text-xs font-medium sm:inline-flex",
-                done ? "border-green/25 bg-green-tint text-green-ink" : "border-action/20 bg-action-tint text-action-ink",
+                done
+                  ? "border-green/25 bg-green-tint text-green-ink"
+                  : "border-action/20 bg-action-tint text-action-ink",
               )}
             >
               <span className={cn("size-1.5 rounded-full", done ? "bg-green" : "animate-pulse-node bg-action")} />

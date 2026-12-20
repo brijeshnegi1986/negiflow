@@ -109,7 +109,10 @@ export function Footer() {
             <p className="eyebrow text-ink-3">Get in touch</p>
             <ul className="mt-4 flex flex-col gap-3">
               <li>
-                <a href={`mailto:${CONTACT_EMAIL}`} className="rounded text-sm text-ink-2 transition-colors hover:text-ink">
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="rounded text-sm text-ink-2 transition-colors hover:text-ink"
+                >
                   {CONTACT_EMAIL}
                 </a>
               </li>
@@ -148,7 +151,11 @@ export function Footer() {
           <p className="text-sm text-ink-3">© {year} NegiFlow</p>
           <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-6 gap-y-2">
             {LEGAL.map((link) => (
-              <Link key={link.label} href={link.href} className="rounded text-sm text-ink-2 transition-colors hover:text-ink">
+              <Link
+                key={link.label}
+                href={link.href}
+                className="rounded text-sm text-ink-2 transition-colors hover:text-ink"
+              >
                 {link.label}
               </Link>
             ))}

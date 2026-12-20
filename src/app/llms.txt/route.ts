@@ -20,9 +20,7 @@ function body() {
     return `### ${c.label}\n\n${c.description}\n\n${items.join("\n")}`;
   }).join("\n\n");
 
-  const industries = INDUSTRIES.map(
-    (i) => `- [${i.name}](${SITE_URL}${industryPath(i)}): ${i.summary}`,
-  ).join("\n");
+  const industries = INDUSTRIES.map((i) => `- [${i.name}](${SITE_URL}${industryPath(i)}): ${i.summary}`).join("\n");
 
   const guides = GUIDES.map((g) => `- [${g.title}](${SITE_URL}/guides/${g.slug}): ${g.summary}`).join("\n");
 

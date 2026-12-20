@@ -44,8 +44,7 @@ export const SELF_SERVE_PRODUCTS: SelfServeProduct[] = [
     name: "Automated Social Post",
     fullName: "NegiFlow Automated Social Post",
     status: "available",
-    tagline:
-      "Write, approve and schedule social posts in your business's own voice.",
+    tagline: "Write, approve and schedule social posts in your business's own voice.",
     signUpUrl: signUpUrl(SOCIAL_POST_SLUG),
     docsUrl: CONSOLE_DOCS_URL,
   },

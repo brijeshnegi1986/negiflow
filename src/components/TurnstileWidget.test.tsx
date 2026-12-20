@@ -3,7 +3,12 @@ import { act, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { TurnstileWidget, type TurnstileHandle } from "./TurnstileWidget";
 
-type RenderOptions = { sitekey: string; action?: string; callback?: (t: string) => void; "error-callback"?: () => void };
+type RenderOptions = {
+  sitekey: string;
+  action?: string;
+  callback?: (t: string) => void;
+  "error-callback"?: () => void;
+};
 
 function installTurnstile() {
   let options: RenderOptions | undefined;

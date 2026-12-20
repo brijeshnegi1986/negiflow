@@ -42,11 +42,20 @@ export const CONTROL = [
 
 /** "What's included": shipped features only. */
 export const INCLUDED = [
-  { title: "Your brand's voice", body: "Person or business, what you do, who you're talking to, and the topics you post about." },
-  { title: "A version per channel", body: "One idea becomes a post written for each channel, not the same text pasted three times." },
+  {
+    title: "Your brand's voice",
+    body: "Person or business, what you do, who you're talking to, and the topics you post about.",
+  },
+  {
+    title: "A version per channel",
+    body: "One idea becomes a post written for each channel, not the same text pasted three times.",
+  },
   { title: "Tone and length", body: "Pick how it sounds and how long it runs before it writes." },
   { title: "Write it yourself", body: "Use the AI, or type the post and keep the scheduling." },
-  { title: "Images, cropped per channel", body: "Add an image while you're reviewing, and crop it to the size each channel wants." },
+  {
+    title: "Images, cropped per channel",
+    body: "Add an image while you're reviewing, and crop it to the size each channel wants.",
+  },
   { title: "A calendar", body: "Drag a post onto a time, move it later, and see the week in your own time zone." },
   { title: "More than one brand", body: "Run separate brands with their own voice and channels, on the paid plans." },
   { title: "Your own AI key", body: "Bring your own provider key on the paid plans if you'd rather use it." },

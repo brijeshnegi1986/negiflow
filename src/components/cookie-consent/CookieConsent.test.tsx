@@ -62,9 +62,7 @@ describe("Cookie consent — accept", () => {
       expect(screen.queryByRole("region", { name: /cookie consent/i })).not.toBeInTheDocument();
     });
 
-    const stored = JSON.parse(
-      decodeURIComponent(document.cookie.match(/negiflow_cookie_consent=([^;]*)/)![1]),
-    );
+    const stored = JSON.parse(decodeURIComponent(document.cookie.match(/negiflow_cookie_consent=([^;]*)/)![1]));
     expect(stored).toMatchObject({
       analytics: true,
       functional: true,
@@ -87,9 +85,7 @@ describe("Cookie consent — reject", () => {
       expect(screen.queryByRole("region", { name: /cookie consent/i })).not.toBeInTheDocument();
     });
 
-    const stored = JSON.parse(
-      decodeURIComponent(document.cookie.match(/negiflow_cookie_consent=([^;]*)/)![1]),
-    );
+    const stored = JSON.parse(decodeURIComponent(document.cookie.match(/negiflow_cookie_consent=([^;]*)/)![1]));
     expect(stored).toMatchObject({
       analytics: false,
       functional: false,
@@ -151,9 +147,7 @@ describe("Cookie consent — preferences", () => {
       expect(screen.queryByRole("dialog", { name: /cookie preferences/i })).not.toBeInTheDocument();
     });
 
-    const stored = JSON.parse(
-      decodeURIComponent(document.cookie.match(/negiflow_cookie_consent=([^;]*)/)![1]),
-    );
+    const stored = JSON.parse(decodeURIComponent(document.cookie.match(/negiflow_cookie_consent=([^;]*)/)![1]));
     expect(stored.analytics).toBe(true);
   });
 

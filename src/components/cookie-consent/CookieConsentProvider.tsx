@@ -1,14 +1,6 @@
 "use client";
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   COOKIE_CONSENT_VERSION,
   type CookieConsent,
@@ -107,20 +99,10 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
       rejectOptional,
       savePreferences,
     }),
-    [
-      consent,
-      preferencesOpen,
-      openPreferences,
-      closePreferences,
-      acceptAll,
-      rejectOptional,
-      savePreferences,
-    ],
+    [consent, preferencesOpen, openPreferences, closePreferences, acceptAll, rejectOptional, savePreferences],
   );
 
-  return (
-    <CookieConsentContext.Provider value={value}>{children}</CookieConsentContext.Provider>
-  );
+  return <CookieConsentContext.Provider value={value}>{children}</CookieConsentContext.Provider>;
 }
 
 export function useCookieConsent() {

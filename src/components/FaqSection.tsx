@@ -48,9 +48,7 @@ export function FaqSection({
                     className="size-5 shrink-0 text-ink-3 transition-transform duration-200 group-open:rotate-180"
                   />
                 </summary>
-                <p className="-mt-1 max-w-2xl pb-6 text-pretty text-[0.9375rem] leading-relaxed text-ink-2">
-                  {item.a}
-                </p>
+                <p className="-mt-1 max-w-2xl pb-6 text-pretty text-[0.9375rem] leading-relaxed text-ink-2">{item.a}</p>
               </details>
             ))}
           </div>

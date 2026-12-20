@@ -23,8 +23,8 @@ export default function NotFound() {
             There&rsquo;s nothing at this address.
           </h1>
           <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-ink-2">
-            The page may have moved, or there&rsquo;s a typo in the link. Try the homepage, or have a look at
-            what NegiFlow builds.
+            The page may have moved, or there&rsquo;s a typo in the link. Try the homepage, or have a look at what
+            NegiFlow builds.
           </p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <Button href="/" size="lg">

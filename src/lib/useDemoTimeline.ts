@@ -2,7 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
-import { DEFAULT_PLAYS as PLAYS, VISIBLE_THRESHOLD, playbackControl, replayFrom, type PlaybackStatus } from "./playback";
+import {
+  DEFAULT_PLAYS as PLAYS,
+  VISIBLE_THRESHOLD,
+  playbackControl,
+  replayFrom,
+  type PlaybackStatus,
+} from "./playback";
 
 /**
  * Drives an explainer animation through its phases under the motion rules
@@ -29,7 +35,9 @@ export function useDemoTimeline(durations: number[]) {
   useEffect(() => {
     const el = ref.current;
     if (!el || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: VISIBLE_THRESHOLD });
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), {
+      threshold: VISIBLE_THRESHOLD,
+    });
     observer.observe(el);
     return () => observer.disconnect();
   }, []);

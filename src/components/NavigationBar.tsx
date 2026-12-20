@@ -143,13 +143,7 @@ export function NavigationBar({ menu }: { menu: MenuCategory[] }) {
                 <Button href={BOOKING_URL} size="lg" className="w-full" icon={false}>
                   Book a free automation check
                 </Button>
-                <SignUpButton
-                  href={PRODUCT.signUpUrl}
-                  variant="secondary"
-                  size="lg"
-                  className="w-full"
-                  icon={false}
-                >
+                <SignUpButton href={PRODUCT.signUpUrl} variant="secondary" size="lg" className="w-full" icon={false}>
                   Try Automated Social Post
                 </SignUpButton>
                 <Button href={APP_LOGIN_URL} variant="tertiary" className="w-full">

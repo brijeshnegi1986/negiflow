@@ -7,7 +7,10 @@ import { useFormSubmit } from "./forms/useFormSubmit";
 import { ENQUIRY_FIELDS, type EnquiryFieldName, type EnquiryIntent } from "@/lib/enquiry";
 import { cn } from "@/lib/utils";
 
-const MAX_LENGTH = Object.fromEntries(ENQUIRY_FIELDS.map((f) => [f.name, f.maxLength])) as Record<EnquiryFieldName, number>;
+const MAX_LENGTH = Object.fromEntries(ENQUIRY_FIELDS.map((f) => [f.name, f.maxLength])) as Record<
+  EnquiryFieldName,
+  number
+>;
 
 /** Control ids are prefixed so the form can sit on a page with other forms. */
 function fieldId(name: string) {
@@ -70,24 +73,58 @@ export function EnquiryForm({
   }
 
   return (
-    <form
-      id="enquiry-form"
-      onSubmit={handleSubmit}
-      aria-describedby="enquiry-form-note"
-      className={formCardClasses}
-    >
+    <form id="enquiry-form" onSubmit={handleSubmit} aria-describedby="enquiry-form-note" className={formCardClasses}>
       <div className="grid gap-5 sm:grid-cols-2">
         <Field id="enquiry-name" error={fieldError("name")} label="Name">
-          <input id="enquiry-name" name="name" {...fieldProps("name")} type="text" required autoComplete="name" maxLength={MAX_LENGTH.name} className={inputClasses} />
+          <input
+            id="enquiry-name"
+            name="name"
+            {...fieldProps("name")}
+            type="text"
+            required
+            autoComplete="name"
+            maxLength={MAX_LENGTH.name}
+            className={inputClasses}
+          />
         </Field>
         <Field id="enquiry-business" error={fieldError("businessName")} label="Business name">
-          <input id="enquiry-business" name="businessName" {...fieldProps("businessName")} type="text" required autoComplete="organization" maxLength={MAX_LENGTH.businessName} className={inputClasses} />
+          <input
+            id="enquiry-business"
+            name="businessName"
+            {...fieldProps("businessName")}
+            type="text"
+            required
+            autoComplete="organization"
+            maxLength={MAX_LENGTH.businessName}
+            className={inputClasses}
+          />
         </Field>
         <Field id="enquiry-email" error={fieldError("email")} label="Email">
-          <input id="enquiry-email" name="email" {...fieldProps("email")} type="email" required autoComplete="email" inputMode="email" maxLength={MAX_LENGTH.email} placeholder="you@company.com" className={inputClasses} />
+          <input
+            id="enquiry-email"
+            name="email"
+            {...fieldProps("email")}
+            type="email"
+            required
+            autoComplete="email"
+            inputMode="email"
+            maxLength={MAX_LENGTH.email}
+            placeholder="you@company.com"
+            className={inputClasses}
+          />
         </Field>
         <Field id="enquiry-website" error={fieldError("website")} label="Website" optional>
-          <input id="enquiry-website" name="website" {...fieldProps("website")} type="text" autoComplete="url" inputMode="url" maxLength={MAX_LENGTH.website} placeholder="yourbusiness.com" className={inputClasses} />
+          <input
+            id="enquiry-website"
+            name="website"
+            {...fieldProps("website")}
+            type="text"
+            autoComplete="url"
+            inputMode="url"
+            maxLength={MAX_LENGTH.website}
+            placeholder="yourbusiness.com"
+            className={inputClasses}
+          />
         </Field>
         <Field id="enquiry-automation" error={fieldError("automation")} label="Automation" className="sm:col-span-2">
           <select
@@ -106,7 +143,13 @@ export function EnquiryForm({
             ))}
           </select>
         </Field>
-        <Field id="enquiry-requirements" error={fieldError("requirements")} label={copy.requirements} optional={intent === "interest"} className="sm:col-span-2">
+        <Field
+          id="enquiry-requirements"
+          error={fieldError("requirements")}
+          label={copy.requirements}
+          optional={intent === "interest"}
+          className="sm:col-span-2"
+        >
           <textarea
             id="enquiry-requirements"
             name="requirements"

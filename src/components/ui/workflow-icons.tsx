@@ -1,4 +1,18 @@
-import { siGmail, siHubspot, siClaude, siInstagram, siRss, siReddit, siMedium, siDiscord, siFacebook, siX, siJira, siIntercom, siGooglecalendar } from "simple-icons";
+import {
+  siGmail,
+  siHubspot,
+  siClaude,
+  siInstagram,
+  siRss,
+  siReddit,
+  siMedium,
+  siDiscord,
+  siFacebook,
+  siX,
+  siJira,
+  siIntercom,
+  siGooglecalendar,
+} from "simple-icons";
 
 import type { NodeIconId } from "@/lib/icons";
 
@@ -29,19 +43,15 @@ const BRAND_ICONS: Partial<Record<NodeIconId, { path: string; hex: string; force
   calendar: { path: siGooglecalendar.path, hex: siGooglecalendar.hex },
 };
 
-export function NodeIcon({
-  id,
-  active,
-  className,
-}: {
-  id: NodeIconId;
-  active: boolean;
-  className?: string;
-}) {
+export function NodeIcon({ id, active, className }: { id: NodeIconId; active: boolean; className?: string }) {
   const brand = BRAND_ICONS[id];
   if (brand) {
     return (
-      <svg viewBox="0 0 24 24" className={className} style={{ opacity: active ? 1 : 0.65, transition: "opacity 0.4s ease" }}>
+      <svg
+        viewBox="0 0 24 24"
+        className={className}
+        style={{ opacity: active ? 1 : 0.65, transition: "opacity 0.4s ease" }}
+      >
         <path d={brand.path} fill={brand.forceInk ? "var(--ink)" : `#${brand.hex}`} />
       </svg>
     );

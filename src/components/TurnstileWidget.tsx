@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  forwardRef,
-  useEffect,
-  useImperativeHandle,
-  useRef,
-  useState,
-} from "react";
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { TURNSTILE_ACTION } from "@/lib/public-config";
 
 type TurnstileApi = {
@@ -32,8 +26,7 @@ declare global {
   }
 }
 
-const SCRIPT_SRC =
-  "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+const SCRIPT_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 
 // Shared across mounts so the script is only ever injected once.
 let scriptPromise: Promise<void> | null = null;
@@ -64,79 +57,76 @@ type Props = {
   className?: string;
 };
 
-export const TurnstileWidget = forwardRef<TurnstileHandle, Props>(
-  function TurnstileWidget({ siteKey, onToken, className }, ref) {
-    const containerRef = useRef<HTMLDivElement>(null);
-    const widgetIdRef = useRef<string | null>(null);
-    const [error, setError] = useState(false);
-    // Keep the latest callback without re-rendering the widget.
-    const onTokenRef = useRef(onToken);
-    useEffect(() => {
-      onTokenRef.current = onToken;
-    }, [onToken]);
+export const TurnstileWidget = forwardRef<TurnstileHandle, Props>(function TurnstileWidget(
+  { siteKey, onToken, className },
+  ref,
+) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const widgetIdRef = useRef<string | null>(null);
+  const [error, setError] = useState(false);
+  // Keep the latest callback without re-rendering the widget.
+  const onTokenRef = useRef(onToken);
+  useEffect(() => {
+    onTokenRef.current = onToken;
+  }, [onToken]);
 
-    useImperativeHandle(ref, () => ({
-      reset() {
-        onTokenRef.current(null);
-        if (widgetIdRef.current && window.turnstile) {
-          window.turnstile.reset(widgetIdRef.current);
-        }
-      },
-    }));
-
-    useEffect(() => {
-      let cancelled = false;
-      if (!siteKey) {
-        setError(true);
-        return () => {
-          cancelled = true;
-        };
+  useImperativeHandle(ref, () => ({
+    reset() {
+      onTokenRef.current(null);
+      if (widgetIdRef.current && window.turnstile) {
+        window.turnstile.reset(widgetIdRef.current);
       }
+    },
+  }));
 
-      setError(false);
-      loadTurnstile()
-        .then(() => {
-          if (cancelled || !containerRef.current || !window.turnstile) return;
-          try {
-            widgetIdRef.current = window.turnstile.render(containerRef.current, {
-              sitekey: siteKey,
-              action: TURNSTILE_ACTION,
-              theme: "auto",
-              size: "flexible",
-              callback: (token) => onTokenRef.current(token),
-              "expired-callback": () => onTokenRef.current(null),
-              "error-callback": () => {
-                onTokenRef.current(null);
-                setError(true);
-              },
-            });
-          } catch (err) {
-            console.error("Turnstile render failed:", err);
-            setError(true);
-          }
-        })
-        .catch((err) => {
-          console.error(err);
-          setError(true);
-        });
-
+  useEffect(() => {
+    let cancelled = false;
+    if (!siteKey) {
+      setError(true);
       return () => {
         cancelled = true;
-        if (widgetIdRef.current && window.turnstile) {
-          window.turnstile.remove(widgetIdRef.current);
-        }
-        widgetIdRef.current = null;
       };
-    }, [siteKey]);
+    }
 
-    return (
-      <div ref={containerRef} className={className}>
-        {error && (
-          <p className="text-sm text-danger">
-            Verification is unavailable. Please refresh and try again.
-          </p>
-        )}
-      </div>
-    );
-  },
-);
+    setError(false);
+    loadTurnstile()
+      .then(() => {
+        if (cancelled || !containerRef.current || !window.turnstile) return;
+        try {
+          widgetIdRef.current = window.turnstile.render(containerRef.current, {
+            sitekey: siteKey,
+            action: TURNSTILE_ACTION,
+            theme: "auto",
+            size: "flexible",
+            callback: (token) => onTokenRef.current(token),
+            "expired-callback": () => onTokenRef.current(null),
+            "error-callback": () => {
+              onTokenRef.current(null);
+              setError(true);
+            },
+          });
+        } catch (err) {
+          console.error("Turnstile render failed:", err);
+          setError(true);
+        }
+      })
+      .catch((err) => {
+        console.error(err);
+        setError(true);
+      });
+
+    return () => {
+      cancelled = true;
+      if (widgetIdRef.current && window.turnstile) {
+        window.turnstile.remove(widgetIdRef.current);
+      }
+      widgetIdRef.current = null;
+    };
+  }, [siteKey]);
+
+  return (
+    <div ref={containerRef} className={className}>
+      {error && <p className="text-sm text-danger">Verification is unavailable. Please refresh and try again.</p>}
+    </div>
+  );
+});

@@ -75,7 +75,8 @@ export function useFormSubmit(endpoint: string, fieldId: (name: string) => strin
     }
 
     const body = (await res.json().catch(() => ({}))) as ServerBody;
-    const field = typeof body.field === "string" && document.getElementById(fieldId(body.field)) ? body.field : undefined;
+    const field =
+      typeof body.field === "string" && document.getElementById(fieldId(body.field)) ? body.field : undefined;
     if (res.status === 400 && field) {
       fail({ message: FIELD_MESSAGES[field] ?? DEFAULT_FIELD_MESSAGE, field });
     } else if ((res.status === 429 || res.status === 413) && body.error) {

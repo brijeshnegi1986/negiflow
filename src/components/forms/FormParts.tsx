@@ -63,7 +63,10 @@ export function FormFooter({
       <TurnstileWidget ref={turnstileRef} siteKey={TURNSTILE_SITE_KEY} onToken={onToken} className="mt-8" />
 
       {error && (
-        <p role="alert" className="mt-5 rounded-lg border border-danger/30 bg-danger-tint px-4 py-3 text-sm text-danger">
+        <p
+          role="alert"
+          className="mt-5 rounded-lg border border-danger/30 bg-danger-tint px-4 py-3 text-sm text-danger"
+        >
           {error.message}{" "}
           {!error.field && (
             <>
@@ -93,7 +96,13 @@ export function FormFooter({
         >
           {submitting ? (
             <>
-              <Image src="/icons/progress-activity-inverse.svg" alt="" width={20} height={20} className="size-5 animate-spin" />
+              <Image
+                src="/icons/progress-activity-inverse.svg"
+                alt=""
+                width={20}
+                height={20}
+                className="size-5 animate-spin"
+              />
               Sending…
             </>
           ) : (

@@ -7,9 +7,20 @@ import { useFormSubmit } from "./forms/useFormSubmit";
 import { FREQUENCY_OPTIONS, TEAM_SIZE_OPTIONS, DISCOVERY_FIELDS, type DiscoveryFieldName } from "@/lib/discovery";
 import { cn } from "@/lib/utils";
 
-const MAX_LENGTH = Object.fromEntries(DISCOVERY_FIELDS.map((f) => [f.name, f.maxLength])) as Record<DiscoveryFieldName, number>;
+const MAX_LENGTH = Object.fromEntries(DISCOVERY_FIELDS.map((f) => [f.name, f.maxLength])) as Record<
+  DiscoveryFieldName,
+  number
+>;
 
-function Select({ id, options, placeholder, value, onChange, required, aria }: {
+function Select({
+  id,
+  options,
+  placeholder,
+  value,
+  onChange,
+  required,
+  aria,
+}: {
   id: string;
   options: string[];
   placeholder: string;
@@ -61,8 +72,8 @@ export function DiscoveryForm({ interestOptions }: { interestOptions: string[] }
       <FormSuccess id="discovery-form" className="min-h-96">
         <FormSuccessTitle>Thanks. We&rsquo;ve got your workflow.</FormSuccessTitle>
         <FormSuccessBody>
-          We&rsquo;ll read through how it works today and reply personally with
-          where automation could fit, within 1 business day.
+          We&rsquo;ll read through how it works today and reply personally with where automation could fit, within 1
+          business day.
         </FormSuccessBody>
       </FormSuccess>
     );
@@ -78,15 +89,49 @@ export function DiscoveryForm({ interestOptions }: { interestOptions: string[] }
       <fieldset className="grid gap-5 sm:grid-cols-2">
         <legend className="eyebrow mb-5 text-ink-3">About you</legend>
         <Field id="name" error={fieldError("name")} label="Name">
-          <input id="name" name="name" {...fieldProps("name")} type="text" required autoComplete="name" maxLength={MAX_LENGTH.name} className={inputClasses} />
+          <input
+            id="name"
+            name="name"
+            {...fieldProps("name")}
+            type="text"
+            required
+            autoComplete="name"
+            maxLength={MAX_LENGTH.name}
+            className={inputClasses}
+          />
         </Field>
         <Field id="businessName" error={fieldError("businessName")} label="Business name">
-          <input id="businessName" name="businessName" {...fieldProps("businessName")} type="text" required autoComplete="organization" maxLength={MAX_LENGTH.businessName} className={inputClasses} />
+          <input
+            id="businessName"
+            name="businessName"
+            {...fieldProps("businessName")}
+            type="text"
+            required
+            autoComplete="organization"
+            maxLength={MAX_LENGTH.businessName}
+            className={inputClasses}
+          />
         </Field>
         <Field id="email" error={fieldError("email")} label="Work email" className="sm:col-span-2">
-          <input id="email" name="email" {...fieldProps("email")} type="email" required autoComplete="email" inputMode="email" maxLength={MAX_LENGTH.email} placeholder="you@company.com" className={inputClasses} />
+          <input
+            id="email"
+            name="email"
+            {...fieldProps("email")}
+            type="email"
+            required
+            autoComplete="email"
+            inputMode="email"
+            maxLength={MAX_LENGTH.email}
+            placeholder="you@company.com"
+            className={inputClasses}
+          />
         </Field>
-        <Field id="businessDescription" error={fieldError("businessDescription")} label="What does your business do?" className="sm:col-span-2">
+        <Field
+          id="businessDescription"
+          error={fieldError("businessDescription")}
+          label="What does your business do?"
+          className="sm:col-span-2"
+        >
           <input
             id="businessDescription"
             name="businessDescription"
@@ -103,7 +148,12 @@ export function DiscoveryForm({ interestOptions }: { interestOptions: string[] }
       <div aria-hidden="true" className="my-8 border-t border-line" />
       <fieldset className="grid gap-5 sm:grid-cols-2">
         <legend className="eyebrow mb-5 text-ink-3">About the work</legend>
-        <Field id="process" error={fieldError("process")} label="What process would you like to automate?" className="sm:col-span-2">
+        <Field
+          id="process"
+          error={fieldError("process")}
+          label="What process would you like to automate?"
+          className="sm:col-span-2"
+        >
           <textarea
             id="process"
             name="process"
@@ -134,10 +184,22 @@ export function DiscoveryForm({ interestOptions }: { interestOptions: string[] }
           />
         </Field>
         <Field id="frequency" error={fieldError("frequency")} label="How often does it happen?">
-          <Select id="frequency" options={FREQUENCY_OPTIONS} placeholder="Select frequency" required aria={fieldProps("frequency")} />
+          <Select
+            id="frequency"
+            options={FREQUENCY_OPTIONS}
+            placeholder="Select frequency"
+            required
+            aria={fieldProps("frequency")}
+          />
         </Field>
         <Field id="teamSize" error={fieldError("teamSize")} label="People involved (approx.)">
-          <Select id="teamSize" options={TEAM_SIZE_OPTIONS} placeholder="Select team size" required aria={fieldProps("teamSize")} />
+          <Select
+            id="teamSize"
+            options={TEAM_SIZE_OPTIONS}
+            placeholder="Select team size"
+            required
+            aria={fieldProps("teamSize")}
+          />
         </Field>
         <Field id="interest" error={fieldError("interest")} label="Interested in" optional className="sm:col-span-2">
           <Select
@@ -149,7 +211,13 @@ export function DiscoveryForm({ interestOptions }: { interestOptions: string[] }
             aria={fieldProps("interest")}
           />
         </Field>
-        <Field id="additional" error={fieldError("additional")} label="Anything else we should know?" optional className="sm:col-span-2">
+        <Field
+          id="additional"
+          error={fieldError("additional")}
+          label="Anything else we should know?"
+          optional
+          className="sm:col-span-2"
+        >
           <textarea
             id="additional"
             name="additional"

@@ -54,9 +54,7 @@ function Card({ audience }: { audience: Audience }) {
             audience.who
           )}
         </h3>
-        <p className="mt-3 max-w-xl text-pretty text-lg leading-relaxed text-ink-2">
-          {audience.line}
-        </p>
+        <p className="mt-3 max-w-xl text-pretty text-lg leading-relaxed text-ink-2">{audience.line}</p>
         <ul className="mt-7 space-y-3.5">
           {audience.points.map((point) => (
             <CheckItem key={point}>{point}</CheckItem>
@@ -102,7 +100,10 @@ function StickyCard({ audience, index }: { audience: Audience; index: number }) 
         zIndex: index + 1,
       }}
     >
-      <motion.div className="relative origin-top lg:scale-(--stack-scale)" style={{ "--stack-scale": scale } as MotionStyle}>
+      <motion.div
+        className="relative origin-top lg:scale-(--stack-scale)"
+        style={{ "--stack-scale": scale } as MotionStyle}
+      >
         {/* Behind the card, so it reads as light coming off it. */}
         <motion.div
           aria-hidden="true"

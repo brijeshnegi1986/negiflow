@@ -33,8 +33,9 @@ Open http://localhost:3000.
 | `npm run test:watch` | Vitest in watch mode |
 | `npm run check` | Lint, typecheck and tests together |
 | `npm run format` | Prettier, writes changes |
+| `npm run format:check` | Prettier, fails on unformatted files |
 
-CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests, a production build and a production dependency audit on every push to `main` and every pull request.
+CI (`.github/workflows/ci.yml`) runs lint, typecheck, a Prettier check, tests, a production build and a production dependency audit on every push to `main` and every pull request.
 
 ## How it fits together
 

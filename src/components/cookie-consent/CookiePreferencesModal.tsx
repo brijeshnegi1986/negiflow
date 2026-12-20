@@ -43,14 +43,7 @@ function Switch({
 }
 
 export function CookiePreferencesModal() {
-  const {
-    preferencesOpen,
-    closePreferences,
-    consent,
-    acceptAll,
-    rejectOptional,
-    savePreferences,
-  } = useCookieConsent();
+  const { preferencesOpen, closePreferences, consent, acceptAll, rejectOptional, savePreferences } = useCookieConsent();
 
   const panelRef = useRef<HTMLDivElement>(null);
   const previouslyFocused = useRef<HTMLElement | null>(null);
@@ -86,9 +79,7 @@ export function CookiePreferencesModal() {
 
       if (event.key !== "Tab" || !panelRef.current) return;
 
-      const focusable = Array.from(
-        panelRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
-      );
+      const focusable = Array.from(panelRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR));
       if (focusable.length === 0) return;
 
       const first = focusable[0];
@@ -145,12 +136,9 @@ export function CookiePreferencesModal() {
                 <h2 id={titleId} className="font-display text-xl font-bold text-ink sm:text-2xl">
                   Cookie preferences
                 </h2>
-                <p
-                  id={descriptionId}
-                  className="mt-1.5 text-pretty text-sm leading-relaxed text-ink-2"
-                >
-                  You can choose which types of cookies you allow. Essential cookies are always
-                  enabled because they are required for NegiFlow to function securely.
+                <p id={descriptionId} className="mt-1.5 text-pretty text-sm leading-relaxed text-ink-2">
+                  You can choose which types of cookies you allow. Essential cookies are always enabled because they are
+                  required for NegiFlow to function securely.
                 </p>
               </div>
               <button
@@ -168,29 +156,23 @@ export function CookiePreferencesModal() {
                 <div>
                   <h3 className="text-sm font-semibold text-ink">Essential cookies</h3>
                   <p className="mt-1 text-pretty text-sm leading-relaxed text-ink-2">
-                    Required for authentication, session management, security, workspace access
-                    and other essential application functionality. These cannot be disabled here.
+                    Required for authentication, session management, security, workspace access and other essential
+                    application functionality. These cannot be disabled here.
                   </p>
                 </div>
-                <span className="eyebrow mt-0.5 shrink-0 whitespace-nowrap text-ink-3">
-                  Always on
-                </span>
+                <span className="eyebrow mt-0.5 shrink-0 whitespace-nowrap text-ink-3">Always on</span>
               </div>
 
               <div className="flex items-start justify-between gap-4 rounded-2xl border border-line p-4">
                 <div>
                   <h3 className="text-sm font-semibold text-ink">Analytics</h3>
                   <p className="mt-1 text-pretty text-sm leading-relaxed text-ink-2">
-                    We use Vercel Analytics to understand which pages are useful and improve the
-                    site. It doesn&rsquo;t use cookies, store anything in your browser or collect
-                    personal information, but we still ask before turning it on.
+                    We use Vercel Analytics to understand which pages are useful and improve the site. It doesn&rsquo;t
+                    use cookies, store anything in your browser or collect personal information, but we still ask before
+                    turning it on.
                   </p>
                 </div>
-                <Switch
-                  checked={analyticsEnabled}
-                  onChange={setAnalyticsEnabled}
-                  label="Analytics cookies"
-                />
+                <Switch checked={analyticsEnabled} onChange={setAnalyticsEnabled} label="Analytics cookies" />
               </div>
             </div>
 

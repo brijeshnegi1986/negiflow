@@ -9,13 +9,23 @@ const INTEREST_OPTIONS = PRODUCTS.map((p) => p.name);
 
 const NEXT_STEPS = [
   { title: "You describe the work", body: "How it runs today, in plain language. No technical detail needed." },
-  { title: "We map where automation fits", body: "We look at which steps AI and automation can take on, and which should stay with your team." },
-  { title: "We reply within 1 business day", body: "Personally, with a practical suggestion and a free 30-minute automation check if it's worth talking through." },
+  {
+    title: "We map where automation fits",
+    body: "We look at which steps AI and automation can take on, and which should stay with your team.",
+  },
+  {
+    title: "We reply within 1 business day",
+    body: "Personally, with a practical suggestion and a free 30-minute automation check if it's worth talking through.",
+  },
 ];
 
 export function DiscoverySection() {
   return (
-    <section id="discovery" aria-labelledby="discovery-title" className="scroll-mt-24 border-t border-line bg-paper-alt/50 py-20 lg:py-28">
+    <section
+      id="discovery"
+      aria-labelledby="discovery-title"
+      className="scroll-mt-24 border-t border-line bg-paper-alt/50 py-20 lg:py-28"
+    >
       <Container className="grid gap-12 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5">
           <div>
@@ -31,8 +41,7 @@ export function DiscoverySection() {
           </div>
           <div>
             <p className="mt-5 max-w-md text-pretty text-lg leading-relaxed text-ink-2">
-              Tell us how it works, and we&rsquo;ll tell you where AI and
-              automation could fit.
+              Tell us how it works, and we&rsquo;ll tell you where AI and automation could fit.
             </p>
           </div>
           <div>

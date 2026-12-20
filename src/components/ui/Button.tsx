@@ -54,14 +54,7 @@ type ButtonProps = {
   icon?: boolean;
 };
 
-export function Button({
-  href,
-  variant = "primary",
-  size = "md",
-  className,
-  children,
-  icon,
-}: ButtonProps) {
+export function Button({ href, variant = "primary", size = "md", className, children, icon }: ButtonProps) {
   const external = isExternal(href);
   const Icon = external ? ArrowUpRight : ArrowRight;
   const showIcon = icon ?? external;

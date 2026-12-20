@@ -44,9 +44,7 @@ function isRetryable(statusCode: number | null) {
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-export type FormEmailResult =
-  | { ok: true }
-  | { ok: false; status: 500 | 502; error: string };
+export type FormEmailResult = { ok: true } | { ok: false; status: 500 | 502; error: string };
 
 /** Sends a form submission to the team inbox, one labelled block per answer. */
 export type FormEmail = {
@@ -101,4 +99,3 @@ export async function sendFormEmail(
   await reportError("email-send-failed", { form, provider: "resend", attempts, ...lastFailure });
   return { ok: false, status: 502, error: "Failed to send message." };
 }
-

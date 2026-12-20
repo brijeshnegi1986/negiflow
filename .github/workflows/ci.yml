@@ -31,8 +31,7 @@ jobs:
 
       - run: npm run typecheck
 
-      # Add `npm run format:check` here once the one-off `npm run format`
-      # commit has landed; until then most existing files would fail it.
+      - run: npm run format:check
 
       - run: npm test
 

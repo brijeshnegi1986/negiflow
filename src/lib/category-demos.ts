@@ -25,10 +25,31 @@ export const CATEGORY_DEMOS: Partial<Record<CategoryId, WorkflowDemoConfig>> = {
       text: "Could you quote a weekly office clean? It's about 300 square metres.",
     },
     steps: [
-      { icon: "chat", title: "Lead captured", detail: "Saved to your CRM with the enquiry details", doneLabel: "Saved" },
-      { icon: "decision", title: "Lead qualified", detail: "Weekly service, in your area, ready for a visit", doneLabel: "Good fit" },
-      { icon: "person", title: "Follow-up drafted", detail: "A reply offering two times for a site visit", doneLabel: "Approved", human: true },
-      { icon: "calendar", title: "Visit booked", detail: "Thursday 2:00pm, added to Google Calendar", doneLabel: "Booked" },
+      {
+        icon: "chat",
+        title: "Lead captured",
+        detail: "Saved to your CRM with the enquiry details",
+        doneLabel: "Saved",
+      },
+      {
+        icon: "decision",
+        title: "Lead qualified",
+        detail: "Weekly service, in your area, ready for a visit",
+        doneLabel: "Good fit",
+      },
+      {
+        icon: "person",
+        title: "Follow-up drafted",
+        detail: "A reply offering two times for a site visit",
+        doneLabel: "Approved",
+        human: true,
+      },
+      {
+        icon: "calendar",
+        title: "Visit booked",
+        detail: "Thursday 2:00pm, added to Google Calendar",
+        doneLabel: "Booked",
+      },
     ],
     finalLabel: "Visit booked",
     summary:
@@ -43,8 +64,18 @@ export const CATEGORY_DEMOS: Partial<Record<CategoryId, WorkflowDemoConfig>> = {
       text: "Hi, can I move my Friday 9am appointment to Thursday afternoon?",
     },
     steps: [
-      { icon: "chat", title: "Request understood", detail: "Move Friday 9:00am to Thursday afternoon", doneLabel: "Understood" },
-      { icon: "schedule", title: "Calendar checked", detail: "Thursday 2:30pm is free and within your notice rules", doneLabel: "Slot found" },
+      {
+        icon: "chat",
+        title: "Request understood",
+        detail: "Move Friday 9:00am to Thursday afternoon",
+        doneLabel: "Understood",
+      },
+      {
+        icon: "schedule",
+        title: "Calendar checked",
+        detail: "Thursday 2:30pm is free and within your notice rules",
+        doneLabel: "Slot found",
+      },
       { icon: "person", title: "Reply ready", detail: "Offers Thursday 2:30pm", doneLabel: "Approved", human: true },
       { icon: "envelope", title: "Booking moved", detail: "Calendar updated and confirmation sent", doneLabel: "Sent" },
     ],
@@ -61,10 +92,31 @@ export const CATEGORY_DEMOS: Partial<Record<CategoryId, WorkflowDemoConfig>> = {
       text: "Invoice INV-2214 from Coastal Produce, PDF attached.",
     },
     steps: [
-      { icon: "extract", title: "Details read", detail: "Coastal Produce, $1,280.40, due 14 November", doneLabel: "Read" },
-      { icon: "decision", title: "Invoice checked", detail: "Matches the order, and it isn't a duplicate", doneLabel: "Checked" },
-      { icon: "person", title: "Ready to approve", detail: "Nothing goes into Xero until you approve it", doneLabel: "Approved", human: true },
-      { icon: "database", title: "Bill created", detail: "Entered in Xero with the PDF attached", doneLabel: "Entered" },
+      {
+        icon: "extract",
+        title: "Details read",
+        detail: "Coastal Produce, $1,280.40, due 14 November",
+        doneLabel: "Read",
+      },
+      {
+        icon: "decision",
+        title: "Invoice checked",
+        detail: "Matches the order, and it isn't a duplicate",
+        doneLabel: "Checked",
+      },
+      {
+        icon: "person",
+        title: "Ready to approve",
+        detail: "Nothing goes into Xero until you approve it",
+        doneLabel: "Approved",
+        human: true,
+      },
+      {
+        icon: "database",
+        title: "Bill created",
+        detail: "Entered in Xero with the PDF attached",
+        doneLabel: "Entered",
+      },
     ],
     finalLabel: "Bill in Xero",
     summary:

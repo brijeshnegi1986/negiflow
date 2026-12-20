@@ -19,7 +19,10 @@ export function PageShell({
 }) {
   return (
     <>
-      <a href={`#${mainId}`} className="skip-link rounded-lg bg-action px-5 py-2.5 text-sm font-semibold text-on-action">
+      <a
+        href={`#${mainId}`}
+        className="skip-link rounded-lg bg-action px-5 py-2.5 text-sm font-semibold text-on-action"
+      >
         Skip to content
       </a>
       {structuredData !== undefined && (

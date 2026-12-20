@@ -70,11 +70,9 @@ export async function handleFormPost<T>(
   const ip = clientIp(request);
   const limited = rateLimit(`${form}:${ip ?? "unknown"}`, RATE_LIMIT);
   if (!limited.ok) {
-    return json(
-      { ok: false, error: "Too many attempts. Please wait a few minutes and try again." },
-      429,
-      { "Retry-After": String(limited.retryAfterSeconds) },
-    );
+    return json({ ok: false, error: "Too many attempts. Please wait a few minutes and try again." }, 429, {
+      "Retry-After": String(limited.retryAfterSeconds),
+    });
   }
 
   const body = await readJsonBody(request);
@@ -86,7 +84,8 @@ export async function handleFormPost<T>(
     return json({ ok: false, error: "Please check this field and try again.", field: parsed.field }, 400);
   }
 
-  const turnstileToken = body && typeof body === "object" ? (body as Record<string, unknown>).turnstileToken : undefined;
+  const turnstileToken =
+    body && typeof body === "object" ? (body as Record<string, unknown>).turnstileToken : undefined;
   const turnstile = await verifyTurnstileToken(turnstileToken, ip);
   if (!turnstile.ok) {
     switch (turnstile.reason) {
@@ -95,7 +94,10 @@ export async function handleFormPost<T>(
         return json({ ok: false, error: "Verification isn't configured." }, 500);
       case "unavailable":
         await reportError("turnstile-unavailable", { form, ...turnstile.detail });
-        return json({ ok: false, error: "We couldn't run the security check just now. Please try again in a minute." }, 503);
+        return json(
+          { ok: false, error: "We couldn't run the security check just now. Please try again in a minute." },
+          503,
+        );
       case "mismatch":
         await reportError("turnstile-mismatch", { form, ...turnstile.detail });
         return json({ ok: false, error: "Verification failed. Please try again." }, 403);

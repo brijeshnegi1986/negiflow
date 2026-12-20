@@ -24,7 +24,12 @@ describe("reportError", () => {
   it("always writes one tagged JSON log line", async () => {
     await reportError("turnstile-rejected", { form: "discovery", reason: "invalid" });
     expect(loggedEntries()).toEqual([
-      expect.objectContaining({ tag: "negiflow-alert", event: "turnstile-rejected", form: "discovery", reason: "invalid" }),
+      expect.objectContaining({
+        tag: "negiflow-alert",
+        event: "turnstile-rejected",
+        form: "discovery",
+        reason: "invalid",
+      }),
     ]);
   });
 

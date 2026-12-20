@@ -66,69 +66,83 @@ export default async function IndustryPage({ params }: Props) {
 
   return (
     <PageShell structuredData={structuredData}>
-        <section aria-labelledby="industry-title" className="pt-32 pb-12 sm:pt-40">
-          <Container>
-            <nav aria-label="Breadcrumb">
-              <ol className="flex flex-wrap items-center gap-2 text-sm text-ink-3">
-                <li><Link href="/" className="rounded hover:text-ink">Home</Link></li>
-                <li aria-hidden="true">/</li>
-                <li><Link href={INDUSTRIES_PATH} className="rounded hover:text-ink">Industries</Link></li>
-                <li aria-hidden="true">/</li>
-                <li aria-current="page" className="text-ink-2">{industry.name}</li>
-              </ol>
-            </nav>
-            <p className="eyebrow mt-10 inline-flex items-center gap-2 text-ink-3">
-              <NodeIcon id={industry.icon} active className="size-4" />
-              {industry.name}
-            </p>
-            <h1
-              id="industry-title"
-              className="mt-5 max-w-4xl text-balance text-[2.5rem] leading-[1.02] font-semibold tracking-[-0.04em] text-ink sm:text-6xl"
-            >
-              {industry.h1}
-            </h1>
-            <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-ink-2 sm:text-xl">{industry.intro}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button href="#solutions" size="lg" icon={false}>
-                See the solutions
-              </Button>
-              <Button href={BOOKING_URL} variant="secondary" size="lg" icon={false}>
-                Book a free automation check
-              </Button>
-            </div>
-          </Container>
-        </section>
+      <section aria-labelledby="industry-title" className="pt-32 pb-12 sm:pt-40">
+        <Container>
+          <nav aria-label="Breadcrumb">
+            <ol className="flex flex-wrap items-center gap-2 text-sm text-ink-3">
+              <li>
+                <Link href="/" className="rounded hover:text-ink">
+                  Home
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li>
+                <Link href={INDUSTRIES_PATH} className="rounded hover:text-ink">
+                  Industries
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page" className="text-ink-2">
+                {industry.name}
+              </li>
+            </ol>
+          </nav>
+          <p className="eyebrow mt-10 inline-flex items-center gap-2 text-ink-3">
+            <NodeIcon id={industry.icon} active className="size-4" />
+            {industry.name}
+          </p>
+          <h1
+            id="industry-title"
+            className="mt-5 max-w-4xl text-balance text-[2.5rem] leading-[1.02] font-semibold tracking-[-0.04em] text-ink sm:text-6xl"
+          >
+            {industry.h1}
+          </h1>
+          <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-ink-2 sm:text-xl">{industry.intro}</p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Button href="#solutions" size="lg" icon={false}>
+              See the solutions
+            </Button>
+            <Button href={BOOKING_URL} variant="secondary" size="lg" icon={false}>
+              Book a free automation check
+            </Button>
+          </div>
+        </Container>
+      </section>
 
-        <section aria-labelledby="headaches-title" className="border-t border-line py-20 lg:py-28">
-          <Container className="grid gap-12 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-5">
-              <SectionHeading id="headaches-title" eyebrow="Sound familiar?" title="Where the week goes." />
-            </div>
-            <ul className="grid gap-4 lg:col-span-7">
-              {industry.headaches.map((h) => (
-                <li key={h} className="border-t-2 border-ink pt-4 text-pretty text-lg leading-relaxed text-ink-2">
-                  {h}
-                </li>
-              ))}
-            </ul>
-          </Container>
-        </section>
+      <section aria-labelledby="headaches-title" className="border-t border-line py-20 lg:py-28">
+        <Container className="grid gap-12 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-5">
+            <SectionHeading id="headaches-title" eyebrow="Sound familiar?" title="Where the week goes." />
+          </div>
+          <ul className="grid gap-4 lg:col-span-7">
+            {industry.headaches.map((h) => (
+              <li key={h} className="border-t-2 border-ink pt-4 text-pretty text-lg leading-relaxed text-ink-2">
+                {h}
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
 
-        <section id="solutions" aria-labelledby="solutions-title" className="scroll-mt-24 border-t border-line py-20 lg:py-28">
-          <Container>
-            <SectionHeading
-              id="solutions-title"
-              eyebrow={`Solutions for ${industry.name.toLowerCase()}`}
-              title="What we can take off your plate."
-            />
-            <ProductGrid products={solutions} />
-          </Container>
-        </section>
+      <section
+        id="solutions"
+        aria-labelledby="solutions-title"
+        className="scroll-mt-24 border-t border-line py-20 lg:py-28"
+      >
+        <Container>
+          <SectionHeading
+            id="solutions-title"
+            eyebrow={`Solutions for ${industry.name.toLowerCase()}`}
+            title="What we can take off your plate."
+          />
+          <ProductGrid products={solutions} />
+        </Container>
+      </section>
 
-        {industry.slug === "clinics" && <CaseStudySection study={CLINIC_BOOKINGS} />}
-        <FaqSection items={industry.faqs} />
-        <CustomAutomationBand />
-        <DiscoverySection />
+      {industry.slug === "clinics" && <CaseStudySection study={CLINIC_BOOKINGS} />}
+      <FaqSection items={industry.faqs} />
+      <CustomAutomationBand />
+      <DiscoverySection />
     </PageShell>
   );
 }

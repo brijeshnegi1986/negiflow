@@ -9,20 +9,21 @@ import { DiscoveryForm } from "../DiscoveryForm";
 // counts resets so the tests can check a failed attempt asks for a new token.
 const resets = vi.fn();
 vi.mock("../TurnstileWidget", () => ({
-  TurnstileWidget: forwardRef<{ reset: () => void }, { onToken: (t: string | null) => void }>(
-    function MockTurnstile({ onToken }, ref) {
-      useImperativeHandle(ref, () => ({
-        reset() {
-          resets();
-          onToken(null);
-          // A fresh challenge solves again on the next tick.
-          setTimeout(() => onToken("token-2"), 0);
-        },
-      }));
-      useEffect(() => onToken("token-1"), [onToken]);
-      return null;
-    },
-  ),
+  TurnstileWidget: forwardRef<{ reset: () => void }, { onToken: (t: string | null) => void }>(function MockTurnstile(
+    { onToken },
+    ref,
+  ) {
+    useImperativeHandle(ref, () => ({
+      reset() {
+        resets();
+        onToken(null);
+        // A fresh challenge solves again on the next tick.
+        setTimeout(() => onToken("token-2"), 0);
+      },
+    }));
+    useEffect(() => onToken("token-1"), [onToken]);
+    return null;
+  }),
 }));
 
 const fetchMock = vi.fn();
@@ -50,7 +51,9 @@ async function fillEnquiry() {
 }
 
 function renderEnquiry() {
-  render(<EnquiryForm intent="enquiry" automation="Lead Follow-up" options={["Lead Follow-up", "Missed Call Text-Back"]} />);
+  render(
+    <EnquiryForm intent="enquiry" automation="Lead Follow-up" options={["Lead Follow-up", "Missed Call Text-Back"]} />,
+  );
 }
 
 describe("EnquiryForm", () => {
@@ -146,7 +149,11 @@ describe("DiscoveryForm", () => {
     expect(await screen.findByRole("status")).toHaveTextContent("We’ve got your workflow");
     const [url, init] = fetchMock.mock.calls[0];
     expect(url).toBe("/api/discovery");
-    expect(JSON.parse(init.body)).toMatchObject({ interest: "Lead Follow-up", frequency: "Daily", turnstileToken: "token-1" });
+    expect(JSON.parse(init.body)).toMatchObject({
+      interest: "Lead Follow-up",
+      frequency: "Daily",
+      turnstileToken: "token-1",
+    });
   });
 
   it("points at the interest field when the server rejects it", async () => {

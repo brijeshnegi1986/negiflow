@@ -10,10 +10,7 @@ export function CookiePreferencesTrigger({ className }: { className?: string }) 
     <button
       type="button"
       onClick={openPreferences}
-      className={cn(
-        "text-sm font-medium text-ink-2 transition-colors duration-200 hover:text-ink",
-        className,
-      )}
+      className={cn("text-sm font-medium text-ink-2 transition-colors duration-200 hover:text-ink", className)}
     >
       Cookie preferences
     </button>

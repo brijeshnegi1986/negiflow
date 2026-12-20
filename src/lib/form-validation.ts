@@ -5,9 +5,7 @@ export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export type FieldSpec<N extends string> = { name: N; maxLength: number };
 
-export type FieldsResult<N extends string> =
-  | { ok: true; data: Record<N, string> }
-  | { ok: false; field: N };
+export type FieldsResult<N extends string> = { ok: true; data: Record<N, string> } | { ok: false; field: N };
 
 /**
  * Reads each field from an untrusted body as a trimmed string, checking it

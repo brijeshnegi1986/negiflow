@@ -63,7 +63,10 @@ export function MegaMenu({ label, menu }: { label: string; menu: MenuCategory[] 
         )}
       >
         {label}
-        <ChevronDown aria-hidden="true" className={cn("size-4 transition-transform duration-200", open && "rotate-180")} />
+        <ChevronDown
+          aria-hidden="true"
+          className={cn("size-4 transition-transform duration-200", open && "rotate-180")}
+        />
       </button>
 
       {open && active && (

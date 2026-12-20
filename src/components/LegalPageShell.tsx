@@ -15,40 +15,24 @@ export function LegalPageShell({
 }) {
   return (
     <PageShell mainId="legal-content" mainClassName="pt-36 pb-24 lg:pt-40 lg:pb-32">
-        <Container>
-          <div className="mx-auto max-w-2xl">
-            <span className="eyebrow text-action">{eyebrow}</span>
-            <h1 className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">
-              {title}
-            </h1>
-            <p className="mt-4 text-sm text-ink-3">
-              Last updated: {lastUpdated}
-            </p>
+      <Container>
+        <div className="mx-auto max-w-2xl">
+          <span className="eyebrow text-action">{eyebrow}</span>
+          <h1 className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">{title}</h1>
+          <p className="mt-4 text-sm text-ink-3">Last updated: {lastUpdated}</p>
 
-            <div className="prose-legal mt-12 flex flex-col gap-10">
-              {children}
-            </div>
-          </div>
-        </Container>
+          <div className="prose-legal mt-12 flex flex-col gap-10">{children}</div>
+        </div>
+      </Container>
     </PageShell>
   );
 }
 
-export function LegalSection({
-  title,
-  children,
-}: {
-  title: string;
-  children: ReactNode;
-}) {
+export function LegalSection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section>
-      <h2 className="font-display text-xl font-bold text-ink sm:text-2xl">
-        {title}
-      </h2>
-      <div className="mt-3 flex flex-col gap-4 text-pretty leading-relaxed text-ink-2">
-        {children}
-      </div>
+      <h2 className="font-display text-xl font-bold text-ink sm:text-2xl">{title}</h2>
+      <div className="mt-3 flex flex-col gap-4 text-pretty leading-relaxed text-ink-2">{children}</div>
     </section>
   );
 }
