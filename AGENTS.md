@@ -152,9 +152,9 @@ Today, **NegiFlow Automated Social Post** is the only `available` product. Every
 
 ### Automated Social Post
 
-Market only what has shipped. For Automated Social Post that currently means brands and brand voice, AI and manual post creation, a version per channel, tone and length options, claim and safety checks, review and approval, image upload with per-channel cropping, the calendar, automatic publishing on Facebook and Instagram, reminder publishing on LinkedIn, retries, connection-expiry warnings, multiple brands on paid plans, and bring-your-own AI key on paid plans.
+Market only what has shipped. For Automated Social Post that currently means brands and brand voice, AI and manual post creation, a version per channel, tone and length options, claim and safety checks, review and approval, image upload with per-channel cropping, the calendar, automatic publishing on Facebook and Instagram, reminder publishing on LinkedIn, publishing on Threads and Pinterest, retries, connection-expiry warnings, multiple brands on paid plans, and bring-your-own AI key on paid plans.
 
-Do not market any of the following, because they are not available: Threads, Pinterest, Google Business Profile, LinkedIn Company Pages, personal Facebook profiles, team members, or Team and Organisation plans.
+Do not market any of the following, because they are not available: Google Business Profile, LinkedIn Company Pages, personal Facebook profiles, team members, or Team and Organisation plans.
 
 Describing a product, feature, channel or plan as available when it isn't is the most serious content error possible in this repository.
 
